@@ -22,4 +22,6 @@
 
 制作端仍需要 Python、Windows 语音运行环境；导出演示包内嵌音频、背景和人物，解压后在 Edge/Chrome 打开 `index.html` 即可播放，无需制作端环境。
 
+现提供制作端 Windows x64 测试安装包：`dist/ShengbanStudio-2.0.0-test.1-win-x64-Setup.exe`。安装包内置 Python 和七个自然音色，无需另装制作依赖。安装步骤与验证记录见 [安装测试说明](docs/v2.0/installer-test.md)。源码启动方式仍保留。
+
 切换版本前请停止本地服务；Git 切换只影响源码，用户数据与已下载模型不随分支切换。

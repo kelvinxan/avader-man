@@ -40,7 +40,9 @@ def read_record(key):
     meta = AUDIO / (key + '.json')
     if not meta.exists() or not (AUDIO / (key + '.wav')).exists():
         return None
-    return json.loads(meta.read_text(encoding='utf-8'))
+    record = json.loads(meta.read_text(encoding='utf-8'))
+    record['file_path'] = str(AUDIO / (key + '.wav'))
+    return record
 
 
 def generate(payload):
