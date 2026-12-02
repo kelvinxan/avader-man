@@ -1,0 +1,71 @@
+已接入：Windows PC 本地自然语音
+
+音色：
+  Microsoft Aria：美式英语自然女声（默认优先选择）
+  Microsoft Jenny：美式英语自然女声
+  Microsoft Guy：美式英语自然男声
+  Microsoft Sonia：英式英语自然女声
+  Microsoft Ryan：英式英语自然男声
+  Microsoft Xiaoxiao：晓晓，自然女声
+  Microsoft Yunxi：云希，自然男声
+  原有慧慧和 Zira 仍可选择。
+
+使用：
+  运行启动.bat，在网页音色下拉框选择晓晓或云希。
+  当前页面地址：http://127.0.0.1:18765 （原 8765 端口已被其他服务占用）。
+  所有引擎仍生成 WAV，自动保存到 data/audio/，同名 JSON 记录文本和设置。
+  语音缓存按文本、音色、语速、引擎编号区分；切换音色不会覆盖旧音频。
+
+运行方式：
+  Python -> PowerShell System.Speech -> NaturalVoiceSAPIAdapter -> 本地模型。
+  不使用安卓，不使用云 API，不需要显卡。
+  Python requirements.txt 没有增加第三方包。
+
+文件位置（相对于当前目录）：
+  vendor/natural-voice/           官方适配器发布包解压内容
+  vendor/natural-voice/x64/       已注册的 x64 运行库，勿直接移动或删除
+  vendor/voices/zh-CN-XiaoxiaoNeural/  晓晓资源
+  vendor/voices/zh-CN-YunxiNeural/     云希资源
+  vendor/voices/en-US-AriaNeural/     Aria 资源
+  vendor/voices/en-US-JennyNeural/    Jenny 资源
+  vendor/voices/en-US-GuyNeural/      Guy 资源
+  vendor/voices/en-GB-SoniaNeural/    Sonia 资源
+  vendor/voices/en-GB-RyanNeural/     Ryan 资源
+  vendor/voice-packages/             英文 MSIX 原包与下载清单
+  vendor/adapter.zip             官方 v0.2.11 x86_x64 发布包
+  verification/Xiaoxiao.wav      直接调用验证样音
+  verification/Yunxi.wav         直接调用验证样音
+
+资源来自用户提供的 C:\bk\tts\【离线】+新·微软语音（晓晓+云希）.zip。
+原始压缩包未修改。
+英文资源来自适配器 Wiki 的兼容 MSIX 下载链接：
+  https://github.com/gexgd0419/NaturalVoiceSAPIAdapter/wiki/Narrator-natural-voice-download-links
+  美式三个音色使用 v1 模型包；英式两个音色使用 1.0.3.0 模型包。
+  具体文件名、下载地址、体积和本地 SHA256 见 vendor/voice-packages/english-manifest.json。
+
+适配器：https://github.com/gexgd0419/NaturalVoiceSAPIAdapter
+下载：https://github.com/gexgd0419/NaturalVoiceSAPIAdapter/releases/tag/v0.2.11
+发布包 SHA256：01a0d38e4b42750af3cbd82a120215c83bea9a5b1ae133805e0f82819c911994
+（本地下载记录，不是上游独立签名校验结果。）
+
+本次系统配置：
+  仅注册 x64 NaturalVoiceSAPIAdapter，不改变系统默认音色。
+  HKCU\Software\NaturalVoiceSAPIAdapter\Enumerator
+    NarratorVoicePath = 本目录下 vendor\voices 的绝对路径
+    NoEdgeVoices = 1
+    NoAzureVoices = 1
+    NoNarratorVoices = 0
+  Edge 与 Azure 在线音色均关闭。
+
+恢复与迁移：
+  音频备份：复制 data/ 目录即可，播放已有 WAV 不依赖适配器。
+  应用迁移：复制整个目录，在管理员 PowerShell 中运行 setup-natural-voices.ps1，
+  重新注册运行库并更新模型路径，然后重启应用服务。
+  若以后卸载适配器，先关闭本应用及其他使用它的 TTS 程序，再运行：
+    C:\Windows\System32\regsvr32.exe /u "完整路径\vendor\natural-voice\x64\NaturalVoiceSAPIAdapter.dll"
+  注销成功后再移动或删除运行库。不要直接删除已注册的 DLL。
+  注销后应用仍可使用系统慧慧和 Zira；自然音色消失，历史音频不受影响。
+
+兼容性：
+  本机 Windows 10 x64 已实际生成两个音色的非空 WAV。
+  本适配器为社区实现，模型版本或系统更新可能影响兼容性。

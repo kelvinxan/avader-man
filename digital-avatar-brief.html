@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>低算力数字人应用 · 三种方案与视频资料</title>
+<style>
+:root{--bg:#f4f5f2;--paper:#fff;--ink:#172b29;--muted:#526561;--line:#dbe2db;--accent:#176750;--soft:#e8f2ec;--warm:#fff4dc}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Segoe UI","Microsoft YaHei",sans-serif}a{color:var(--accent);text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:#083f30}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #c78b26;outline-offset:4px}header,main,footer{max-width:1160px;margin:auto;padding:32px}header{padding-top:60px;padding-bottom:24px}.eyebrow{font-size:13px;letter-spacing:2px;font-weight:700;color:var(--accent)}h1{font-size:clamp(30px,4vw,50px);line-height:1.25;letter-spacing:-1px;margin:14px 0 20px}h2{font-size:26px;line-height:1.4;margin:0 0 18px}h3{font-size:20px;line-height:1.5;margin:0 0 12px}p{margin:10px 0}nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}nav a,.button{display:inline-block;text-decoration:none;background:var(--paper);border:1px solid var(--line);padding:8px 16px;border-radius:6px}.button{cursor:pointer;font:inherit;color:var(--accent)}.lead{font-size:20px;max-width:930px}.meta,.small{font-size:14px;color:var(--muted)}section{margin-bottom:34px;scroll-margin-top:20px}.panel{background:var(--paper);padding:30px;border:1px solid var(--line);border-radius:12px}.recommend{background:var(--ink);color:#fff;padding:26px 30px;border-radius:12px;margin-bottom:30px}.recommend p{margin:0}.recommend strong{color:#bdeacf}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:24px;min-width:0}.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;background:var(--soft);color:var(--accent);border-radius:4px;margin:0 5px 12px 0}.tag.warn{background:var(--warm);color:#7c5416}.number{font-size:36px;line-height:1.2;color:#94aaa1;margin-bottom:16px}.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 0;margin:8px 0}.flow span{padding:7px 13px;background:var(--soft);border-radius:5px}.flow b{color:var(--muted);font-weight:400}.callout{padding:16px 20px;background:var(--warm);border-left:4px solid #c38b29;margin:18px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}th,td{vertical-align:top;border-bottom:1px solid var(--line);padding:14px 12px}th{background:var(--soft);font-weight:600}ul,ol{padding-left:22px}li{margin:7px 0}.video-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}.video{border:1px solid var(--line);border-radius:8px;padding:22px;background:var(--paper)}.video h3{font-size:18px}.video p{font-size:15px}.video a.title{font-weight:600}.refs li{margin-bottom:16px}.refs .small{display:block}.cost-inputs{display:flex;gap:24px;flex-wrap:wrap}.cost-inputs label{display:block}input{font:inherit;width:145px;padding:8px;border:1px solid #99afa5;border-radius:5px;background:white;color:var(--ink)}.cost-results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.cost-results div{padding:18px;background:var(--soft);border-radius:6px}.cost-results strong{display:block;font-size:25px}.rule{border:0;border-top:1px solid var(--line);margin:28px 0}.footnote{font-size:13px;color:var(--muted)}footer{padding-top:0;padding-bottom:44px}.print-only{display:none}@media(max-width:760px){header,main,footer{padding:22px}header{padding-top:34px}.grid,.cols,.video-list,.cost-results{grid-template-columns:1fr}.panel{padding:21px}th,td{padding:10px;min-width:100px}.lead{font-size:18px}.recommend{padding:22px}h2{font-size:23px}}@media print{body{background:#fff;font-size:11pt}header,main,footer{max-width:none;padding:12px}.panel,.card,.video{break-inside:avoid;box-shadow:none}.recommend{background:#edf3ef;color:#172b29}.recommend strong{color:#176750}nav,.no-print{display:none}.grid{gap:10px}.print-only{display:block}.flow span{border:1px solid #ddd}a{color:#172b29}section{margin-bottom:20px}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">AVATAR APPLICATION / RESEARCH BRIEF</div>
+<h1>低算力数字人应用<br>先做得出来，再让口型更自然</h1>
+<p class="lead">围绕“输入文本 → 合成语音 → 透明形象播报”，比较预制素材、轻量口型与云端生成三条路线。</p>
+<p class="meta">调研日期：2026-11-30（北京时间） · 条件：弱显卡、低持续费用、优先 Windows 本地运行 · 本文为选型简报，尚未在你的设备上做性能实测</p>
+<nav aria-label="目录"><a href="#overview">方案对比</a><a href="#plans">实现简报</a><a href="#cost">费用估算</a><a href="#videos">实际用例视频</a><a href="#original">原始 B 站资料</a><a href="#sources">技术来源</a></nav>
+</header>
+<main>
+<div class="recommend"><p><strong>建议：①做首版，②做主要升级，③用于偶尔制作固定素材。</strong><br>把钱优先花在语音质量与形象素材上，避免每次说话都重新生成完整视频。</p></div>
+<section id="overview" class="panel">
+<h2>一眼看懂三种方案</h2>
+<p class="small">窄屏可在表格内左右滑动，查看完整比较。</p>
+<div class="table-wrap"><table><thead><tr><th>方案</th><th>运行方式</th><th>本机负担</th><th>口型与动作</th><th>原型周期*</th><th>适合程度</th></tr></thead><tbody>
+<tr><td><strong>① 预制透明形象 + TTS</strong></td><td>播放素材，切换状态</td><td>最低；视频解码仍有开销</td><td>动作预制；循环嘴型不匹配任意文本</td><td>1–3 工作日</td><td>最快验证交互</td></tr>
+<tr><td><strong>② DH_live mini + TTS</strong></td><td>复用人物视频，按音频驱动嘴部</td><td>低；有 CPU / 网页推理路线</td><td>口型随音频变化，主体动作来自素材</td><td>3–7 工作日</td><td>综合首选</td></tr>
+<tr><td><strong>③ 云端音频驱动视频</strong></td><td>图片和音频提交 API，等待视频</td><td>本地低；云端按成片计费</td><td>生成完整说话动作，按任务出片</td><td>2–5 工作日</td><td>限量生成、缓存复用</td></tr>
+</tbody></table></div>
+<p class="footnote">* 工程估计：已有素材、单人物、文本输入的功能原型；不包含素材制作、正式产品发布和复杂跨平台适配。透明背景与流式播放会增加工作量。</p>
+<div class="callout"><strong>先分清两件事：</strong>“形象能动 + 有声音”用预制素材即可；“任意文字与真人嘴型对应”需要口型驱动。视频以 25/30fps 播放，也不能证明生成过程达到实时速度。</div>
+</section>
+<section id="plans">
+<h2>三个实现简报</h2>
+<article class="panel" style="margin-bottom:20px">
+<span class="tag">最快上线</span><span class="tag">无视频推理费用</span>
+<h3>① 预制透明形象 + CPU / API 语音</h3>
+<div class="flow" aria-label="方案一流程"><span>输入文本</span><b>→</b><span>TTS 音频</span><b>→</b><span>切换说话素材</span><b>→</b><span>播完回待机</span></div>
+<div class="cols"><div><strong>用什么实现</strong><ul><li>普通网页界面；需要桌面悬浮窗时再用 Electron 打包。</li><li>提前准备待机、微笑、点头、说话等循环素材，优先统一机位和衔接姿态。</li><li>Windows Chromium 环境先试透明 WebM；透明格式支持要单独验收。<a href="#s6">[S6]</a></li><li>TTS 先接 API；后续补 sherpa-onnx 中文离线模型。</li></ul></div><div><strong>效果与限制</strong><ul><li>运行主要消耗视频解码和合成资源，通常比生成视频轻得多。</li><li>循环说话视频无法匹配新文本；卡通形象可加音量驱动开合嘴，仍不是准确音素口型。</li><li>预制动作可以随机轮换，但动作的含义不会自动与任意文案一致。</li><li>关键成本是一次性的形象素材制作。</li></ul></div></div>
+<p><strong>适用：</strong>桌面陪伴、阅读助手、提示播报、产品第一版。若必须真人近景准确对口型，直接评估方案②。</p>
+<p class="small">实际案例参考：<a href="#v1">守岸人桌宠：预制 GIF 动作 + 语音配对</a>。该例使用 GIF 与预置语音，展示的是素材播放与状态切换；动态 TTS 和透明真人视频属于需要另行实现的部分。</p>
+</article>
+<article class="panel" style="margin-bottom:20px">
+<span class="tag">综合推荐</span><span class="tag">轻量口型</span>
+<h3>② DH_live mini + 预处理人物素材 + TTS</h3>
+<div class="flow" aria-label="方案二流程"><span>文本 → TTS</span><b>→</b><span>音频特征</span><b>→</b><span>轻量嘴部驱动</span><b>→</b><span>人物画面合成</span></div>
+<div class="cols"><div><strong>用什么实现</strong><ul><li>优先基于 DH_live mini 网页示例接自己的文本输入界面。</li><li>Python + FastAPI 负责 TTS、音频格式转换、缓存；API 密钥保留在后端。</li><li>先离线处理一段正面、固定机位、动作小的人物视频，制作形象资源。</li><li>第一步只验证“本地 WAV 驱动”；通过后再接 TTS，最后处理透明合成和打包。</li></ul></div><div><strong>效果与限制</strong><ul><li>官方提供 CPU 支持与网页推理示例；实际速度取决于 CPU、分辨率和浏览器。<a href="#s1">[S1]</a></li><li>主体动作仍受原视频限制，不能任意生成手势或大幅转身。</li><li>素材预处理与持续播放应分别计时；不假定预处理也能实时完成。</li><li>已有抠图和前后景分离相关支持，但人物、嘴部、遮罩的透明合成仍需实测。</li></ul></div></div>
+<p><strong>适用：</strong>低预算持续播报与真人风格桌面助手。先验收嘴部接缝、中文口型、暂停打断、长句同步，再扩大功能。</p>
+<p class="small">许可证说明：代码声明 MIT；仓库另有网页形象授权 / 去 Logo 说明，形象素材与商业使用条件要分别核对。备选 <a href="https://github.com/HumanAIGC/lite-avatar" target="_blank" rel="noopener noreferrer">LiteAvatar</a> 官方称可在 CPU 达到 30fps，但不等于任意照片都能直接制作自定义形象。<a href="#s2">[S2]</a></p>
+<p class="small">实际案例参考：<a href="#v2">官方手机浏览器推理入口</a>、<a href="#v3">AI-Vtuber 对接 DH_live</a>。后者较早，版本与硬件条件不能直接套用到当前 mini。</p>
+</article>
+<article class="panel">
+<span class="tag warn">按量付费</span><span class="tag warn">异步出片</span>
+<h3>③ 云端生成说话视频 + 本地缓存</h3>
+<div class="flow" aria-label="方案三流程"><span>文本 → TTS</span><b>→</b><span>照片 + 音频</span><b>→</b><span>云端生成任务</span><b>→</b><span>缓存与播放</span></div>
+<div class="cols"><div><strong>用什么实现</strong><ul><li>以阿里云百炼 wan2.2-s2v 为可核实的接入例子。</li><li>上传图片和音频，创建任务、轮询状态，成功后保存结果。</li><li>以“文本 + 音色 + 图片 + 模型参数”作缓存键，固定话术只生成一次。</li><li>若要透明背景，单独抠像或使用人物遮罩；不默认输出带 Alpha。</li></ul></div><div><strong>效果与限制</strong><ul><li>该 API 为异步接口，官方文档提示任务约耗时 5–10 分钟，不适合即时问答。<a href="#s4">[S4]</a></li><li>北京地域原价 480P ¥0.5/秒，720P ¥0.9/秒；按成功成片秒数计费。<a href="#s5">[S5]</a></li><li>30 秒成片约 ¥15 / ¥27；累计 10 分钟约 ¥300 / ¥540，另计 TTS、图片检测等费用。</li><li>云端实时数字人串流是另一类服务，不能由该异步 API 推断其价格和时延。</li></ul></div></div>
+<p><strong>适用：</strong>欢迎语、固定介绍、展示短片。对你更划算的方式是把它当素材生产工具，而非每轮对话都调用。</p>
+<p class="small">实际案例参考：<a href="#v4">Wan2.2-S2V 实测与在线使用</a>、<a href="#v5">S2V 与 InfiniteTalk 对比</a>。这些展示同类模型效果与在线工作流，不代表百炼 API 的响应速度或价目。</p>
+</article>
+</section>
+<section id="cost" class="panel">
+<h2>语音优先：钱更值得花在这里</h2>
+<p>推荐先接国内 TTS API，再补 CPU 离线选项。百炼价目列出 cosyvoice-v3-flash 为 ¥1 / 万字符、cosyvoice-v2 为 ¥2 / 万字符；这里用这两项作估算基准，具体音色与地域以开通时为准。<a href="#s5">[S5]</a></p>
+<p>离线可试 sherpa-onnx + 中英文 Kokoro 或中文 Matcha；先试听中文数字、英文混读与停顿，再测 CPU 生成耗时。离线推理没有按次 API 费，仍有设备、电力与维护成本。<a href="#s3">[S3]</a></p>
+<hr class="rule">
+<h3>小预算计算器</h3>
+<div class="cost-inputs"><label>每日 TTS 计费字符<br><input id="chars" type="number" min="0" max="100000000" step="100" value="3000"></label><label>每月云端生成秒数<br><input id="seconds" type="number" min="0" max="10000000" step="10" value="60"></label></div>
+<div class="cost-results" aria-live="polite"><div>TTS / 月（按 30 天）<strong id="ttsCost">¥9.00–18.00</strong></div><div>480P 视频 / 月<strong id="lowCost">¥30.00</strong></div><div>720P 视频 / 月<strong id="highCost">¥54.00</strong></div></div>
+<p class="footnote">仅估算上述服务用量，视频两档为互斥选项，不是合计费用。未扣优惠或免费额度，未含图片检测、存储、网络及素材制作。</p>
+</section>
+<section class="panel">
+<h2>第一版的实施范围</h2>
+<ol><li><strong>先完成可用链路：</strong>一个人物、文本输入、语音播放、停止、待机 / 说话状态切换、音频缓存。</li><li><strong>先验收素材，再换口型：</strong>透明边缘、循环衔接、音视频一致启动通过后，接入 DH_live mini；以同一段 WAV 对比效果和 CPU 占用。</li><li><strong>最后改善等待：</strong>按标点分句、提前合成下一句、统一音频时钟调度；不要只靠多个计时器分别播放视频和音频。</li><li><strong>可延期功能：</strong>麦克风识别、视觉、多轮记忆与大模型对话。当前文本播报链路无需同时引入这些模块。</li></ol>
+<p class="small">LongCat-Video-Avatar 1.6 可作为离线素材生成候选；官方提供 GPU 推理与量化流程，不能仅凭“开源免费”判断适合弱显卡实时使用。此处未给出未经核验的最低显存结论。<a href="#s7">[S7]</a></p>
+</section>
+<section id="videos">
+<h2>新增：按方案选看的实际用例视频</h2>
+<p class="small">全部为 B 站链接，无需 YouTube 补位。核验范围是可检索的标题、投稿简介或官方仓库引用，未完整观看视频；B 站直接抓取出现 412 限制。匹配程度在每条中说明，不把相近演示当作完全相同的技术实现。</p>
+<div class="video-list">
+<article class="video" id="v1"><span class="tag">方案① · 相近实例</span><h3><a class="title" href="https://www.bilibili.com/video/BV1tiHm6zEt9/" target="_blank" rel="noopener noreferrer">守岸人：回应任务的自定义桌宠 ↗</a></h3><p>实际桌宠界面展示预制 GIF 动作与语音配对，适合参考低算力的状态切换。</p><p><strong>重点看：</strong>00:41 拖动与交互；00:57 GIF、动画节奏、语音字幕配对；01:19 播报设置。</p><p class="small">投稿日期：2026-10-08。上述时间点来自作者简介。展示 GIF 与预置语音；未证实动态 TTS、真人透明视频或准确口型。作者注明 Harness 窗口等为模拟示例。</p></article>
+<article class="video" id="v2"><span class="tag">方案② · 官方演示入口</span><h3><a class="title" href="https://www.bilibili.com/video/BV1UgFFeKEpp" target="_blank" rel="noopener noreferrer">DH_live mini 手机浏览器推理演示 ↗</a></h3><p>链接由 DH_live 官方 README 直接提供，与推荐的轻量引擎路线最贴近。</p><p><strong>重点看：</strong>手机端渲染、人物动作与口型。你的电脑仍需单独测帧率、首句等待和透明背景合成。</p><p class="small">证据：<a href="https://github.com/kleinlee/DH_live" target="_blank" rel="noopener noreferrer">官方仓库</a>。视频页面本次访问受限，未独立核实投稿标题、日期与演示版本。</p></article>
+<article class="video" id="v3"><span class="tag">方案② · 接入用例</span><h3><a class="title" href="https://www.bilibili.com/video/BV19E421c7CQ/" target="_blank" rel="noopener noreferrer">AI 主播：对接 DH_Live，实时麦克风驱动数字人 ↗</a></h3><p>AI-Vtuber 项目作者展示 DH_live 的接入，适合看应用怎么连接语音与数字人。</p><p><strong>重点看：</strong>麦克风驱动人物的流程与实际界面；实现时可把麦克风音频替换为 TTS 输出。</p><p class="small">作者：Ikaros-521 · 2024-08-05 · 页面列出的该分集时长 06:20。较早版本的 DH_live 接入演示，不能作为当前 mini CPU 性能依据。</p></article>
+<article class="video" id="v4"><span class="tag">方案③ · 模型效果 / 在线用例</span><h3><a class="title" href="https://www.bilibili.com/video/BV1bKvKzKEP5/" target="_blank" rel="noopener noreferrer">Wan2.2-S2V：实测案例、模型介绍与在线使用 ↗</a></h3><p>用于判断“照片 + 音频生成视频”的成片表现，简介提供在线试用及工作流入口。</p><p><strong>重点看：</strong>口型、表情与身体动作是否满足需要；把成片表现和生成等待分别评价。</p><p class="small">作者：T8star-Aix · 2025-08-26。不是百炼接口教程；简介含第三方推广，不沿用其中的优惠、免费额度和云 GPU 价格。</p></article>
+<article class="video" id="v5"><span class="tag">方案③ · 对比补充</span><h3><a class="title" href="https://www.bilibili.com/video/BV1ZHeXzmEhx/" target="_blank" rel="noopener noreferrer">Wan2.2-S2V 与 InfiniteTalk：工作流和多时长对比 ↗</a></h3><p>用于观察不同视频时长下的成片稳定性，简介提供 RunningHub 在线工作流。</p><p><strong>重点看：</strong>短片与较长片段的嘴型、人物身份和动作重复；只作模型路线参考。</p><p class="small">投稿日期：2025-08-28。不是已核实的百炼 API 实时演示，也不证明你的弱显卡可本地实时运行。</p></article>
+</div>
+</section>
+<section id="original" class="panel refs">
+<h2>附录 A · 你提供的 7 条 B 站资料</h2>
+<p class="small">以下仅按你提供的标题分类。短链接本次均未成功取得页面正文，项目归属、性能和“永久免费”等宣传均未因此得到确认。保留原链接，便于你手动回看。</p>
+<div class="table-wrap"><table><thead><tr><th>分类 / 对应路线</th><th>原始视频</th><th>目前能判断什么</th><th>建议优先级</th></tr></thead><tbody>
+<tr><td>完整交互应用<br>人物引擎待确认</td><td><a href="https://b23.tv/RK6RZAB" target="_blank" rel="noopener noreferrer">数字人这块最高的山来了：一张照片、实时、有记忆、本地部署</a></td><td>标题描述照片驱动与交互；无法仅凭 1.9k stars 唯一确定项目。不要直接归为 OpenAvatarChat。</td><td>中：参考产品能力；先确认底层项目与硬件。</td></tr>
+<tr><td>桌面语音 + 口型<br>方案②的高配参照</td><td><a href="https://b23.tv/5PxUlbb" target="_blank" rel="noopener noreferrer">桌面 AI 女友：实时语音 + 数字人口型，最低 8G 显存</a></td><td>8G 为标题宣称，未核实；未知是否把 LLM、TTS、人物模型全部计入。</td><td>中低：参考交互，暂不照搬部署。</td></tr>
+<tr><td>无显卡互动<br>优先对应方案②核查</td><td><a href="https://b23.tv/2QqY7jr" target="_blank" rel="noopener noreferrer">完全不需要显卡的实时互动数字人</a></td><td>与你的限制最贴近；可能是 CPU / 网页渲染，也可能依赖远程服务，不能推断就是 DH_live。</td><td>高：确认是否本地推理、自定义形象与收费范围。</td></tr>
+<tr><td>音频驱动视频生成<br>方案③ / 离线素材制作</td><td><a href="https://b23.tv/YhRoNaF" target="_blank" rel="noopener noreferrer">LongCat-Avatar 1.6：照片 + 音频、长视频、ComfyUI 工作流</a></td><td>标题明确 LongCat；模型能力可另据官方仓库核查。长视频稳定性不代表实时生成。</td><td>中：用于研究素材制作；不作首发本地实时引擎。</td></tr>
+<tr><td>本地生成工具<br>具体技术待确认</td><td><a href="https://b23.tv/fIdhqSo" target="_blank" rel="noopener noreferrer">永久免费本地数字人工具：不依靠云端，只消耗设备算力</a></td><td>标题主张本地计算；未知模型、生成速度、许可证和导出限制。</td><td>待定：先取得项目名、显存需求与实测耗时。</td></tr>
+<tr><td>开源数字人<br>具体技术待确认</td><td><a href="https://b23.tv/Hrx2RbK" target="_blank" rel="noopener noreferrer">都问我这数字人咋做的？开源的……而且不是新玩具</a></td><td>只能判断标题宣称开源；不能推断实时、CPU 或透明背景。</td><td>待定：先核查仓库和演示环境。</td></tr>
+<tr><td>本地视频生成工具<br>方案③的本地替代候选</td><td><a href="https://b23.tv/JOW5Jaz" target="_blank" rel="noopener noreferrer">数字人免费生成工具：不消耗积分或会员，依赖本地算力</a></td><td>未证实弱显卡可用，更未证实实时；可能与其他本地工具视频重复介绍同一项目。</td><td>待定：重点比较“生成 10 秒需要多久”。</td></tr>
+</tbody></table></div>
+</section>
+<section id="sources" class="panel refs">
+<h2>附录 B · 技术与价格来源</h2>
+<ol>
+<li id="s1"><a href="https://github.com/kleinlee/DH_live" target="_blank" rel="noopener noreferrer">[S1] DH_live 官方仓库</a><span class="small">CPU / 网页推理、形象准备、前后景处理、官方演示与形象授权说明。</span></li>
+<li id="s2"><a href="https://github.com/HumanAIGC/lite-avatar" target="_blank" rel="noopener noreferrer">[S2] LiteAvatar 官方仓库</a><span class="small">CPU 30fps 为官方描述，非本机实测；提供样例形象数据。</span></li>
+<li id="s3"><a href="https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/index.html" target="_blank" rel="noopener noreferrer">[S3] sherpa-onnx 预训练 TTS 模型</a><span class="small">中文 Matcha、中英文 Kokoro 等模型入口；具体模型许可证另行核对。</span></li>
+<li id="s4"><a href="https://help.aliyun.com/zh/model-studio/wan-s2v-api" target="_blank" rel="noopener noreferrer">[S4] 百炼 wan2.2-s2v API 参考</a><span class="small">图片与音频输入、异步任务、耗时提示和结果查询。</span></li>
+<li id="s5"><a href="https://help.aliyun.com/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">[S5] 百炼模型价格</a> · <a href="https://help.aliyun.com/zh/model-studio/wan2-2-s2v" target="_blank" rel="noopener noreferrer">S2V 模型信息</a><span class="small">TTS 与数字人视频原价；地域、型号、音色和活动变化后应以控制台为准。</span></li>
+<li id="s6"><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs" target="_blank" rel="noopener noreferrer">[S6] MDN 网页视频编码指南</a><span class="small">WebM / VP8 / VP9、Alpha 通道与浏览器兼容性。</span></li>
+<li id="s7"><a href="https://github.com/meituan-longcat/LongCat-Video" target="_blank" rel="noopener noreferrer">[S7] LongCat-Video 官方仓库</a><span class="small">Avatar 1.6 模型、GPU 推理示例与量化配置。</span></li>
+</ol>
+</section>
+</main>
+<footer><p class="footnote">本文件为独立 HTML，可直接双击打开；正文与费用计算离线可用，观看外部视频和访问引用需要联网。视频以原站链接提供，未下载、转载或嵌入第三方视频流。</p><button class="button no-print" type="button" onclick="window.print()">打印 / 另存为 PDF</button></footer>
+<script>
+(()=>{const c=document.getElementById('chars'),s=document.getElementById('seconds');function update(){const chars=Math.max(0,Math.min(100000000,Number(c.value)||0)),sec=Math.max(0,Math.min(10000000,Number(s.value)||0)),base=chars*30/10000;document.getElementById('ttsCost').textContent='¥'+base.toFixed(2)+'–'+(base*2).toFixed(2);document.getElementById('lowCost').textContent='¥'+(sec*.5).toFixed(2);document.getElementById('highCost').textContent='¥'+(sec*.9).toFixed(2)}c.addEventListener('input',update);s.addEventListener('input',update);update()})();
+</script>
+</body>
+</html>

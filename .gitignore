@@ -1,0 +1,13 @@
+.preview-profile/
+__pycache__/
+*.pyc
+*.log
+**/vendor/
+**/data/
+**/verification/
+**/preview-*.png
+brief-*.png
+archives/
+dist/
+build/
+.venv/

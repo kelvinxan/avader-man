@@ -1,0 +1,30 @@
+# 声伴基础版：当前没有第三方 Python 依赖，无需 pip 安装额外库。
+# 本文件可用于 python -m pip install -r requirements.txt；不会安装任何包。
+#
+# 已验证运行环境：Windows + Python 3.14。
+# 非 Python 依赖：Windows PowerShell 5.1、System.Speech、已安装的桌面 TTS 音色。
+# 本机已检测音色：Microsoft Huihui Desktop（中文）、Microsoft Zira Desktop（英文）。
+# 已接入本地自然音色：Microsoft Xiaoxiao、Microsoft Yunxi。
+# 已接入英文自然音色：Microsoft Aria、Jenny、Guy（美式），Sonia、Ryan（英式）。
+# 自然音色额外运行依赖：NaturalVoiceSAPIAdapter v0.2.11 x64 及本地语音资源。
+# 这些依赖位于 vendor/，不是 Python pip 包；注册/恢复见 setup-natural-voices.ps1。
+# 前端需要可播放 WAV / WebM / MP4 的现代浏览器。
+#
+# 使用的 Python 标准库（随 Python 提供，不要通过 pip 安装）：
+# argparse
+# hashlib
+# json
+# os
+# pathlib
+# re
+# subprocess
+# tempfile
+# threading
+# datetime
+# http.server
+# urllib.parse
+# wave
+#
+# 尚未接入，不属于当前依赖：
+# sherpa-onnx / numpy：若之后开发 Kokoro / Matcha CPU TTS 后端再单独添加。
+# 云端 TTS SDK：若之后开发 API 后端，再按选定供应商与接口添加。
