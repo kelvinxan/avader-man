@@ -1,0 +1,47 @@
+const {chromium}=require('C:/Users/admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const fs=require('node:fs'),assert=require('node:assert/strict');
+(async()=>{
+ const fixture=JSON.parse(fs.readFileSync('verification/v2-fixture.json','utf8'));
+ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:1500,height:1000}}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:18765');
+  await page.waitForFunction(()=>document.querySelector('#projects').options.length>=2);
+  await page.locator('#projects').selectOption(fixture.project_id);await page.waitForFunction(()=>document.querySelector('#chapterTitle').value==='A New Beginning'&&document.querySelectorAll('#paragraphs textarea').length===2);
+  assert.equal(await page.locator('.chapter').count(),2);assert.equal(await page.locator('#paragraphs textarea').count(),2);
+  await page.locator('#mode').selectOption('bubble');await page.locator('#save').click();await page.waitForFunction(()=>document.querySelector('#status').textContent==='作品已保存');
+  await page.reload();await page.waitForFunction(()=>document.querySelector('#mode').value==='bubble');
+  await page.locator('#csvFile').setInputFiles('static/template.csv');await page.locator('#importBox').waitFor({state:'visible'});
+  assert.match(await page.locator('#importPreview').innerText(),/跳过/);assert.match(await page.locator('#importPreview').innerText(),/更新/);
+  await page.locator('#cancelImport').click();
+  await page.screenshot({path:'preview-v2-desktop.png',fullPage:true});
+  await page.setViewportSize({width:390,height:844});await page.screenshot({path:'preview-v2-mobile.png',fullPage:true});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const exportResponse=await page.request.post('http://127.0.0.1:18765/api/story',{data:{action:'export',id:fixture.fixture_id}});assert(exportResponse.ok());
+  const zip=await (await page.request.get('http://127.0.0.1:18765'+(await exportResponse.json()).url)).body();fs.writeFileSync('verification/v2-reexport.zip',zip);
+  const child=require('node:child_process');child.execFileSync('C:/Users/admin/AppData/Local/Programs/Python/Python314/python.exe',['-c',"import zipfile;zipfile.ZipFile('verification/v2-reexport.zip').extractall('verification/v2-offline')"]);
+  const context=await browser.newContext({offline:true,viewport:{width:1280,height:850}}),offline=await context.newPage();
+  offline.on('pageerror',e=>errors.push(e.message));const requests=[];offline.on('request',r=>{if(r.url().startsWith('http'))requests.push(r.url())});
+  await offline.goto('file:///'+fixture.offline.replaceAll('\\','/'));
+  assert.equal(await offline.locator('#chapters option').count(),2);assert.match(await offline.locator('#caption').innerText(),/Hello/);
+  await offline.locator('#play').click();await offline.waitForFunction(()=>!document.getElementById('playerAudio').paused);
+  await offline.locator('#pause').click();const paused=await offline.locator('#playerAudio').evaluate(a=>a.currentTime);await offline.waitForTimeout(200);assert(Math.abs((await offline.locator('#playerAudio').evaluate(a=>a.currentTime))-paused)<.05);
+  await offline.locator('#play').click();await offline.waitForFunction(()=>document.getElementById('chapterName').textContent==='Second Chapter',{},{timeout:15000});
+  await offline.waitForFunction(()=>document.getElementById('status').textContent.includes('结束'),{},{timeout:15000});
+  await offline.locator('#chapters').selectOption('0');
+  await offline.evaluate(()=>{s.chapter_gap=1});
+  await offline.locator('#play').click();
+  await offline.waitForFunction(()=>timer!==null,{},{timeout:10000});
+  await offline.locator('#pause').click();await offline.waitForTimeout(1200);
+  assert.equal(await offline.locator('#chapters').inputValue(),'0');
+  await offline.locator('#play').click();await offline.waitForFunction(()=>document.getElementById('chapters').value==='1',{},{timeout:5000});
+  await offline.locator('#stop').click();await offline.locator('#chapters').selectOption('0');
+  await offline.evaluate(()=>{s.cross_chapter=false});await offline.locator('#play').click();
+  await offline.waitForFunction(()=>document.getElementById('status').textContent==='本章结束',{},{timeout:10000});
+  assert.equal(await offline.locator('#chapters').inputValue(),'0');
+  await offline.locator('#chapters').selectOption('0');await offline.locator('#play').click();await offline.waitForFunction(()=>!document.getElementById('playerAudio').paused);await offline.locator('#next').click();await offline.locator('#stop').click();await offline.waitForTimeout(250);assert(await offline.locator('#playerAudio').evaluate(a=>a.paused));
+  await offline.screenshot({path:'preview-v2-offline.png',fullPage:true});
+  assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);
+  console.log('PASS: editor rendering, persistent scene settings, CSV preview, responsive layout, offline file playback, pause/resume, automatic chapter transition, navigation/stop, no network requests or JS errors.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -11,3 +11,4 @@ archives/
 dist/
 build/
 .venv/
+/verify-avatar-script.cjs

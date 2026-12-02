@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
  const browser = await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  const page = await browser.newPage({viewport:{width:1440,height:1100}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://127.0.0.1:18765');
+ await page.goto('http://127.0.0.1:18765/studio-v1');
  await page.locator('#generate').waitFor({state:'visible'});
  await page.waitForFunction(()=>!document.getElementById('generate').disabled);
  await page.locator('#voice').selectOption('Microsoft Xiaoxiao');

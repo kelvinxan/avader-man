@@ -1,4 +1,5 @@
 # 声伴基础版：当前没有第三方 Python 依赖，无需 pip 安装额外库。
+# 2.0 作品、CSV 和导出模块同样仅使用 Python 标准库。
 # 本文件可用于 python -m pip install -r requirements.txt；不会安装任何包。
 #
 # 已验证运行环境：Windows + Python 3.14。

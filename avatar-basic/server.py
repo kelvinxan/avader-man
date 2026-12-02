@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit, parse_qs
 import wave
+import chapters
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data'
@@ -132,7 +133,9 @@ class Handler(BaseHTTPRequestHandler):
         content_types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
                          '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml',
                          '.json': 'application/json; charset=utf-8', '.wav': 'audio/wav',
-                         '.webm': 'video/webm', '.mp4': 'video/mp4'}
+                         '.webm': 'video/webm', '.mp4': 'video/mp4', '.png': 'image/png',
+                         '.jpg': 'image/jpeg', '.webp': 'image/webp', '.csv': 'text/csv; charset=utf-8',
+                         '.zip': 'application/zip'}
         self.send_header('Content-Type', content_types.get(path.suffix, 'application/octet-stream'))
         self.send_header('Content-Length', str(end - start + 1))
         self.send_header('Accept-Ranges', 'bytes')
@@ -155,6 +158,30 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         path = url.path
+        if path == '/api/projects':
+            projects = [json.loads(p.read_text(encoding='utf-8')) for p in chapters.PROJECTS.glob('*.json')]
+            return self.json(200, [dict(id=p['id'], title=p['title'], revision=p['revision']) for p in projects if not p.get('archived')])
+        if path == '/api/project':
+            try:
+                return self.json(200, chapters.decorate(chapters.load(parse_qs(url.query).get('id', [''])[0])))
+            except ValueError as error:
+                return self.json(400, {'error': str(error)})
+        if path == '/player':
+            try:
+                content = chapters.player_html(chapters.load(parse_qs(url.query).get('id', [''])[0]))
+                body = content.encode('utf-8')
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/html; charset=utf-8')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            except ValueError as error:
+                return self.json(400, {'error': str(error)})
+        match = re.fullmatch(r'/(assets|exports)/([a-f0-9]{32,64}\.(png|jpg|webp|zip))', path)
+        if match:
+            folder = chapters.ASSETS if match[1] == 'assets' else chapters.EXPORTS
+            return self.file(folder / match[2], match[1] == 'exports')
         if path == '/api/config':
             return self.json(200, dict(voices=VOICES, media=media_state(), audio_directory=str(AUDIO)))
         if path == '/api/history':
@@ -180,7 +207,8 @@ class Handler(BaseHTTPRequestHandler):
         match = re.fullmatch(r'/media/(idle|speaking)\.(webm|mp4)', path)
         if match:
             return self.file(MEDIA / (match[1] + '.' + match[2]))
-        pages = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css', '/avatar.svg': 'avatar.svg'}
+        pages = {'/': 'story.html', '/studio-v1': 'index.html', '/story.js': 'story.js', '/story.css': 'story.css',
+                 '/template.csv': 'template.csv', '/app.js': 'app.js', '/style.css': 'style.css', '/avatar.svg': 'avatar.svg'}
         if path in pages:
             return self.file(ROOT / 'static' / pages[path])
         return self.json(404, {'error': '页面不存在'})
@@ -195,6 +223,13 @@ class Handler(BaseHTTPRequestHandler):
             if length <= 0 or length > 32 * 1024 * 1024:
                 raise ValueError('请求为空或超过 32MB')
             url = urlsplit(self.path)
+            if url.path == '/api/story':
+                if self.headers.get_content_type() != 'application/json':
+                    raise ValueError('需要 JSON 请求')
+                payload = json.loads(self.rfile.read(length))
+                if not isinstance(payload, dict):
+                    raise ValueError('请求必须为 JSON 对象')
+                return self.json(200, chapters.action(payload))
             if url.path == '/api/generate':
                 if self.headers.get_content_type() != 'application/json' or length > 30000:
                     raise ValueError('需要 JSON 格式的文本请求')
@@ -251,6 +286,7 @@ def main():
     preferred = {f'Microsoft {name}': index for index, name in enumerate(
         ('Aria', 'Jenny', 'Guy', 'Sonia', 'Ryan', 'Xiaoxiao', 'Yunxi'))}
     VOICES.sort(key=lambda v: (preferred.get(v['name'], 7), not v['culture'].startswith('en')))
+    chapters.configure(ROOT, generate, read_record)
     server = LocalHTTPServer(('127.0.0.1', args.port), Handler)
     print(f'Avatar Basic: http://127.0.0.1:{args.port}\nAudio: {AUDIO}', flush=True)
     server.serve_forever()
