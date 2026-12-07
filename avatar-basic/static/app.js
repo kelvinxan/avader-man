@@ -80,7 +80,7 @@ $('defaultAvatar').onclick = () => { useMedia = false; localStorage.setItem('ava
 async function init() {
   updateControls();
   try {
-    const config = await request('/api/config'); $('voice').replaceChildren();
+    const config = await request('/api/config'); document.title=config.display_name+' · 声音库'; document.querySelector('.brand').firstChild.textContent='◉ '+config.display_name+' ';  $('voice').replaceChildren();
     const voiceLabels = {'Microsoft Aria':'Aria · 美式英语自然女声', 'Microsoft Jenny':'Jenny · 美式英语自然女声', 'Microsoft Guy':'Guy · 美式英语自然男声', 'Microsoft Sonia':'Sonia · 英式英语自然女声', 'Microsoft Ryan':'Ryan · 英式英语自然男声', 'Microsoft Xiaoxiao':'晓晓 · 本地自然女声', 'Microsoft Yunxi':'云希 · 本地自然男声', 'Microsoft Huihui Desktop':'慧慧 · 系统女声', 'Microsoft Zira Desktop':'Zira · 系统英文女声'};
     for (const v of config.voices) { const option = document.createElement('option'); option.value = v.name; option.textContent = (voiceLabels[v.name] || v.name.replace('Microsoft ', '')) + ' · ' + v.culture; $('voice').append(option); }
     $('voice').disabled = false; $('generate').disabled = false; $('directory').textContent = config.audio_directory;

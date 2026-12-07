@@ -14,6 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit, parse_qs
 import wave
 import chapters
+import management
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data'
@@ -40,7 +41,16 @@ def read_record(key):
     meta = AUDIO / (key + '.json')
     if not meta.exists() or not (AUDIO / (key + '.wav')).exists():
         return None
-    record = json.loads(meta.read_text(encoding='utf-8'))
+    try:
+        record = json.loads(meta.read_text(encoding='utf-8'))
+        required = ('id', 'text', 'voice', 'rate', 'duration', 'created_at', 'audio_url')
+        if not isinstance(record, dict) or not all(k in record for k in required) or record['id'] != key:
+            return None
+        with wave.open(str(AUDIO / (key + '.wav'))) as stream:
+            if stream.getnframes() <= 0:
+                return None
+    except (ValueError, OSError, EOFError, wave.Error):
+        return None
     record['file_path'] = str(AUDIO / (key + '.wav'))
     return record
 
@@ -160,8 +170,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         path = url.path
+        if path == '/api/management':
+            return self.json(200, management.diagnostics())
         if path == '/api/projects':
-            projects = [json.loads(p.read_text(encoding='utf-8')) for p in chapters.PROJECTS.glob('*.json')]
+            projects, _ = management.projects()
             return self.json(200, [dict(id=p['id'], title=p['title'], revision=p['revision']) for p in projects if not p.get('archived')])
         if path == '/api/project':
             try:
@@ -185,7 +197,7 @@ class Handler(BaseHTTPRequestHandler):
             folder = chapters.ASSETS if match[1] == 'assets' else chapters.EXPORTS
             return self.file(folder / match[2], match[1] == 'exports')
         if path == '/api/config':
-            return self.json(200, dict(voices=VOICES, media=media_state(), audio_directory=str(AUDIO)))
+            return self.json(200, dict(voices=VOICES, media=media_state(), audio_directory=str(AUDIO), **management.branding()))
         if path == '/api/history':
             records = []
             for p in AUDIO.glob('*.json'):
@@ -231,7 +243,8 @@ class Handler(BaseHTTPRequestHandler):
                 payload = json.loads(self.rfile.read(length))
                 if not isinstance(payload, dict):
                     raise ValueError('请求必须为 JSON 对象')
-                return self.json(200, chapters.action(payload))
+                actions = ('app_settings', 'unarchive', 'job_create', 'job_cancel', 'job_retry')
+                return self.json(200, management.action(payload) if payload.get('action') in actions else chapters.action(payload))
             if url.path == '/api/generate':
                 if self.headers.get_content_type() != 'application/json' or length > 30000:
                     raise ValueError('需要 JSON 格式的文本请求')
@@ -289,6 +302,7 @@ def main():
         ('Aria', 'Jenny', 'Guy', 'Sonia', 'Ryan', 'Xiaoxiao', 'Yunxi'))}
     VOICES.sort(key=lambda v: (preferred.get(v['name'], 7), not v['culture'].startswith('en')))
     chapters.configure(ROOT, generate, read_record)
+    management.configure(ROOT, chapters, generate)
     server = LocalHTTPServer(('127.0.0.1', args.port), Handler)
     print(f'Avatar Basic: http://127.0.0.1:{args.port}\nAudio: {AUDIO}', flush=True)
     server.serve_forever()

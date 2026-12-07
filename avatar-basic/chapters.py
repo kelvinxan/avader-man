@@ -202,6 +202,8 @@ def preview(project, text):
 
 def player_html(project, offline=False):
     project = decorate(project)
+    import management
+    project['display_name'] = management.branding()['display_name']
     progress_file = ROOT / 'data' / 'progress' / (project['id'] + '.json')
     if not offline and progress_file.exists():
         project['progress'] = json.loads(progress_file.read_text(encoding='utf-8'))

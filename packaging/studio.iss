@@ -1,22 +1,22 @@
-#define AppVersion "2.0.0-test.1"
+#define AppVersion "3.0.0-dev.1"
 [Setup]
 AppId={{C6BAC045-4507-4BFE-827E-733BD0DD8AE3}
-AppName=声伴章节工作室
+AppName=natural-TTS SAPI
 AppVersion={#AppVersion}
-AppPublisher=Shengban Studio
-DefaultDirName={localappdata}\ShengbanStudio
-DefaultGroupName=声伴章节工作室
+AppPublisher=natural-TTS SAPI
+DefaultDirName={localappdata}\NaturalTTSSAPI
+DefaultGroupName=natural-TTS SAPI
 PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
 DisableProgramGroupPage=yes
 OutputDir=..\dist
-OutputBaseFilename=ShengbanStudio-2.0.0-test.1-win-x64-Setup
+OutputBaseFilename=natural-TTS SAPI-3.0.0-dev.1-win-x64-Setup
 Compression=lzma2/fast
 SolidCompression=yes
 WizardStyle=modern
-UninstallDisplayIcon={app}\ShengbanStudio.exe
+UninstallDisplayIcon={app}\natural-TTS SAPI.exe
 CloseApplications=yes
 RestartApplications=no
 SetupLogging=yes
@@ -29,11 +29,11 @@ Source: "..\build\installer-payload\*"; DestDir: "{app}"; Excludes: "data\*"; Fl
 Source: "..\build\installer-payload\data\*"; DestDir: "{app}\data"; Flags: onlyifdoesntexist uninsneveruninstall recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\声伴章节工作室"; Filename: "{app}\ShengbanStudio.exe"
-Name: "{userdesktop}\声伴章节工作室"; Filename: "{app}\ShengbanStudio.exe"
+Name: "{group}\natural-TTS SAPI"; Filename: "{app}\natural-TTS SAPI.exe"
+Name: "{userdesktop}\natural-TTS SAPI"; Filename: "{app}\natural-TTS SAPI.exe"
 
 [Run]
-Filename: "{app}\ShengbanStudio.exe"; Description: "打开声伴章节工作室"; Flags: nowait postinstall skipifsilent runasoriginaluser
+Filename: "{app}\natural-TTS SAPI.exe"; Description: "打开natural-TTS SAPI"; Flags: nowait postinstall skipifsilent runasoriginaluser
 
 [Code]
 function RunDeployment(Action: String): Boolean;
@@ -48,7 +48,7 @@ function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   Result := '';
   if FileExists(ExpandConstant('{app}\deployment.ps1')) then
-    if not RunDeployment('stop') then Result := 'Please close Shengban Studio before continuing.';
+    if not RunDeployment('stop') then Result := 'Please close natural-TTS SAPI before continuing.';
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);

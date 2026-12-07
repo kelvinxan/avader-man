@@ -33,7 +33,7 @@ class Launcher : ApplicationContext {
             }
             Application.Run(new Launcher());
         } catch (Exception error) {
-            MessageBox.Show("无法启动工作室。\n" + error.Message + "\n\n请查看安装目录中的 desktop.log。", "声伴 2.0", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show("无法启动工作室。\n" + error.Message + "\n\n请查看安装目录中的 desktop.log。", "natural-TTS SAPI 3.0", MessageBoxButtons.OK, MessageBoxIcon.Error);
         } finally {
             try { if (server != null && !server.HasExited) { server.Kill(); server.WaitForExit(3000); } } catch {}
             if (log != null) log.Dispose();
@@ -71,7 +71,7 @@ class Launcher : ApplicationContext {
         menu.Items.Add("打开章节工作室", null, (s, e) => Open(url));
         menu.Items.Add("打开数据文件夹", null, (s, e) => Open(Path.Combine(root, "data")));
         menu.Items.Add("停止并退出", null, (s, e) => ExitThread());
-        tray = new NotifyIcon(); tray.Icon = SystemIcons.Application; tray.Text = "声伴 2.0 · " + port; tray.ContextMenuStrip = menu;
+        tray = new NotifyIcon(); tray.Icon = SystemIcons.Application; tray.Text = "natural-TTS SAPI 3.0 · " + port; tray.ContextMenuStrip = menu;
         tray.DoubleClick += (s, e) => Open(url); tray.Visible = true;
         Open(url);
     }

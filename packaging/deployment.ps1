@@ -9,9 +9,9 @@ $settingNames = @('NarratorVoicePath','NoEdgeVoices','NoAzureVoices','NoNarrator
 
 function Stop-Studio {
     $pythonExe = [IO.Path]::GetFullPath((Join-Path $appRoot 'runtime/python.exe'))
-    $launcherExe = [IO.Path]::GetFullPath((Join-Path $appRoot 'ShengbanStudio.exe'))
+    $launcherExe = [IO.Path]::GetFullPath((Join-Path $appRoot 'natural-TTS SAPI.exe'))
     $serverPath = [IO.Path]::GetFullPath((Join-Path $appRoot 'server.py'))
-    foreach ($proc in Get-CimInstance Win32_Process -Filter "Name = 'python.exe' OR Name = 'ShengbanStudio.exe'") {
+    foreach ($proc in Get-CimInstance Win32_Process -Filter "Name = 'python.exe' OR Name = 'natural-TTS SAPI.exe'") {
         if (($proc.ExecutablePath -eq $pythonExe -and $proc.CommandLine.Contains($serverPath)) -or $proc.ExecutablePath -eq $launcherExe) {
             Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue
         }
