@@ -4,11 +4,12 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / 'avatar-basic'
-PAYLOAD = ROOT / 'build' / 'installer-payload'
+PAYLOAD = ROOT / 'build' / ('installer-payload-' + str(time.time_ns()))
 TOOLS = ROOT / 'build-tools'
 
 
@@ -23,28 +24,27 @@ def main():
     with zipfile.ZipFile(TOOLS / 'python-3.14.0-embed-amd64.zip') as archive:
         archive.extractall(PAYLOAD / 'runtime')
     (PAYLOAD / 'runtime/python314._pth').write_text('python314.zip\n.\n..\n', encoding='utf-8')
-    # Seed only the public test story, not the user's complete library or projects.
-    fixture = json.loads((APP / 'verification/v2-fixture.json').read_text(encoding='utf-8'))
-    source_project = APP / 'data/projects' / (fixture['project_id'] + '.json')
-    project = json.loads(source_project.read_text(encoding='utf-8'))
+    # Build a committed public demo in an isolated output folder, never from user data.
+    project = json.loads((ROOT / 'packaging/demo-project.json').read_text(encoding='utf-8'))
     (PAYLOAD / 'data/projects').mkdir(parents=True, exist_ok=True)
     (PAYLOAD / 'data/audio').mkdir(parents=True, exist_ok=True)
-    (PAYLOAD / 'data/projects' / source_project.name).write_text(json.dumps(project, ensure_ascii=False, indent=2), encoding='utf-8')
+    (PAYLOAD / 'data/projects' / (project['id'] + '.json')).write_text(json.dumps(project, ensure_ascii=False, indent=2), encoding='utf-8')
     import sys
     sys.path.insert(0, str(APP))
     import server
     import chapters
+    server.AUDIO = PAYLOAD / 'data/audio'
+    server.VOICES = json.loads(server.powershell())
     chapters.configure(APP, server.generate, server.read_record)
-    for chapter in chapters.decorate(project)['chapters']:
-        for segment in chapter['segments']:
-            if not segment['audio']:
-                raise RuntimeError('Prepare the bundled demo before packaging')
-            source = APP / 'data' / segment['audio'].lstrip('/')
-            shutil.copy2(source, PAYLOAD / 'data/audio' / source.name)
-            meta = json.loads(source.with_suffix('.json').read_text(encoding='utf-8'))
-            meta.pop('file_path', None)  # Recomputed at runtime after installing elsewhere.
-            (PAYLOAD / 'data/audio' / source.with_suffix('.json').name).write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf-8')
-    license_file = APP / 'vendor/source/NaturalVoiceSAPIAdapter-master/LICENSE.txt'
+    for chapter in project['chapters']:
+        for paragraph in chapter['paragraphs']:
+            for text in chapters.split_text(paragraph['text']):
+                result = server.generate(dict(text=text, voice=project['settings']['voice'], rate=project['settings']['rate']))
+                meta_path = Path(result['file_path']).with_suffix('.json')
+                meta = json.loads(meta_path.read_text(encoding='utf-8'))
+                meta.pop('file_path', None)
+                meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf-8')
+    license_file = APP / 'vendor/licenses/NaturalVoiceSAPIAdapter-LICENSE.txt'
     if license_file.exists():
         shutil.copy2(license_file, PAYLOAD / 'NaturalVoiceSAPIAdapter-LICENSE.txt')
     (PAYLOAD / 'THIRD-PARTY.txt').write_text(
@@ -67,7 +67,7 @@ def main():
     subprocess.run([str(csc), '/nologo', '/target:winexe', '/platform:x64', '/optimize+',
                     '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
                     '/out:' + str(PAYLOAD / 'natural-TTS SAPI.exe'), str(ROOT / 'packaging/Launcher.cs')], check=True)
-    subprocess.run([str(TOOLS / 'inno/ISCC.exe'), str(ROOT / 'packaging/studio.iss')], check=True)
+    subprocess.run([str(TOOLS / 'inno/ISCC.exe'), '/DPayloadRoot=' + str(PAYLOAD), str(ROOT / 'packaging/studio.iss')], check=True)
     installer = ROOT / 'dist/natural-TTS SAPI-3.0.0-dev.1-win-x64-Setup.exe'
     digest = hashlib.sha256(installer.read_bytes()).hexdigest()
     installer.with_suffix('.sha256.txt').write_text(digest + '  ' + installer.name + '\n', encoding='ascii')

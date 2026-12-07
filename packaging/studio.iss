@@ -1,3 +1,6 @@
+#ifndef PayloadRoot
+#define PayloadRoot "..\build\installer-payload"
+#endif
 #define AppVersion "3.0.0-dev.1"
 [Setup]
 AppId={{C6BAC045-4507-4BFE-827E-733BD0DD8AE3}
@@ -25,8 +28,8 @@ SetupLogging=yes
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Files]
-Source: "..\build\installer-payload\*"; DestDir: "{app}"; Excludes: "data\*"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\build\installer-payload\data\*"; DestDir: "{app}\data"; Flags: onlyifdoesntexist uninsneveruninstall recursesubdirs createallsubdirs
+Source: "{#PayloadRoot}\*"; DestDir: "{app}"; Excludes: "data\*"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PayloadRoot}\data\*"; DestDir: "{app}\data"; Flags: onlyifdoesntexist uninsneveruninstall recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\natural-TTS SAPI"; Filename: "{app}\natural-TTS SAPI.exe"

@@ -1,0 +1,47 @@
+{
+  "id": "demo-small-journey",
+  "title": "A Small Journey (Demo)",
+  "revision": 1,
+  "settings": {
+    "voice": "Microsoft Aria",
+    "rate": 0,
+    "cross_chapter": true,
+    "gap": 0.5,
+    "chapter_gap": 1,
+    "mode": "subtitle",
+    "font_size": 24,
+    "text_color": "#ffffff",
+    "opacity": 0.78,
+    "background_color": "#e5ede1",
+    "background": "",
+    "fit": "cover",
+    "avatar_size": 80,
+    "avatar_x": 50
+  },
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "A New Beginning",
+      "paragraphs": [
+        {
+          "id": "p-1",
+          "text": "Welcome to our story. Today we begin a new journey."
+        },
+        {
+          "id": "p-2",
+          "text": "Every small step brings us closer to something wonderful."
+        }
+      ]
+    },
+    {
+      "id": "chapter-2",
+      "title": "The Next Step",
+      "paragraphs": [
+        {
+          "id": "p-1",
+          "text": "A new chapter begins. Thank you for listening."
+        }
+      ]
+    }
+  ]
+}

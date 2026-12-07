@@ -2,6 +2,8 @@
 
 当前开发：`develop/3.0`。3.0 输入计划见 [修改计划](docs/software-plan-v3-v4.md)，已完成内容和后续阶段见 [3.0 开发记录](docs/v3.0/development.md)。界面显示名可在本机管理设置中调整；安装产品名固定为 natural-TTS SAPI。
 
+异地首次开发：先阅读 [双远程与资源恢复说明](docs/remote-development.md)。代码双端同步，`resouce` 分支仅在 GitHub 用 LFS 保存模型；运行 `python scripts/fetch_resources.py` 恢复锁定资源到 vendor。个人作品和生成音频不通过 Git 同步。
+
 ## 版本管理
 
 - `main` / `archive/1.0` / 标签 `v1.0`：开发 2.0 前的 1.0 源码快照。

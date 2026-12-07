@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/kelvinxan/avader-man.git",
+  "branch": "resouce",
+  "commit": "0e0dd5ed3fb44882d06bc5d16a95d806dc3f9a8b",
+  "manifest_sha256": "d7c23505b1795c37c485e8ab1a58ca1030685cf7c24d707272107407bc96a223",
+  "release": "resources-2026-12-07.1"
+}

@@ -1,0 +1,908 @@
+{
+  "schema": 1,
+  "release": "resources-2026-12-07.1",
+  "platform": "windows-x64",
+  "adapter_version": "0.2.11",
+  "files": [
+    {
+      "path": "voices/en-GB-RyanNeural/2057.INI",
+      "size": 963,
+      "sha256": "ba196619d5300283ad2bc85c4481b3a31d40122880401c1db0563b8009cea31e"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/[Content_Types].xml",
+      "size": 757,
+      "sha256": "2902f8a1e83a11c1ab99e49f2ef2cbd1c2035a8247b9585be6e5f2f2015291f2"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/am_v5_decoder.bin",
+      "size": 740781,
+      "sha256": "4996c9f5c322d4943b93c5f2cf240ea3992bf1d05c31b0cc201b8486a4448daa"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/am_v5_encoder.bin",
+      "size": 2161807,
+      "sha256": "3d23a70d464682a0ee0bb4bc63cc562d7058c307235bcdddc8f8f1934a7d9848"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/AppxBlockMap.xml",
+      "size": 37259,
+      "sha256": "50a572b7fd63920c673fe9b93ce1aefed76225d82d4f3ee931db94fa5d78901f"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/AppxManifest.xml",
+      "size": 2260,
+      "sha256": "869ff993e6c27d8590541c75a0070c3a30dd0e2967d2364ee58c9a872b0411ce"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/AppxSignature.p7x",
+      "size": 12063,
+      "sha256": "5279eb87f55ef673dea63f64bc3cf9fa3691314c81934eeaabd4eb942a42b543"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/Assets/Square150x150Logo.png",
+      "size": 5525,
+      "sha256": "dc532f9eec5d306de35625fc6c191bfde5dcf57e27db36755a83f34bf723a5d6"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/Assets/Square44x44Logo.png",
+      "size": 1725,
+      "sha256": "5a88b7c9cc5d4bb4376c0ccfeca08e8877244ea64cdd4ff1f19e40664abc5b1a"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/Assets/StoreLogo.png",
+      "size": 1468,
+      "sha256": "80063d5ebdc78470d733c01f3d8c6dae92b35cc136e29c60964db56459551cbc"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/device_vocoder_v6_streaming.bin",
+      "size": 2406390,
+      "sha256": "ed951226c9d031df37dc5350defd2220137ea0fc5675e0f8b45d485af63ac61c"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/EnGB.address.dat",
+      "size": 4264,
+      "sha256": "9b0d55dad2519653ddb2691221adb7939019b5e037cdcb9e1f1fc1eadbd6211d"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/EnGB.cityname.dat",
+      "size": 2512,
+      "sha256": "3534d0ea190403e5e5934ff25e34e598b73bcb364be8b805eb260aa0e6b131da"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/EnGB.companyname.dat",
+      "size": 4520,
+      "sha256": "0091dd7d1186a0af559d654d1856d01371fc75019bc5045fd1731de2153132d1"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/EnGB.computer.dat",
+      "size": 5016,
+      "sha256": "6ef2ba4effdee3d076ff96976c3ea6686c9a5a79030807cb50932771f814f372"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/EnGB.message.dat",
+      "size": 17128,
+      "sha256": "c7873d5f1379ed44f12f75cadef4058ac05ad25a7b2b3564162aa577a4e1de3f"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/EnGB.name.dat",
+      "size": 16840,
+      "sha256": "04d14648933cbe39007f6b6dbe0748b68fb9342c7bb7f8e2e141aeeb6fde0887"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/MSTTSLocEnGB.dat",
+      "size": 2143200,
+      "sha256": "3f6f2740dbe2cb3419d3c4faa88a6b3f67d7c133ab0362bb6b476e11a2621a7b"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/MSTTSLocEnGB.ini",
+      "size": 1088,
+      "sha256": "a4dcdadcc3219c87f35f96cd33a9f9894b9718513c3f55b3e3ff3b064839495d"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/MSTTSLocEnUS.dat",
+      "size": 23285312,
+      "sha256": "f4ca3b16a041174c5b7b6cce52b8948c1dd2d29886e7efb94e5fce8d2fdca05e"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/phones.txt",
+      "size": 787,
+      "sha256": "f16c3e47624eb2acd74139306f4508d4c9fb42c3baa96fe910de4f2b17d390ce"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/punc.txt",
+      "size": 470,
+      "sha256": "853737a472856ba28d08e5a7fff9f802651450afc4e4bddb687fe0597912a1b5"
+    },
+    {
+      "path": "voices/en-GB-RyanNeural/Tokens.xml",
+      "size": 1074,
+      "sha256": "53964ba415204814c4cdd6368f0e21ef96c8bdde9042f25c86bd836c1da8480b"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/2057.INI",
+      "size": 965,
+      "sha256": "c63ddcf5bde6af4e3a6a817a7788b7b781a27a32f5711fdfbac39d6b91c76435"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/[Content_Types].xml",
+      "size": 757,
+      "sha256": "2902f8a1e83a11c1ab99e49f2ef2cbd1c2035a8247b9585be6e5f2f2015291f2"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/am_v5_decoder.bin",
+      "size": 740781,
+      "sha256": "5d793800ebf0b44196b5f04fd8707165670f88852815c971d9767fd51d14e0fa"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/am_v5_encoder.bin",
+      "size": 2161692,
+      "sha256": "02542790710e8b1c605b6ee926a933268a9a6774aa5b0fde6c6a39cb0cac8e42"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/AppxBlockMap.xml",
+      "size": 37259,
+      "sha256": "6a8911f4637040b85bb495d8e153f98d7002cce340bf9d8b030cbe591512f14d"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/AppxManifest.xml",
+      "size": 2268,
+      "sha256": "71dddb9998cd0c586da8debaabe355f450658b8a24b14f31183751596d98f25a"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/AppxSignature.p7x",
+      "size": 12019,
+      "sha256": "4a5699b6d1ef599a17487c67c5974e4a4d36e79a653997f36c4e2901a8b8384e"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/Assets/Square150x150Logo.png",
+      "size": 5525,
+      "sha256": "dc532f9eec5d306de35625fc6c191bfde5dcf57e27db36755a83f34bf723a5d6"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/Assets/Square44x44Logo.png",
+      "size": 1725,
+      "sha256": "5a88b7c9cc5d4bb4376c0ccfeca08e8877244ea64cdd4ff1f19e40664abc5b1a"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/Assets/StoreLogo.png",
+      "size": 1468,
+      "sha256": "80063d5ebdc78470d733c01f3d8c6dae92b35cc136e29c60964db56459551cbc"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/device_vocoder_v6_streaming.bin",
+      "size": 2406390,
+      "sha256": "896572ac1c4b18d37b8cf7ed9c06e00f43e595617f01b949417efbeb53fcf74f"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/EnGB.address.dat",
+      "size": 4264,
+      "sha256": "9b0d55dad2519653ddb2691221adb7939019b5e037cdcb9e1f1fc1eadbd6211d"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/EnGB.cityname.dat",
+      "size": 2512,
+      "sha256": "3534d0ea190403e5e5934ff25e34e598b73bcb364be8b805eb260aa0e6b131da"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/EnGB.companyname.dat",
+      "size": 4520,
+      "sha256": "0091dd7d1186a0af559d654d1856d01371fc75019bc5045fd1731de2153132d1"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/EnGB.computer.dat",
+      "size": 5016,
+      "sha256": "6ef2ba4effdee3d076ff96976c3ea6686c9a5a79030807cb50932771f814f372"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/EnGB.message.dat",
+      "size": 17128,
+      "sha256": "c7873d5f1379ed44f12f75cadef4058ac05ad25a7b2b3564162aa577a4e1de3f"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/EnGB.name.dat",
+      "size": 16840,
+      "sha256": "04d14648933cbe39007f6b6dbe0748b68fb9342c7bb7f8e2e141aeeb6fde0887"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/MSTTSLocEnGB.dat",
+      "size": 2143200,
+      "sha256": "3f6f2740dbe2cb3419d3c4faa88a6b3f67d7c133ab0362bb6b476e11a2621a7b"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/MSTTSLocEnGB.ini",
+      "size": 1088,
+      "sha256": "a4dcdadcc3219c87f35f96cd33a9f9894b9718513c3f55b3e3ff3b064839495d"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/MSTTSLocEnUS.dat",
+      "size": 23285312,
+      "sha256": "f4ca3b16a041174c5b7b6cce52b8948c1dd2d29886e7efb94e5fce8d2fdca05e"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/phones.txt",
+      "size": 772,
+      "sha256": "0e17fefb513658a1711a54c94cc5254cdb0bc92582d915396fa9bc887b2e727f"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/punc.txt",
+      "size": 158,
+      "sha256": "a62842c242d90dec2342090f0696bcd8d2af41d8fd3e552a9d47abf2dd414f27"
+    },
+    {
+      "path": "voices/en-GB-SoniaNeural/Tokens.xml",
+      "size": 1080,
+      "sha256": "acae338a8e823f30e3f0e32ee4f04ae3b350e97e6cecb3d03556b7e9c149ffbf"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/1033.INI",
+      "size": 1153,
+      "sha256": "5491ba1e33bd022870c5e71a52b9ea46605c8993001f6570de7277716c9607fe"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/[Content_Types].xml",
+      "size": 757,
+      "sha256": "2902f8a1e83a11c1ab99e49f2ef2cbd1c2035a8247b9585be6e5f2f2015291f2"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/am_v5_decoder.bin",
+      "size": 738761,
+      "sha256": "38378dd01c405796bd9a32e8556251265b0c4bb438512cab74b16389b349536d"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/am_v5_encoder.bin",
+      "size": 2255224,
+      "sha256": "b6f647cc17c8db0a3016c0c3652f4d9418e0f958ded5218fdf4f4fdaf1ea99a8"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/AppxBlockMap.xml",
+      "size": 22675,
+      "sha256": "d518e6ac722f6cb27d0b527fdfc4c34a1d3cc5fc585a4a72da67b474a0a678f3"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/AppxManifest.xml",
+      "size": 2255,
+      "sha256": "f61c871d50932082876020d95c8a3c085c98712c9bb6695aef45b34699e9e108"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/AppxSignature.p7x",
+      "size": 12063,
+      "sha256": "3fef9a70f1de0960274c4dbc52e361d5443759884837c6ada9004cd6f229f46f"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/Assets/Square150x150Logo.png",
+      "size": 5525,
+      "sha256": "dc532f9eec5d306de35625fc6c191bfde5dcf57e27db36755a83f34bf723a5d6"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/Assets/Square44x44Logo.png",
+      "size": 1725,
+      "sha256": "5a88b7c9cc5d4bb4376c0ccfeca08e8877244ea64cdd4ff1f19e40664abc5b1a"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/Assets/StoreLogo.png",
+      "size": 1468,
+      "sha256": "80063d5ebdc78470d733c01f3d8c6dae92b35cc136e29c60964db56459551cbc"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/device_vocoder_v5_streaming.bin",
+      "size": 3193773,
+      "sha256": "3c65fd37e2e9fc29d22de2d2bdcbf71b784ef2efa416f0729c6a0fb68e5181ab"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/EnUS.address.dat",
+      "size": 161272,
+      "sha256": "2f974b6d8402d6987d51064efe002292d90755d470297786f1e4ea1ed12d5879"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/EnUS.companyname.dat",
+      "size": 2608,
+      "sha256": "ea0b977c9615df250fd18311503461cf26b8ce5afd0007bd19ed25b31d2e9033"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/EnUS.computer.dat",
+      "size": 3648,
+      "sha256": "820685cc61143a6f8e89ef6a7efc909ca716573c0e424cd53b203753b1ba7766"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/EnUS.media.dat",
+      "size": 12376,
+      "sha256": "ce4909508617e302f9e54a4de683232bd020691a00f298b5b9e2bc1f180c637c"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/EnUS.message.dat",
+      "size": 16712,
+      "sha256": "9fbc9aaa1ce3b12aaa58a0847e7de67730f6832d37ad068eacc85e2d89d83e39"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/EnUS.name.dat",
+      "size": 1509440,
+      "sha256": "586882d0e70fb67dfdba7de3ecb4561d29addc553c54d0e18bcaa1f1581acd69"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/MSTTSLocEnUS.dat",
+      "size": 9787032,
+      "sha256": "2b63d21406f3254ce2ccec3a54ae2310545cd1d4dd71c2eafe476aea03f09e61"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/MSTTSLocEnUS.ini",
+      "size": 692,
+      "sha256": "bb5b187f125b21c3c529e6180b1fe867959c1ceaa2e3be497922fbb81ff44b65"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/phones.txt",
+      "size": 853,
+      "sha256": "24b9a2d6c3fa5d80364cff5286057679dc0876662eeb13b66653ae4ee88c80ca"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/punc.txt",
+      "size": 134,
+      "sha256": "c003400ee76e6865a094fc67e38f12a1a1d26f9692aa9fd5d1182c835a00017f"
+    },
+    {
+      "path": "voices/en-US-AriaNeural/Tokens.xml",
+      "size": 1071,
+      "sha256": "44df3b048e065784fb967ef2e19f0b3403751809113c652bec763307e724aa08"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/1033.INI",
+      "size": 1199,
+      "sha256": "a00e7fa3630cedda160643c0081c22d28911f846d6e4f45733d359086de11fc2"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/[Content_Types].xml",
+      "size": 757,
+      "sha256": "2902f8a1e83a11c1ab99e49f2ef2cbd1c2035a8247b9585be6e5f2f2015291f2"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/am_v5_decoder.bin",
+      "size": 799668,
+      "sha256": "d6c986731012d3d97e44e2227414b9d9f215eb51b25c010230b2c54d6e5957f8"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/am_v5_encoder.bin",
+      "size": 2799372,
+      "sha256": "52535366beda7cf798bcd0d6b541db51c71400b1c3187d2b7015e64c50d83b22"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/AppxBlockMap.xml",
+      "size": 22456,
+      "sha256": "cfb7bb7ef7921910c0663c79b2e17c4db7dd295d04eb32526b8afb7a728f8c78"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/AppxManifest.xml",
+      "size": 2247,
+      "sha256": "17be4aa9e294d9d794c96ec5e5d8f3efccafa37c73d8883eb0c4c84d5da0feda"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/AppxSignature.p7x",
+      "size": 12019,
+      "sha256": "a3dac5d1772a52ce90a5c9ca5ba1a2c300879c06fea7700ed4ac8aa4e248360e"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/Assets/Square150x150Logo.png",
+      "size": 5525,
+      "sha256": "dc532f9eec5d306de35625fc6c191bfde5dcf57e27db36755a83f34bf723a5d6"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/Assets/Square44x44Logo.png",
+      "size": 1725,
+      "sha256": "5a88b7c9cc5d4bb4376c0ccfeca08e8877244ea64cdd4ff1f19e40664abc5b1a"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/Assets/StoreLogo.png",
+      "size": 1468,
+      "sha256": "80063d5ebdc78470d733c01f3d8c6dae92b35cc136e29c60964db56459551cbc"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/device_vocoder_v6_streaming.bin",
+      "size": 2397280,
+      "sha256": "815b282e4fddbd4912c2cf6390b2a0109c9f0e9519c32265beae19ff16091933"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/EnUS.address.dat",
+      "size": 161272,
+      "sha256": "2f974b6d8402d6987d51064efe002292d90755d470297786f1e4ea1ed12d5879"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/EnUS.companyname.dat",
+      "size": 2608,
+      "sha256": "ea0b977c9615df250fd18311503461cf26b8ce5afd0007bd19ed25b31d2e9033"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/EnUS.computer.dat",
+      "size": 3648,
+      "sha256": "820685cc61143a6f8e89ef6a7efc909ca716573c0e424cd53b203753b1ba7766"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/EnUS.media.dat",
+      "size": 12376,
+      "sha256": "ce4909508617e302f9e54a4de683232bd020691a00f298b5b9e2bc1f180c637c"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/EnUS.message.dat",
+      "size": 16712,
+      "sha256": "9fbc9aaa1ce3b12aaa58a0847e7de67730f6832d37ad068eacc85e2d89d83e39"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/EnUS.name.dat",
+      "size": 1509440,
+      "sha256": "586882d0e70fb67dfdba7de3ecb4561d29addc553c54d0e18bcaa1f1581acd69"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/MSTTSLocEnUS.dat",
+      "size": 9787032,
+      "sha256": "2b63d21406f3254ce2ccec3a54ae2310545cd1d4dd71c2eafe476aea03f09e61"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/MSTTSLocEnUS.ini",
+      "size": 692,
+      "sha256": "bb5b187f125b21c3c529e6180b1fe867959c1ceaa2e3be497922fbb81ff44b65"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/phones.txt",
+      "size": 795,
+      "sha256": "d9d192d018539572083c44d3c7f9fea1cb81a88c4ef639c1eda2f0919b7d4585"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/punc.txt",
+      "size": 134,
+      "sha256": "c003400ee76e6865a094fc67e38f12a1a1d26f9692aa9fd5d1182c835a00017f"
+    },
+    {
+      "path": "voices/en-US-GuyNeural/Tokens.xml",
+      "size": 1072,
+      "sha256": "9971f41c349751fd53eb4c2707d65fa3df17e0cab28a8bdfca055df4235ec648"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/1033.INI",
+      "size": 1153,
+      "sha256": "8535d4221eb3ab989867112165fcae3c7e1d084c2fa13235f0872ef0434958be"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/[Content_Types].xml",
+      "size": 757,
+      "sha256": "2902f8a1e83a11c1ab99e49f2ef2cbd1c2035a8247b9585be6e5f2f2015291f2"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/am_v5_decoder.bin",
+      "size": 738756,
+      "sha256": "a4842c5207780a8cd43e44d744424c8a1ad4a4a79eea43c932e15047ff096b57"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/am_v5_encoder.bin",
+      "size": 2308435,
+      "sha256": "9ee093dd7b9ce423ff503c5a2b3205b86d9e8ab0842440d0f15665201e146277"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/AppxBlockMap.xml",
+      "size": 21872,
+      "sha256": "5191d8433bae4898b75740d55c9fedf79a3a87eed9c473d7c143b266164da154"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/AppxManifest.xml",
+      "size": 2263,
+      "sha256": "28ef85b8cd22168c2a8f91139e74e6358a19f076368c4d41b103e1f47f54692d"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/AppxSignature.p7x",
+      "size": 12061,
+      "sha256": "4216ff7b418288ba2aa978ae529a6d6e3cda506296a6e533243e44877d89e9d0"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/Assets/Square150x150Logo.png",
+      "size": 5525,
+      "sha256": "dc532f9eec5d306de35625fc6c191bfde5dcf57e27db36755a83f34bf723a5d6"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/Assets/Square44x44Logo.png",
+      "size": 1725,
+      "sha256": "5a88b7c9cc5d4bb4376c0ccfeca08e8877244ea64cdd4ff1f19e40664abc5b1a"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/Assets/StoreLogo.png",
+      "size": 1468,
+      "sha256": "80063d5ebdc78470d733c01f3d8c6dae92b35cc136e29c60964db56459551cbc"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/device_vocoder_v6_streaming.bin",
+      "size": 2397280,
+      "sha256": "60a3331d67e79519cdffdc5819c4be74a52734f5852c02ab57105eb3943b6542"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/EnUS.address.dat",
+      "size": 161272,
+      "sha256": "2f974b6d8402d6987d51064efe002292d90755d470297786f1e4ea1ed12d5879"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/EnUS.companyname.dat",
+      "size": 2608,
+      "sha256": "ea0b977c9615df250fd18311503461cf26b8ce5afd0007bd19ed25b31d2e9033"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/EnUS.computer.dat",
+      "size": 3648,
+      "sha256": "820685cc61143a6f8e89ef6a7efc909ca716573c0e424cd53b203753b1ba7766"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/EnUS.media.dat",
+      "size": 12376,
+      "sha256": "ce4909508617e302f9e54a4de683232bd020691a00f298b5b9e2bc1f180c637c"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/EnUS.message.dat",
+      "size": 16712,
+      "sha256": "9fbc9aaa1ce3b12aaa58a0847e7de67730f6832d37ad068eacc85e2d89d83e39"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/EnUS.name.dat",
+      "size": 1509440,
+      "sha256": "586882d0e70fb67dfdba7de3ecb4561d29addc553c54d0e18bcaa1f1581acd69"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/MSTTSLocEnUS.dat",
+      "size": 9787032,
+      "sha256": "2b63d21406f3254ce2ccec3a54ae2310545cd1d4dd71c2eafe476aea03f09e61"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/MSTTSLocEnUS.ini",
+      "size": 692,
+      "sha256": "bb5b187f125b21c3c529e6180b1fe867959c1ceaa2e3be497922fbb81ff44b65"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/phones.txt",
+      "size": 853,
+      "sha256": "24b9a2d6c3fa5d80364cff5286057679dc0876662eeb13b66653ae4ee88c80ca"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/punc.txt",
+      "size": 134,
+      "sha256": "c003400ee76e6865a094fc67e38f12a1a1d26f9692aa9fd5d1182c835a00017f"
+    },
+    {
+      "path": "voices/en-US-JennyNeural/Tokens.xml",
+      "size": 1075,
+      "sha256": "5ae8ff05d9a3b619c01f1d726452dae8f5f80b95fd38abdd25f3b6ebc428035b"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/2052.BR0",
+      "size": 5236588,
+      "sha256": "750915260716157a7c3d141371350af5cbdcacf4194dd961c22c42735048ee79"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/2052.BR2",
+      "size": 3372304,
+      "sha256": "964a5daa1b44a4d81158bb31f9a305681cd2040b6d8352119dbe02617a2edfa8"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/2052.BR3",
+      "size": 1002448,
+      "sha256": "93935a57048a3cfd842de7fd8abbe2d26ebe0f5e4e6d9c176e745917590e53ff"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/2052.INI",
+      "size": 1449,
+      "sha256": "90c293efbffef86d2364b7f784d4489ffdac7961cfbd656a5df20c26705c9ce2"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/[Content_Types].xml",
+      "size": 952,
+      "sha256": "f7782c1dd2344470c5049d6c0e66689b0c85058921409023c85a5f74146d9414"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/am_v5_decoder.bin",
+      "size": 741424,
+      "sha256": "aabff43a1f02e7775566e84eaa3b5f75c9fead317c6a81ea8fb50b756a79c4d1"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/am_v5_encoder.bin",
+      "size": 2254502,
+      "sha256": "3ad3879c7ca6704caaf8c6a8591d5f1c0ea2fac3435d6825271713ae0eb909d5"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/AppxBlockMap.xml",
+      "size": 84266,
+      "sha256": "c0d8e7494fe122bc844b59f673eb192102ec5cb6ea1f35316ae983e8335978f9"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/AppxManifest.xml",
+      "size": 2211,
+      "sha256": "6cafdca2b63c09eb79909b28761f82667d52b200f3bc25302f496858144fca2c"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/AppxSignature.p7x",
+      "size": 12239,
+      "sha256": "756d928afc947d35057a8f25f9eedcce8f733209be071c5bfd276824b8ea4eea"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/Assets/Square150x150Logo.png",
+      "size": 5525,
+      "sha256": "dc532f9eec5d306de35625fc6c191bfde5dcf57e27db36755a83f34bf723a5d6"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/Assets/Square44x44Logo.png",
+      "size": 1725,
+      "sha256": "5a88b7c9cc5d4bb4376c0ccfeca08e8877244ea64cdd4ff1f19e40664abc5b1a"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/Assets/StoreLogo.png",
+      "size": 1468,
+      "sha256": "80063d5ebdc78470d733c01f3d8c6dae92b35cc136e29c60964db56459551cbc"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/device_vocoder_v6_streaming.bin",
+      "size": 2397923,
+      "sha256": "998f4ef9d28291adbc059ba9d860e685e10899ee9590ea8c426318f8ad524cbd"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/MSTTSLocEnUS.dat",
+      "size": 9787032,
+      "sha256": "2b63d21406f3254ce2ccec3a54ae2310545cd1d4dd71c2eafe476aea03f09e61"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/MSTTSLocZhCN.dat",
+      "size": 47706968,
+      "sha256": "798ec1a10e4b254bc4d2904a126c5c5d5c1b401c999c9f28872daf5bf626b0aa"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/MSTTSLocZhCN.ini",
+      "size": 886,
+      "sha256": "d73dd679c4ef9c18742507f46e6b307004985ddcdfba2af7ac3414f3a8d1df75"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/phones.txt",
+      "size": 1440,
+      "sha256": "f9eb5982870a9c30bea6d764571289c367fc3af83c97c14436e652ea329f3247"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/punc.txt",
+      "size": 184,
+      "sha256": "ec66f845970f3944c7954774099b457f86e55fdca02449d6d098fd0da7af41e5"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/Tokens.xml",
+      "size": 1023,
+      "sha256": "4dd4d29e4b345e11463eed4ce34559b521dbb175544d152c37a8bc030196a51a"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/ZhCN.address.dat",
+      "size": 57288,
+      "sha256": "3407daaea9a47ea941d5dc07ff1940a4f647c62e67438c3f16a221b35b9fad0b"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/ZhCN.erhua.dat",
+      "size": 69504,
+      "sha256": "129a1c3bdcee3f0df8faa8fe9c54a9b302cd836ffaf4fb6974bf6dc95917a203"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/ZhCN.message.dat",
+      "size": 51600,
+      "sha256": "80fb9364e6fc925905a5b4b4aeacd510f4a9b6bc9b6a7a8b33e5cb84bc9a17ba"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/ZhCN.mixlingual.dat",
+      "size": 10160,
+      "sha256": "18f95ed89b0cf956aa6660309b393eceb659c6cd0dc97275990aa9a8890da31a"
+    },
+    {
+      "path": "voices/zh-CN-XiaoxiaoNeural/ZhCN.name.dat",
+      "size": 35024,
+      "sha256": "0493257482241047c89f86b23ea7230b65df4b2bc477ae34aa40a98949eb7389"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/2052.BR0",
+      "size": 5236588,
+      "sha256": "750915260716157a7c3d141371350af5cbdcacf4194dd961c22c42735048ee79"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/2052.BR2",
+      "size": 3372304,
+      "sha256": "964a5daa1b44a4d81158bb31f9a305681cd2040b6d8352119dbe02617a2edfa8"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/2052.BR3",
+      "size": 1002448,
+      "sha256": "93935a57048a3cfd842de7fd8abbe2d26ebe0f5e4e6d9c176e745917590e53ff"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/2052.INI",
+      "size": 1447,
+      "sha256": "1657f0cc64fe0de68f9eb955af586b33b6d01b53bddec83a850ccfcae88b0c7b"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/[Content_Types].xml",
+      "size": 952,
+      "sha256": "4b615090682829a2cc1f6934d83550868e1bd6b7e964a5e746b58d2cbf2924ba"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/am_v5_decoder.bin",
+      "size": 741424,
+      "sha256": "c88f2ca6c78dffbe76cfe876b543127df30799866817d7d4fca748c9d9b2d87f"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/am_v5_encoder.bin",
+      "size": 2253478,
+      "sha256": "70fa715bc99c03685d6015ebbd86a11b8905e1507d0a690ef00f527aa38f4720"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/AppxBlockMap.xml",
+      "size": 84266,
+      "sha256": "7a77e38284824984dd196dabb3503a6d88111e971e5d7366b60639167dcbb45a"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/AppxManifest.xml",
+      "size": 2186,
+      "sha256": "add57281697d39f6ed6a6515397a96343c788a70319280bc8db7e81ae608b265"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/AppxSignature.p7x",
+      "size": 12212,
+      "sha256": "8e5c0717a08ca75079a105bf90ccae9383b90e3158262c2f26412843107acb07"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/Assets/Square150x150Logo.png",
+      "size": 5525,
+      "sha256": "dc532f9eec5d306de35625fc6c191bfde5dcf57e27db36755a83f34bf723a5d6"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/Assets/Square44x44Logo.png",
+      "size": 1725,
+      "sha256": "5a88b7c9cc5d4bb4376c0ccfeca08e8877244ea64cdd4ff1f19e40664abc5b1a"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/Assets/StoreLogo.png",
+      "size": 1468,
+      "sha256": "80063d5ebdc78470d733c01f3d8c6dae92b35cc136e29c60964db56459551cbc"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/device_vocoder_v6_streaming.bin",
+      "size": 2407033,
+      "sha256": "72bea2a22425e3663a8fbee1b6325bdd17ea9febb55e24d38efac7557e4259b4"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/MSTTSLocEnUS.dat",
+      "size": 9787032,
+      "sha256": "2b63d21406f3254ce2ccec3a54ae2310545cd1d4dd71c2eafe476aea03f09e61"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/MSTTSLocZhCN.dat",
+      "size": 47706968,
+      "sha256": "798ec1a10e4b254bc4d2904a126c5c5d5c1b401c999c9f28872daf5bf626b0aa"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/MSTTSLocZhCN.ini",
+      "size": 886,
+      "sha256": "d73dd679c4ef9c18742507f46e6b307004985ddcdfba2af7ac3414f3a8d1df75"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/phones.txt",
+      "size": 1436,
+      "sha256": "f3d98be92c33694eea24fea89327feb4095b607b8c1108e0dd097129549450bf"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/punc.txt",
+      "size": 232,
+      "sha256": "f422de1f35ce9c9719b2f1061442db95eefad7fce4c8cc922f829cff57d18dfc"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/Tokens.xml",
+      "size": 1012,
+      "sha256": "2c7f61f6ad00047b88b6af4fb36467e1ba242a7c53b0edbbe9dd31437f3e5574"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/ZhCN.address.dat",
+      "size": 57288,
+      "sha256": "3407daaea9a47ea941d5dc07ff1940a4f647c62e67438c3f16a221b35b9fad0b"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/ZhCN.erhua.dat",
+      "size": 69504,
+      "sha256": "129a1c3bdcee3f0df8faa8fe9c54a9b302cd836ffaf4fb6974bf6dc95917a203"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/ZhCN.message.dat",
+      "size": 51600,
+      "sha256": "80fb9364e6fc925905a5b4b4aeacd510f4a9b6bc9b6a7a8b33e5cb84bc9a17ba"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/ZhCN.mixlingual.dat",
+      "size": 10160,
+      "sha256": "18f95ed89b0cf956aa6660309b393eceb659c6cd0dc97275990aa9a8890da31a"
+    },
+    {
+      "path": "voices/zh-CN-YunxiNeural/ZhCN.name.dat",
+      "size": 35024,
+      "sha256": "0493257482241047c89f86b23ea7230b65df4b2bc477ae34aa40a98949eb7389"
+    },
+    {
+      "path": "runtimes/windows-x64/Microsoft.CognitiveServices.Speech.core.dll",
+      "size": 2286632,
+      "sha256": "c32ce78cc3d35efd34248145c0bb48cedc85b126ce32fd658b8399279e3f1402"
+    },
+    {
+      "path": "runtimes/windows-x64/Microsoft.CognitiveServices.Speech.extension.audio.sys.dll",
+      "size": 128544,
+      "sha256": "f8966b693caeae4686cf3841a037cb8a2a5e24140163acd52371ee689094015c"
+    },
+    {
+      "path": "runtimes/windows-x64/Microsoft.CognitiveServices.Speech.extension.embedded.tts.dll",
+      "size": 5932088,
+      "sha256": "83a48ebc4d19c633ee961a248125965887a95175d8bc5ffbdb8c8bbd865b04d5"
+    },
+    {
+      "path": "runtimes/windows-x64/Microsoft.CognitiveServices.Speech.extension.kws.dll",
+      "size": 311864,
+      "sha256": "12274733fdcf91b82a54b51a56adaa2ce9fee7b6895a3e1370ce17e0a5b6f0e8"
+    },
+    {
+      "path": "runtimes/windows-x64/Microsoft.CognitiveServices.Speech.extension.kws.ort.dll",
+      "size": 2076704,
+      "sha256": "223b787b0005e6f4ec580b0a57d2d3e662e060a3dfff212eb8c9a1950736680b"
+    },
+    {
+      "path": "runtimes/windows-x64/Microsoft.CognitiveServices.Speech.extension.lu.dll",
+      "size": 381984,
+      "sha256": "317039d731b607ad236a46012324758027775ead98e3087989eb46b396c502b3"
+    },
+    {
+      "path": "runtimes/windows-x64/Microsoft.CognitiveServices.Speech.extension.onnxruntime.dll",
+      "size": 7824944,
+      "sha256": "08bb9b9b72264ba1d05a3be45921d30a50f2decccd67868101811256d9e69328"
+    },
+    {
+      "path": "runtimes/windows-x64/Microsoft.CognitiveServices.Speech.extension.telemetry.dll",
+      "size": 1383968,
+      "sha256": "f233baa829d2d90de2ac743b9af9b0044d938a84c807dc00c1287ab22cd1bc4b"
+    },
+    {
+      "path": "runtimes/windows-x64/msvcp140.dll",
+      "size": 643512,
+      "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+    },
+    {
+      "path": "runtimes/windows-x64/msvcp140_codecvt_ids.dll",
+      "size": 31160,
+      "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78"
+    },
+    {
+      "path": "runtimes/windows-x64/NaturalVoiceSAPIAdapter.dll",
+      "size": 6517760,
+      "sha256": "33b97271711b030e3d3caf81b6562343af45de3ef0f4fc743474419189021901"
+    },
+    {
+      "path": "runtimes/windows-x64/SpeechSDKPatcher.exe",
+      "size": 167424,
+      "sha256": "978bc1e28525f25e67dcda97132a468028960ab7b507bcef60766583e4aaa22d"
+    },
+    {
+      "path": "runtimes/windows-x64/SpeechSDKShim.dll",
+      "size": 386048,
+      "sha256": "cb547045a33454ef84c9994500b6f7eab74d6f79ea4e24b7abf2b49afe7d4c70"
+    },
+    {
+      "path": "runtimes/windows-x64/TtsApplication.exe",
+      "size": 951296,
+      "sha256": "72edf38447a6925e43767f891a07a56d58949a2fae328a3d24cf80e26dad6f9e"
+    },
+    {
+      "path": "runtimes/windows-x64/ucrtbase.dll",
+      "size": 1395512,
+      "sha256": "9601850e2ede2cd86b441223557cae0fa7f5e33b1dd9d481c58c8cc2d688bdc3"
+    },
+    {
+      "path": "runtimes/windows-x64/vcruntime140.dll",
+      "size": 178616,
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+    },
+    {
+      "path": "runtimes/windows-x64/vcruntime140_1.dll",
+      "size": 50112,
+      "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+    }
+  ],
+  "sources": {
+    "adapter": "https://github.com/gexgd0419/NaturalVoiceSAPIAdapter/releases/tag/v0.2.11",
+    "voices": "https://github.com/gexgd0419/NaturalVoiceSAPIAdapter/wiki/Narrator-natural-voice-download-links"
+  },
+  "notes": "Third-party Microsoft voice/runtime resources retain their original terms. This branch does not include user projects, generated speech, downloads or build caches."
+}
