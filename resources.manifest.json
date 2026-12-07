@@ -904,5 +904,49 @@
     "adapter": "https://github.com/gexgd0419/NaturalVoiceSAPIAdapter/releases/tag/v0.2.11",
     "voices": "https://github.com/gexgd0419/NaturalVoiceSAPIAdapter/wiki/Narrator-natural-voice-download-links"
   },
-  "notes": "Third-party Microsoft voice/runtime resources retain their original terms. This branch does not include user projects, generated speech, downloads or build caches."
+  "notes": "Third-party Microsoft voice/runtime resources retain their original terms. This branch does not include user projects, generated speech, downloads or build caches.",
+  "voices": [
+    {
+      "directory": "en-GB-RyanNeural",
+      "package": "MicrosoftWindows.Voice.en-GB.Ryan.1",
+      "version": "1.0.3.0",
+      "architecture": "x64"
+    },
+    {
+      "directory": "en-GB-SoniaNeural",
+      "package": "MicrosoftWindows.Voice.en-GB.Sonia.1",
+      "version": "1.0.3.0",
+      "architecture": "x64"
+    },
+    {
+      "directory": "en-US-AriaNeural",
+      "package": "MicrosoftWindows.Voice.en-US.Aria.1",
+      "version": "1.0.8.0",
+      "architecture": "x64"
+    },
+    {
+      "directory": "en-US-GuyNeural",
+      "package": "MicrosoftWindows.Voice.en-US.Guy.1",
+      "version": "1.0.5.0",
+      "architecture": "x64"
+    },
+    {
+      "directory": "en-US-JennyNeural",
+      "package": "MicrosoftWindows.Voice.en-US.Jenny.1",
+      "version": "1.0.8.0",
+      "architecture": "x64"
+    },
+    {
+      "directory": "zh-CN-XiaoxiaoNeural",
+      "package": "MicrosoftWindows.Voice.zh-CN.Xiaoxiao.1",
+      "version": "1.0.10.0",
+      "architecture": "x64"
+    },
+    {
+      "directory": "zh-CN-YunxiNeural",
+      "package": "MicrosoftWindows.Voice.zh-CN.Yunxi.1",
+      "version": "1.0.5.0",
+      "architecture": "x64"
+    }
+  ]
 }

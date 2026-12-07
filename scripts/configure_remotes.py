@@ -17,6 +17,7 @@ def main():
         subprocess.run(['git', 'config', '--unset-all', f'remote.{name}.push'], cwd=ROOT, capture_output=True)
         for branch in BRANCHES:
             subprocess.run(['git', 'config', '--add', f'remote.{name}.push', f'refs/heads/{branch}:refs/heads/{branch}'], cwd=ROOT, check=True)
+    subprocess.run(['git', 'config', 'lfs.https://gitee.com/kelvinxan/avader-man.git/info/lfs.locksverify', 'false'], cwd=ROOT, check=True)
     print('Code remotes configured. resouce is intentionally excluded from default pushes.')
 
 

@@ -19,6 +19,11 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def manifest_digest(path):
+    # Git checkouts may use CRLF; canonicalize manifest text only, never model bytes.
+    return hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+
+
 def destination(relative):
     if relative.startswith('voices/'):
         suffix, base = relative[7:], ROOT / 'avatar-basic/vendor/voices'
@@ -35,15 +40,16 @@ def destination(relative):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--verify-only', action='store_true', help='Check installed resources without network access')
+    parser.add_argument('--cache', type=Path, help='Reuse a previously downloaded GitHub resource cache')
     args = parser.parse_args()
     lock = json.loads((ROOT / 'resources.lock.json').read_text(encoding='utf-8'))
     manifest_path = ROOT / 'resources.manifest.json'
-    if digest(manifest_path) != lock['manifest_sha256']:
+    if manifest_digest(manifest_path) != lock['manifest_sha256']:
         raise RuntimeError('Resource manifest does not match the lock file')
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
     if not args.verify_only:
         run(['git', 'lfs', 'version'])
-        cache = ROOT / 'build/resource-cache'
+        cache = args.cache.resolve() if args.cache else ROOT / 'build/resource-cache'
         env = dict(os.environ, GIT_LFS_SKIP_SMUDGE='1', GIT_TERMINAL_PROMPT='0')
         if not (cache / '.git').exists():
             if cache.exists():
@@ -56,7 +62,7 @@ def main():
         run(['git', '-C', str(cache), 'lfs', 'install', '--local'])
         run(['git', '-C', str(cache), 'fetch', 'origin', lock['branch']], env=env)
         run(['git', '-C', str(cache), 'checkout', '--detach', lock['commit']], env=env)
-        if digest(cache / 'manifest.json') != lock['manifest_sha256']:
+        if manifest_digest(cache / 'manifest.json') != lock['manifest_sha256']:
             raise RuntimeError('Downloaded manifest mismatch')
         run(['git', '-C', str(cache), 'lfs', 'fetch', 'origin', lock['commit']])
         run(['git', '-C', str(cache), 'lfs', 'checkout'])
