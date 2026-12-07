@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "release": "resources-2026-12-07.1",
+  "release": "resources-2026-12-07.2",
   "platform": "windows-x64",
   "adapter_version": "0.2.11",
   "files": [
@@ -815,6 +815,46 @@
       "sha256": "0493257482241047c89f86b23ea7230b65df4b2bc477ae34aa40a98949eb7389"
     },
     {
+      "path": "runtimes/whisper-cpp-x64/ggml-base.dll",
+      "size": 536064,
+      "sha256": "61c9c57f49f380896ed54ed3f71735e10a2d986f482c2b0a55e72b47f731b193"
+    },
+    {
+      "path": "runtimes/whisper-cpp-x64/ggml-cpu.dll",
+      "size": 683008,
+      "sha256": "eb2f1d023e51c40b27463b5ab165600eb48cb60323740f400b1b62e1c8706c56"
+    },
+    {
+      "path": "runtimes/whisper-cpp-x64/ggml.dll",
+      "size": 67584,
+      "sha256": "bcfeaf6e5b59c315fc36e290715aa7a84b22461e968543c13dfcf57df7b1b81d"
+    },
+    {
+      "path": "runtimes/whisper-cpp-x64/msvcp140.dll",
+      "size": 643512,
+      "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+    },
+    {
+      "path": "runtimes/whisper-cpp-x64/vcruntime140.dll",
+      "size": 178616,
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+    },
+    {
+      "path": "runtimes/whisper-cpp-x64/vcruntime140_1.dll",
+      "size": 50112,
+      "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+    },
+    {
+      "path": "runtimes/whisper-cpp-x64/whisper-cli.exe",
+      "size": 480768,
+      "sha256": "0ff971e410240a0b97117432d771245698f376e06105c011959d2bfc4bb23311"
+    },
+    {
+      "path": "runtimes/whisper-cpp-x64/whisper.dll",
+      "size": 483840,
+      "sha256": "4037a6567fbb08fc7efda18e4d128a95df9c31ba171af20439d1a93b785d007e"
+    },
+    {
       "path": "runtimes/windows-x64/Microsoft.CognitiveServices.Speech.core.dll",
       "size": 2286632,
       "sha256": "c32ce78cc3d35efd34248145c0bb48cedc85b126ce32fd658b8399279e3f1402"
@@ -898,11 +938,18 @@
       "path": "runtimes/windows-x64/vcruntime140_1.dll",
       "size": 50112,
       "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+    },
+    {
+      "path": "asr/ggml-tiny.en-q5_1.bin",
+      "size": 32166155,
+      "sha256": "c77c5766f1cef09b6b7d47f21b546cbddd4157886b3b5d6d4f709e91e66c7c2b"
     }
   ],
   "sources": {
     "adapter": "https://github.com/gexgd0419/NaturalVoiceSAPIAdapter/releases/tag/v0.2.11",
-    "voices": "https://github.com/gexgd0419/NaturalVoiceSAPIAdapter/wiki/Narrator-natural-voice-download-links"
+    "voices": "https://github.com/gexgd0419/NaturalVoiceSAPIAdapter/wiki/Narrator-natural-voice-download-links",
+    "asr_runtime": "https://github.com/ggml-org/whisper.cpp/releases/tag/v1.8.3",
+    "asr_model": "https://huggingface.co/ggerganov/whisper.cpp/tree/5359861c739e955e79d9a303bcbc70fb988958b1"
   },
   "notes": "Third-party Microsoft voice/runtime resources retain their original terms. This branch does not include user projects, generated speech, downloads or build caches.",
   "voices": [
@@ -948,5 +995,16 @@
       "version": "1.0.5.0",
       "architecture": "x64"
     }
-  ]
+  ],
+  "asr": {
+    "engine": "whisper.cpp",
+    "version": "1.8.3",
+    "model": "ggml-tiny.en-q5_1.bin",
+    "language": "en",
+    "quantization": "q5_1",
+    "cpu_only": true,
+    "model_revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+    "license": "MIT",
+    "runtime_archive_sha256": "d824b1e37599f882b396e73f1ee0bfd5d0529f700314c48311dcbd00b803321d"
+  }
 }
