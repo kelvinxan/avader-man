@@ -23,7 +23,8 @@ def main():
         for item in manifest['files']:
             source = fetch_resources.destination(item['path'])
             archive.write(source, source.relative_to(ROOT).as_posix())
-        archive.write(license_file, license_file.relative_to(ROOT).as_posix())
+        for license_path in sorted(license_file.parent.glob('*.txt')):
+            archive.write(license_path, license_path.relative_to(ROOT).as_posix())
         archive.write(ROOT / 'resources.manifest.json', 'avatar-basic/vendor/resources.manifest.json')
     with target.open('rb') as stream:
         checksum = hashlib.file_digest(stream, 'sha256').hexdigest()

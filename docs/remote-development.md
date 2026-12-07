@@ -1,12 +1,12 @@
 # 双远程、LFS 资源与异地开发
 
-配置日期：2026-12-07。当前开发分支：develop/3.0。
+配置日期：2026-12-07。当前开发分支：develop/4.0；develop/3.0 保留收尾。
 
 ## 仓库职责
 
 - GitHub：https://github.com/kelvinxan/avader-man.git
 - Gitee：git@gitee.com:kelvinxan/avader-man.git
-- main、archive/1.0、develop/2.0、develop/3.0：主体代码同步到两边。
+- main、archive/1.0、develop/2.0、develop/3.0、develop/4.0：主体代码同步到两边。
 - resouce（按约定保留此拼写）：无父提交的独立资源分支，仅推 GitHub；不要合并到代码分支。
 - 资源维护工作目录与代码目录分开。不要用 `git push --mirror` 或 `git push --all`。
 
@@ -17,8 +17,8 @@
 克隆时显式指定当前开发分支，任选一个代码远程：
 
 ```powershell
-git clone -b develop/3.0 https://github.com/kelvinxan/avader-man.git
-# 或：git clone -b develop/3.0 git@gitee.com:kelvinxan/avader-man.git
+git clone -b develop/4.0 https://github.com/kelvinxan/avader-man.git
+# 或：git clone -b develop/4.0 git@gitee.com:kelvinxan/avader-man.git
 cd avader-man
 python scripts/configure_remotes.py
 python scripts/fetch_resources.py
@@ -38,10 +38,10 @@ python scripts/fetch_resources.py --verify-only
 python scripts/package_resources.py
 ```
 
-将 dist/resources-2026-12-07.1-windows-x64-offline.zip 及同名 .sha256.txt 携带到新电脑，先用 `Get-FileHash -Algorithm SHA256` 核对 ZIP，再在新克隆的项目根目录执行：
+将 dist/resources-2026-12-07.2-windows-x64-offline.zip 及同名 .sha256.txt 携带到新电脑，先用 `Get-FileHash -Algorithm SHA256` 核对 ZIP，再在新克隆的项目根目录执行：
 
 ```powershell
-Expand-Archive -LiteralPath 'D:\transfer\resources-2026-12-07.1-windows-x64-offline.zip' -DestinationPath . -Force
+Expand-Archive -LiteralPath 'D:\transfer\resources-2026-12-07.2-windows-x64-offline.zip' -DestinationPath . -Force
 python scripts/fetch_resources.py --verify-only
 ```
 
@@ -70,10 +70,11 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\avatar-basic\setup-nat
 cd avatar-basic
 python -m unittest test_chapters -v
 python -m unittest test_management -v
+python -m unittest test_article_qa -v
 python verify-english-voices.py
 ```
 
-两个单元测试命令目前应分别执行：它们会设置模块级临时数据目录。英文验证需先启动服务并注册模型，会生成测试音频。浏览器验证脚本目前引用原机器的 Playwright 路径；新机器可先人工测试，不把它们当作已安装的开发依赖。
+单元测试命令目前应分别执行：它们会设置模块级临时数据目录。英文验证需先启动服务并注册模型，会生成测试音频。浏览器验证脚本目前引用原机器的 Playwright 路径；新机器可先人工测试，不把它们当作已安装的开发依赖。
 
 修改主体代码后：
 
@@ -90,8 +91,8 @@ push_code.py 仅推本地存在的白名单代码分支，无 force，不包含 
 ## 资源版本与更新
 
 - resources.lock.json：GitHub 地址、分支、精确提交、manifest SHA256。
-- resources.manifest.json：全部 179 个文件的路径、大小、SHA256，以及来源和适配器版本。
-- 此版资源约 276.8 MiB，LFS 按内容去重约 157 MiB；包含七个音色及 x64 运行库，不包含 x86、第三方源码、下载压缩包、作品、个人音频或构建缓存。
+- resources.manifest.json：全部 188 个文件的路径、大小、SHA256，以及来源和适配器版本。
+- 此版资源约 310.5 MiB，LFS 按内容去重约 189.8 MiB；包含七个音色、TTS x64 运行库、whisper.cpp 1.8.3 CPU x64 和 tiny.en Q5_1 英文识别模型。3.0 仍使用原资源锁，不受此更新影响。
 - resouce 的 .lfsconfig 将 LFS 地址固定为 GitHub。不要把资源分支推到 Gitee；Gitee 不承担 LFS 对象托管。
 
 维护资源时用独立克隆或工作树：
@@ -125,3 +126,7 @@ python packaging/build_installer.py
 输出位于 dist。构建工具、资源缓存、安装产物都被 Git 忽略。发布安装包应作为独立产物上传，不能提交到主体代码历史。安装包品牌固定 natural-TTS SAPI。
 
 本次实际验证及网络限制见 [remote-development-verification.md](remote-development-verification.md)。
+
+## 4.0 文章问答
+
+启动后打开作品，点击“文章语音问答”；允许本机浏览器访问麦克风。当前为英文识别、关键词候选确认、原文 SAPI 播报；提问录音不保留。问答需本机工作室运行，静态演示包不包含识别服务。首次完成资源恢复后重启服务。更多见 [4.0 开发记录](v4.0/development.md)。

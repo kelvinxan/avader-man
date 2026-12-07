@@ -1,10 +1,16 @@
 # natural-TTS SAPI · 离线数字人讲述工具
 
-当前开发：`develop/3.0`。3.0 输入计划见 [修改计划](docs/software-plan-v3-v4.md)，已完成内容和后续阶段见 [3.0 开发记录](docs/v3.0/development.md)。界面显示名可在本机管理设置中调整；安装产品名固定为 natural-TTS SAPI。
+当前开发：`develop/4.0`，第一阶段本地文章问答技术样机。3.0 保留在 `develop/3.0` 继续收尾，尚未标记正式发布。3.0 输入计划见 [修改计划](docs/software-plan-v3-v4.md)，已完成内容和后续阶段见 [3.0 开发记录](docs/v3.0/development.md)。界面显示名可在本机管理设置中调整；安装产品名固定为 natural-TTS SAPI。
 
 异地首次开发：先阅读 [双远程与资源恢复说明](docs/remote-development.md)。代码双端同步，`resouce` 分支仅在 GitHub 用 LFS 保存模型；运行 `python scripts/fetch_resources.py` 恢复锁定资源到 vendor。个人作品和生成音频不通过 Git 同步。
 
-4.0 最新计划：本地麦克风提问、文章检索与原文朗读；低成本 API 延至 4.5。见 [调研与实施计划（Markdown）](docs/v4.0/research-plan.md) / [HTML](docs/v4.0/research-plan.html)。目前仍在 develop/3.0，尚未接入新功能。
+4.0 最新计划：本地麦克风提问、文章检索与原文朗读；低成本 API 延至 4.5。见 [调研与实施计划（Markdown）](docs/v4.0/research-plan.md) / [HTML](docs/v4.0/research-plan.html)。第一阶段已接入本地识别、关键词候选确认与原文朗读，见 [开发记录](docs/v4.0/development.md) 和 [分支规划](docs/branch-strategy.md)。
+
+## 4.0 开始测试
+
+恢复当前锁定资源后启动工作室，在作品页点击“文章语音问答”。也可打开 `/qa?id=<作品编号>`。麦克风支持英文提问，文字可修正；目前候选需要点击确认朗读，语义检索与可靠的自动命中判断仍在后续计划。所有回答使用本地 SAPI，音频继续保存在 data/audio。
+
+另一台电脑：`git clone -b develop/4.0 https://github.com/kelvinxan/avader-man.git`，按 [异地说明](docs/remote-development.md) 恢复模型及注册音色。也可携带 resources-2026-12-07.2 离线 ZIP。
 
 ## 版本管理
 

@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REMOTES = {'github': 'https://github.com/kelvinxan/avader-man.git', 'gitee': 'git@gitee.com:kelvinxan/avader-man.git'}
-BRANCHES = ['main', 'archive/1.0', 'develop/2.0', 'develop/3.0']
+BRANCHES = ['main', 'archive/1.0', 'develop/2.0', 'develop/3.0', 'develop/4.0']
 
 
 def main():

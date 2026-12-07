@@ -1,7 +1,6 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>natural-TTS SAPI · 3.0／4.0／4.5 软件修改计划</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>natural-TTS SAPI · 3.0／4.0／4.5 软件修改计划</title><style>
 :root{--ink:#203632;--muted:#61746f;--accent:#176750;--line:#dce6e0;--soft:#edf5ef}*{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:var(--ink);font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#173f35;color:white;padding:38px max(24px,calc((100% - 1080px)/2))}header p{margin:0;color:#d2e9dd}header strong{display:block;font-size:28px;margin:5px 0}main{max-width:1140px;margin:28px auto;padding:36px 40px;background:white;border:1px solid var(--line);border-radius:12px}h1{font-size:30px;line-height:1.4;margin-top:0}h2{font-size:23px;border-top:1px solid var(--line);padding-top:25px;margin-top:35px;color:var(--accent);scroll-margin-top:20px}h3{font-size:18px;margin-top:25px}p{margin:12px 0}a{color:var(--accent);text-underline-offset:3px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;margin:18px 0}th,td{padding:12px 14px;vertical-align:top;text-align:left;border:1px solid var(--line);overflow-wrap:anywhere}th{background:var(--soft)}tr:nth-child(even) td{background:#fafcf9}ul,ol{padding-left:25px}li{margin:7px 0}.toc{background:var(--soft);padding:15px 24px;border-radius:8px}.toc ul{margin:0;columns:2}.toc ul ul{display:none}button{font:inherit;border:1px solid #9fc3b2;background:white;color:var(--accent);padding:8px 18px;border-radius:6px;cursor:pointer;margin-top:16px}footer{max-width:1140px;margin:20px auto 40px;color:var(--muted);padding:0 24px;font-size:13px}@media(max-width:720px){main{margin:12px;padding:20px 16px}h1{font-size:25px}table{display:block;overflow-x:auto}th,td{min-width:110px;padding:9px}.toc ul{columns:1}}@media print{@page{size:A4;margin:16mm}body{background:white;font-size:10pt}header,button,.toc{display:none}main{margin:0;padding:0;border:0;max-width:none}h1{font-size:21pt}h2{font-size:15pt;break-after:avoid}h3{break-after:avoid}table{font-size:9pt}tr{break-inside:avoid}a{color:inherit;text-decoration:none}footer{margin:12px 0 0;padding:0}th,td{padding:7px}}
-pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-height:1.6}code{font-family:Consolas,monospace;font-size:.9em}header strong{line-height:1.4}.toc ul{columns:1}</style></head><body><header><p>2026-12-07 · 调研与实施计划</p><strong>natural-TTS SAPI</strong><p>4.0 本地语音提问 · 4.5 可选低成本 API</p><button onclick="window.print()">打印 / 保存为 PDF</button></header><main><nav class="toc" aria-label="文档目录"><div class="toc">
+pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-height:1.6}code{font-family:Consolas,monospace;font-size:.9em}header strong{line-height:1.4}.toc ul{columns:1}</style></head><body><header><p>2026-12-07 · 本地文章问答</p><strong>natural-TTS SAPI</strong><button onclick="window.print()">打印 / 保存为 PDF</button></header><main><nav class="toc"><div class="toc">
 <ul>
 <li><a href="#natural-tts-sapi-304045">natural-TTS SAPI · 3.0／4.0／4.5 软件修改计划</a><ul>
 <li><a href="#_1">一、产品定位与范围</a><ul>
@@ -51,7 +50,7 @@ pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-heigh
 </div>
 </nav><h1 id="natural-tts-sapi-304045">natural-TTS SAPI · 3.0／4.0／4.5 软件修改计划</h1>
 <p>修订日期：2026年12月7日</p>
-<p>文档性质：需求评估与实施计划；不代表功能已开发。最新范围以本次用户确认及 <a href="v4.0/research-plan.html">4.0 本地语音问答调研</a> 为准。</p>
+<p>文档性质：需求评估与实施计划；不代表功能已开发。最新范围以本次用户确认及 <a href="v4.0/research-plan.md">4.0 本地语音问答调研</a> 为准。</p>
 <p>本轮范围：调研并完善计划，4.0 优先本地麦克风提问与原文朗读，低成本 API 延至 4.5；不在本轮接入新产品功能。</p>
 <h2 id="_1">一、产品定位与范围</h2>
 <p><strong>采用单机统一工作室，不区分学生端和教师端，不做账户登录，不做跨机器集中管理。</strong>所有使用者通过同一个本机界面完成形象、文案、声音、演示、资源管理与设备检测。</p>
@@ -422,7 +421,7 @@ pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-heigh
 <li>模型与原生运行库只进入 GitHub resouce LFS，锁定精确版本，支持离线资源包携带。</li>
 <li>普通独立 HTML 演示包继续播放预生成内容；麦克风问答需本机工作室服务和模型。</li>
 </ul>
-<p>完整候选、交互、部署、风险和验收集见 <a href="v4.0/research-plan.html">4.0 本地语音提问调研与实施计划</a>（<a href="v4.0/research-plan.html">HTML</a>）。本轮只更新计划，没有安装模型或接入新功能。</p>
+<p>完整候选、交互、部署、风险和验收集见 <a href="v4.0/research-plan.md">4.0 本地语音提问调研与实施计划</a>（<a href="v4.0/research-plan.html">HTML</a>）。此处为规划；后续执行已建立独立分支，实际进度见 <a href="v4.0/development.md">4.0 开发记录</a>。</p>
 <h3 id="45-api">4.5 可选低成本 API</h3>
 <p>API 语音识别、检索和语音合成延后到 4.5，再核验服务商、价格、延迟、数据处理和限额。默认本地工作，外部调用显式启用；密钥只保存在本机服务侧受保护配置，不进入网页、日志、Git、备份或演示包。</p>
 <p>设置超时、取消、重试、用量上限和备用模式；重试考虑重复计费。默认仍遵守“朗读原文或回复未找到”，不自动扩展为开放聊天或联网搜索。</p>
@@ -488,8 +487,8 @@ pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-heigh
 <h3 id="_15">项目依据</h3>
 <ul>
 <li><a href="../README.md">项目说明</a></li>
-<li><a href="course-plan.html">课程大纲</a></li>
-<li><a href="v2.0/requirements.html">声伴2.0需求</a></li>
+<li><a href="course-plan.md">课程大纲</a></li>
+<li><a href="v2.0/requirements.md">声伴2.0需求</a></li>
 <li><a href="v2.0/development.md">开发记录</a></li>
 <li><a href="v2.0/installer-test.md">安装测试说明</a></li>
 <li>当前源码：avatar-basic/server.py、chapters.py、static/story.js、static/player.html及packaging/build_installer.py。</li>
@@ -501,4 +500,4 @@ pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-heigh
 <li>三种人物素材的典型规格、导出体积和播放内存边界。</li>
 <li>4.0 本地 ASR 与检索的真实口音、噪声、低配置性能及误匹配；4.5 再核验 API 价格和数据处理条件。</li>
 </ul>
-<p>本计划不要求现在开通API、建设服务器或引入账户。优先完成3.0的数据可靠性、设备适配与素材交付，再独立推进4.0。</p></main><footer>调研结论与设计建议；尚未接入新功能或完成模型实测。本页无需外部资源即可阅读。</footer></body></html>
+<p>本计划不要求现在开通API、建设服务器或引入账户。优先完成3.0的数据可靠性、设备适配与素材交付，再独立推进4.0。</p></main><footer>开发样机与计划文档；实际完成范围以开发记录为准。</footer></body></html>

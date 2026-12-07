@@ -1,5 +1,6 @@
 """Windows CPU TTS demo. Python standard library only; bind to loopback."""
 import argparse
+import atexit
 import hashlib
 import json
 import os
@@ -15,6 +16,8 @@ from urllib.parse import urlsplit, parse_qs
 import wave
 import chapters
 import management
+import article_qa
+import local_asr
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data'
@@ -22,6 +25,8 @@ AUDIO = DATA / 'audio'
 MEDIA = DATA / 'media'
 LOCK = threading.Lock()
 VOICES = []
+ASR = local_asr.Recognizer(ROOT)
+atexit.register(ASR.close)
 ID = re.compile(r'^[a-f0-9]{64}$')
 
 
@@ -170,6 +175,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         path = url.path
+        if path == '/api/qa/status':
+            return self.json(200, ASR.status())
+        if path == '/qa':
+            return self.file(ROOT / 'static/qa.html')
         if path == '/api/management':
             return self.json(200, management.diagnostics())
         if path == '/api/projects':
@@ -222,7 +231,8 @@ class Handler(BaseHTTPRequestHandler):
         if match:
             return self.file(MEDIA / (match[1] + '.' + match[2]))
         pages = {'/': 'story.html', '/studio-v1': 'index.html', '/story.js': 'story.js', '/story.css': 'story.css',
-                 '/template.csv': 'template.csv', '/app.js': 'app.js', '/style.css': 'style.css', '/avatar.svg': 'avatar.svg'}
+                 '/template.csv': 'template.csv', '/app.js': 'app.js', '/style.css': 'style.css', '/avatar.svg': 'avatar.svg',
+                 '/qa.js': 'qa.js', '/qa.css': 'qa.css', '/mic-worklet.js': 'mic-worklet.js'}
         if path in pages:
             return self.file(ROOT / 'static' / pages[path])
         return self.json(404, {'error': '页面不存在'})
@@ -237,6 +247,23 @@ class Handler(BaseHTTPRequestHandler):
             if length <= 0 or length > 32 * 1024 * 1024:
                 raise ValueError('请求为空或超过 32MB')
             url = urlsplit(self.path)
+            if url.path == '/api/qa/transcribe':
+                if self.headers.get_content_type() != 'audio/wav' or length > local_asr.MAX_BYTES:
+                    raise ValueError('需要最多 30 秒的 PCM WAV 录音')
+                data = self.rfile.read(length)
+                if len(data) != length:
+                    raise ValueError('录音上传不完整')
+                return self.json(200, ASR.transcribe(data, self.headers.get('X-Request-ID')))
+            if url.path in ('/api/qa', '/api/qa/cancel'):
+                if self.headers.get_content_type() != 'application/json' or length > 30000:
+                    raise ValueError('需要 JSON 问答请求')
+                payload = json.loads(self.rfile.read(length))
+                if not isinstance(payload, dict):
+                    raise ValueError('请求必须为 JSON 对象')
+                if url.path.endswith('/cancel'):
+                    ASR.cancel(payload.get('request_id', ''))
+                    return self.json(200, dict(cancelled=True))
+                return self.json(200, article_qa.action(payload, chapters))
             if url.path == '/api/story':
                 if self.headers.get_content_type() != 'application/json':
                     raise ValueError('需要 JSON 请求')
@@ -274,6 +301,8 @@ class Handler(BaseHTTPRequestHandler):
             self.json(400, {'error': str(e)})
         except subprocess.TimeoutExpired:
             self.json(504, {'error': '语音生成超时，请缩短文本后重试'})
+        except RuntimeError as e:
+            self.json(503, {'error': str(e)})
         except Exception as e:
             print(type(e).__name__, str(e), flush=True)
             self.json(500, {'error': '生成或保存失败，请查看 server.log 后重试'})

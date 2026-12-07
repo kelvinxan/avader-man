@@ -1,7 +1,7 @@
 #ifndef PayloadRoot
 #define PayloadRoot "..\build\installer-payload"
 #endif
-#define AppVersion "3.0.0-dev.1"
+#define AppVersion "4.0.0-dev.1"
 [Setup]
 AppId={{C6BAC045-4507-4BFE-827E-733BD0DD8AE3}
 AppName=natural-TTS SAPI
@@ -15,7 +15,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
 DisableProgramGroupPage=yes
 OutputDir=..\dist
-OutputBaseFilename=natural-TTS SAPI-3.0.0-dev.1-win-x64-Setup
+OutputBaseFilename=natural-TTS SAPI-4.0.0-dev.1-win-x64-Setup
 Compression=lzma2/fast
 SolidCompression=yes
 WizardStyle=modern

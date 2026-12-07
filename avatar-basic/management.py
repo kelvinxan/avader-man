@@ -9,7 +9,7 @@ import uuid
 import wave
 from pathlib import Path
 
-VERSION = '3.0.0-dev.1'
+VERSION = '4.0.0-dev.1'
 INSTALLER_NAME = 'natural-TTS SAPI'
 LOCK = threading.RLock()
 PENDING = queue.Queue()

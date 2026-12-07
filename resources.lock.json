@@ -2,7 +2,7 @@
   "schema": 1,
   "repository": "https://github.com/kelvinxan/avader-man.git",
   "branch": "resouce",
-  "commit": "ef0e8c01916169c872136bc387327c95817633fd",
-  "manifest_sha256": "788e9ed4592c094389126258af16af457e90b8f5e5b6c2f9d0aa79919336d37b",
-  "release": "resources-2026-12-07.1"
+  "commit": "d4eba1d9ca51d5eb00c2be4a41545f74f1ee503a",
+  "manifest_sha256": "2221a353d37c8132256d13c6bf0c8883b86fb22a073e3fa7ca8d530bdb65d96b",
+  "release": "resources-2026-12-07.2"
 }

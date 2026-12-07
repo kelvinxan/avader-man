@@ -29,6 +29,10 @@ def destination(relative):
         suffix, base = relative[7:], ROOT / 'avatar-basic/vendor/voices'
     elif relative.startswith('runtimes/windows-x64/'):
         suffix, base = relative[len('runtimes/windows-x64/'):], ROOT / 'avatar-basic/vendor/natural-voice/x64'
+    elif relative.startswith('runtimes/whisper-cpp-x64/'):
+        suffix, base = relative[len('runtimes/whisper-cpp-x64/'):], ROOT / 'avatar-basic/vendor/whisper-cpp/x64'
+    elif relative.startswith('asr/'):
+        suffix, base = relative[4:], ROOT / 'avatar-basic/vendor/asr'
     else:
         raise ValueError('Unsupported resource path: ' + relative)
     target = (base / suffix).resolve()

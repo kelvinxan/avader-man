@@ -1,4 +1,4 @@
-# 声伴基础版：当前没有第三方 Python 依赖，无需 pip 安装额外库。
+# natural-TTS SAPI：当前没有第三方 Python 依赖，无需 pip 安装额外库。
 # 2.0 作品、CSV 和导出模块同样仅使用 Python 标准库。
 # 本文件可用于 python -m pip install -r requirements.txt；不会安装任何包。
 #
@@ -29,3 +29,10 @@
 # 尚未接入，不属于当前依赖：
 # sherpa-onnx / numpy：若之后开发 Kokoro / Matcha CPU TTS 后端再单独添加。
 # 云端 TTS SDK：若之后开发 API 后端，再按选定供应商与接口添加。
+
+# 4.0：关键词检索、WAV 校验、识别进程管理均为标准库，无新增 pip 运行依赖。
+# 本地 ASR：whisper.cpp 1.8.3 CPU x64 CLI/DLL + ggml-tiny.en-q5_1.bin，
+# 分别位于 vendor/whisper-cpp/x64 与 vendor/asr；随资源恢复和安装包交付。
+# 三个 MSVC x64 DLL 随识别运行库交付，系统目标仍为 Windows 10 1809+/11 x64。
+# 麦克风：现代 Edge/Chrome 的 getUserMedia、AudioWorklet、Web Audio，localhost 及麦克风授权。
+# 语义检索尚未接入，因此 onnxruntime/tokenizers 目前不属于产品依赖。

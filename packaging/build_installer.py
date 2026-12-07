@@ -15,11 +15,13 @@ TOOLS = ROOT / 'build-tools'
 
 def main():
     PAYLOAD.mkdir(parents=True, exist_ok=True)
-    for name in ('server.py', 'chapters.py', 'management.py', 'speech.ps1', 'NATURAL-VOICES.txt'):
+    for name in ('server.py', 'chapters.py', 'management.py', 'article_search.py', 'article_qa.py', 'local_asr.py', 'speech.ps1', 'NATURAL-VOICES.txt'):
         shutil.copy2(APP / name, PAYLOAD / name)
     shutil.copytree(APP / 'static', PAYLOAD / 'static', dirs_exist_ok=True)
     shutil.copytree(APP / 'vendor' / 'voices', PAYLOAD / 'vendor' / 'voices', dirs_exist_ok=True)
     shutil.copytree(APP / 'vendor' / 'natural-voice' / 'x64', PAYLOAD / 'vendor' / 'natural-voice' / 'x64', dirs_exist_ok=True)
+    for resource in ('whisper-cpp/x64', 'asr'):
+        shutil.copytree(APP / 'vendor' / resource, PAYLOAD / 'vendor' / resource)
     shutil.copy2(ROOT / 'packaging/deployment.ps1', PAYLOAD / 'deployment.ps1')
     with zipfile.ZipFile(TOOLS / 'python-3.14.0-embed-amd64.zip') as archive:
         archive.extractall(PAYLOAD / 'runtime')
@@ -47,6 +49,7 @@ def main():
     license_file = APP / 'vendor/licenses/NaturalVoiceSAPIAdapter-LICENSE.txt'
     if license_file.exists():
         shutil.copy2(license_file, PAYLOAD / 'NaturalVoiceSAPIAdapter-LICENSE.txt')
+    shutil.copytree(APP / 'vendor/licenses', PAYLOAD / 'licenses')
     (PAYLOAD / 'THIRD-PARTY.txt').write_text(
         'CPython 3.14.0: https://www.python.org/ (license: runtime/LICENSE.txt)\n'
         'NaturalVoiceSAPIAdapter v0.2.11: https://github.com/gexgd0419/NaturalVoiceSAPIAdapter\n'
@@ -54,7 +57,7 @@ def main():
         'Voice package origins: https://github.com/gexgd0419/NaturalVoiceSAPIAdapter/wiki/Narrator-natural-voice-download-links\n'
         'This is an unsigned internal test build. See NATURAL-VOICES.txt for runtime details.\n', encoding='utf-8')
     (PAYLOAD / '使用说明.txt').write_text(
-        'natural-TTS SAPI 3.0 测试版\n\n双击 natural-TTS SAPI.exe 启动，会自动打开浏览器工作室。\n'
+        'natural-TTS SAPI 4.0 测试版\n\n双击 natural-TTS SAPI.exe 启动，会自动打开浏览器工作室。\n'
         '关闭浏览器不停止服务；右下角托盘图标右键选择“停止并退出”。\n'
         '所有内容保存在安装目录 data 文件夹。卸载会保留该文件夹。\n'
         '内含 Aria、Jenny、Guy、Sonia、Ryan、晓晓和云希离线音色。\n'
@@ -68,7 +71,7 @@ def main():
                     '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
                     '/out:' + str(PAYLOAD / 'natural-TTS SAPI.exe'), str(ROOT / 'packaging/Launcher.cs')], check=True)
     subprocess.run([str(TOOLS / 'inno/ISCC.exe'), '/DPayloadRoot=' + str(PAYLOAD), str(ROOT / 'packaging/studio.iss')], check=True)
-    installer = ROOT / 'dist/natural-TTS SAPI-3.0.0-dev.1-win-x64-Setup.exe'
+    installer = ROOT / 'dist/natural-TTS SAPI-4.0.0-dev.1-win-x64-Setup.exe'
     digest = hashlib.sha256(installer.read_bytes()).hexdigest()
     installer.with_suffix('.sha256.txt').write_text(digest + '  ' + installer.name + '\n', encoding='ascii')
     print('INSTALLER:', installer, installer.stat().st_size, 'bytes; SHA256:', digest)

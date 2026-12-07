@@ -52,3 +52,5 @@ async function refreshManagement(){const report=await api('/api/management');con
 $('refreshManagement').onclick=run(refreshManagement);$('management').ontoggle=()=>{if($('management').open)refreshManagement().catch(e=>say(e.message,true))};
 $('saveDisplayName').onclick=run(async()=>{const result=await post('app_settings',{display_name:$('displayName').value});applyBrand(result);say('软件显示名称已保存；安装包名称固定为 natural-TTS SAPI')});
 setInterval(()=>{if($('management').open)refreshManagement().catch(e=>say(e.message,true))},2500);
+
+$('askArticle').onclick=run(async()=>{if(!project)throw Error('请先创建作品');await save();location.href='/qa?id='+encodeURIComponent(project.id)});
