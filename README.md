@@ -4,13 +4,15 @@
 
 异地首次开发：先阅读 [双远程与资源恢复说明](docs/remote-development.md)。代码双端同步，`resouce` 分支仅在 GitHub 用 LFS 保存模型；运行 `python scripts/fetch_resources.py` 恢复锁定资源到 vendor。个人作品和生成音频不通过 Git 同步。
 
+4.0 最新计划：本地麦克风提问、文章检索与原文朗读；低成本 API 延至 4.5。见 [调研与实施计划（Markdown）](docs/v4.0/research-plan.md) / [HTML](docs/v4.0/research-plan.html)。目前仍在 develop/3.0，尚未接入新功能。
+
 ## 版本管理
 
 - `main` / `archive/1.0` / 标签 `v1.0`：开发 2.0 前的 1.0 源码快照。
 - `develop/2.0`：章节讲述工作室开发分支。
 - `archives/avatar-v1.0-local.zip`：本地 1.0 归档，含运行库、音色模型和归档时的音频数据（不进入 Git）。移到其他目录或电脑后，需要重新注册其中的语音适配器。
 - Git 只管理源码和文档。`data`、第三方 `vendor`、日志、截图和导出文件保存在本机，不进入版本历史。
-- 尚未设置远程仓库，所有提交与分支均在本机。
+- 主体代码已同步 GitHub 与 Gitee；resouce 资源分支仅在 GitHub 使用 LFS。
 
 ## 2.0
 
