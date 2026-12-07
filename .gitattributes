@@ -1,0 +1,2 @@
+voices/** filter=lfs diff=lfs merge=lfs -text
+runtimes/** filter=lfs diff=lfs merge=lfs -text
