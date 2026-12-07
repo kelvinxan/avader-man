@@ -1,4 +1,6 @@
-# 声伴 · 离线数字人讲述工具
+# natural-TTS SAPI · 离线数字人讲述工具
+
+当前开发：`develop/3.0`。3.0 输入计划见 [修改计划](docs/software-plan-v3-v4.md)，已完成内容和后续阶段见 [3.0 开发记录](docs/v3.0/development.md)。界面显示名可在本机管理设置中调整；安装产品名固定为 natural-TTS SAPI。
 
 ## 版本管理
 
