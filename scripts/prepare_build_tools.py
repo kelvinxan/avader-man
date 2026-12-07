@@ -11,6 +11,10 @@ URLS = {
     'python-3.14.0-embed-amd64.zip': 'https://www.python.org/ftp/python/3.14.0/python-3.14.0-embed-amd64.zip',
     'innosetup-6.7.4.exe': 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe',
 }
+HASHES = {
+    'python-3.14.0-embed-amd64.zip': '8d4d3590c10449d78aa4375f534e6d5f3027d67fdc362dd1a882279db6f90fdf',
+    'innosetup-6.7.4.exe': 'a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c',
+}
 
 
 def main():
@@ -27,7 +31,10 @@ def main():
                     output.write(chunk)
             pending.replace(target)
         with target.open('rb') as stream:
-            print(name, hashlib.file_digest(stream, 'sha256').hexdigest())
+            actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+        if actual != HASHES[name]:
+            raise RuntimeError('Toolchain checksum mismatch: ' + str(target))
+        print(name, actual)
     if args.install_compiler:
         setup = TOOLS / 'innosetup-6.7.4.exe'
         escaped = str(setup).replace("'", "''")

@@ -64,7 +64,9 @@ def main():
         run(['git', '-C', str(cache), 'checkout', '--detach', lock['commit']], env=env)
         if manifest_digest(cache / 'manifest.json') != lock['manifest_sha256']:
             raise RuntimeError('Downloaded manifest mismatch')
-        run(['git', '-C', str(cache), 'lfs', 'fetch', 'origin', lock['commit']])
+        print('Downloading pinned LFS resources; existing objects are reused.', flush=True)
+        run(['git', '-C', str(cache), '-c', 'lfs.activitytimeout=60',
+             '-c', 'lfs.concurrenttransfers=4', 'lfs', 'fetch', 'origin', lock['commit']])
         run(['git', '-C', str(cache), 'lfs', 'checkout'])
         for item in manifest['files']:
             source = (cache / item['path']).resolve()

@@ -32,6 +32,21 @@ Git 远程配置不会随 clone 自动完整复制，故需要 configure_remotes
 python scripts/fetch_resources.py --verify-only
 ```
 
+若 GitHub LFS 大文件连接不稳定，可在已经恢复资源的电脑制作离线包：
+
+```powershell
+python scripts/package_resources.py
+```
+
+将 dist/resources-2026-12-07.1-windows-x64-offline.zip 及同名 .sha256.txt 携带到新电脑，先用 `Get-FileHash -Algorithm SHA256` 核对 ZIP，再在新克隆的项目根目录执行：
+
+```powershell
+Expand-Archive -LiteralPath 'D:\transfer\resources-2026-12-07.1-windows-x64-offline.zip' -DestinationPath . -Force
+python scripts/fetch_resources.py --verify-only
+```
+
+离线包只恢复 vendor 资源，不包含个人作品。校验通过后继续下方的管理员注册和启动步骤。清单必须与当前代码锁定版本匹配；升级代码后若清单变化，应恢复对应版本资源。
+
 以当前 Windows 用户打开管理员 PowerShell，注册本机模型（路径按实际克隆位置调整）：
 
 ```powershell
@@ -68,7 +83,7 @@ git commit -m "说明本次修改"
 python scripts/push_code.py
 ```
 
-push_code.py 仅推存在的四个白名单代码分支，无 force，不包含 resouce；两个站点分别推送，无法跨平台保证事务原子性。一边失败时修复网络/权限后重跑，再用 git ls-remote 检查两边分支提交相同。普通 git push github / gitee 也配置为仅推代码白名单。
+push_code.py 仅推本地存在的白名单代码分支，无 force，不包含 resouce；两个站点分别推送，无法跨平台保证事务原子性。一边失败时修复网络/权限后重跑，再用 git ls-remote 检查两边分支提交相同。普通 git push github / gitee 也配置为仅推本地已有的代码白名单分支；新建或检出其他白名单分支后重新执行 configure_remotes.py。
 
 历史标签 v1.0、v2.0.0-test.1 已同步。新标签应明确指定代码提交后逐个推送，不要将资源标签一并推到 Gitee。
 
@@ -105,6 +120,8 @@ python scripts/prepare_build_tools.py --install-compiler
 python packaging/build_installer.py
 ```
 
-前者从官方地址下载 CPython 3.14.0 embeddable x64 和 Inno Setup 6.7.4，并在验证编译器安装程序签名后将其安装到本项目 build-tools/inno。后者需要系统 .NET Framework C# 编译器和已注册的 Aria，组装独立暂存目录并生成公开示例的声音，不读取个人作品库或依赖旧 verification 文件。
+前者从官方地址下载 CPython 3.14.0 embeddable x64 和 Inno Setup 6.7.4，校验脚本内固定的 SHA256，并在验证编译器安装程序签名后将其安装到本项目 build-tools/inno。后者需要系统 .NET Framework C# 编译器和已注册的 Aria，组装独立暂存目录并生成公开示例的声音，不读取个人作品库或依赖旧 verification 文件。
 
 输出位于 dist。构建工具、资源缓存、安装产物都被 Git 忽略。发布安装包应作为独立产物上传，不能提交到主体代码历史。安装包品牌固定 natural-TTS SAPI。
+
+本次实际验证及网络限制见 [remote-development-verification.md](remote-development-verification.md)。
