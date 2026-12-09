@@ -10,6 +10,7 @@ import re
 import threading
 import uuid
 import zipfile
+import characters
 from pathlib import Path
 
 LOCK = threading.RLock()
@@ -65,6 +66,8 @@ def settings(value):
 
 def validate(project):
     project = copy.deepcopy(project)
+    if project.get('character') is not None and (not isinstance(project['character'],str) or not characters.SAFE.fullmatch(project['character'])):
+        raise ValueError('人物资源编号无效')
     project['title'] = str(project.get('title', '')).strip()[:120]
     if not project['title']:
         raise ValueError('作品名称不能为空')
@@ -132,6 +135,7 @@ def save(project, revision):
             raise ValueError('作品已被其他操作更新，请刷新后重试')
         project = validate(project)
         clean = {k: project[k] for k in ('id', 'title', 'settings', 'chapters')}
+        clean['character'] = project.get('character')
         clean['chapters'] = [{k: c[k] for k in ('id', 'title', 'paragraphs')} for c in project['chapters']]
         clean['revision'] = revision + 1
         write_json(PROJECTS / (project['id'] + '.json'), clean)
@@ -220,8 +224,10 @@ def player_html(project, offline=False):
         mime = {'.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp'}[path.suffix]
         project['settings']['background'] = f'data:{mime};base64,' + base64.b64encode(path.read_bytes()).decode()
     project['avatar'] = 'data:image/svg+xml;base64,' + base64.b64encode((ROOT / 'static/avatar.svg').read_bytes()).decode()
+    project['character_data'] = characters.load(ROOT, project['character'], offline=offline) if project.get('character') else None
     project['offline'] = offline
     template = (ROOT / 'static/player.html').read_text(encoding='utf-8')
+    template = template.replace('/*CHARACTER_PLAYER*/', (ROOT / 'static/character-player.js').read_text(encoding='utf-8'))
     return template.replace('/*STORY_DATA*/null', json.dumps(project, ensure_ascii=False).replace('<', '\\u003c'))
 
 
@@ -253,7 +259,9 @@ def action(payload):
         background = project['settings']['background']
         if background and not (ASSETS / Path(background).name).exists():
             project['settings']['background'] = ''
+        character = project.get('character')
         project = {k: project[k] for k in ('id', 'title', 'settings', 'chapters', 'revision')}
+        project['character'] = character if character and (ROOT / 'data/characters' / character / 'manifest.json').is_file() else None
         project['chapters'] = [{k: c[k] for k in ('id', 'title', 'paragraphs')} for c in project['chapters']]
         with LOCK:
             write_json(PROJECTS / (project['id'] + '.json'), project)

@@ -14,10 +14,12 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit, parse_qs
 import wave
+import zipfile
 import chapters
 import management
 import article_qa
 import local_asr
+import characters
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data'
@@ -151,7 +153,7 @@ class Handler(BaseHTTPRequestHandler):
                          '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml',
                          '.json': 'application/json; charset=utf-8', '.wav': 'audio/wav',
                          '.webm': 'video/webm', '.mp4': 'video/mp4', '.png': 'image/png',
-                         '.jpg': 'image/jpeg', '.webp': 'image/webp', '.csv': 'text/csv; charset=utf-8',
+                         '.gif': 'image/gif', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.csv': 'text/csv; charset=utf-8',
                          '.zip': 'application/zip'}
         self.send_header('Content-Type', content_types.get(path.suffix, 'application/octet-stream'))
         self.send_header('Content-Length', str(end - start + 1))
@@ -175,6 +177,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         path = url.path
+        if path == '/api/characters':
+            try:
+                return self.json(200, characters.load(ROOT, parse_qs(url.query).get('id',[''])[0]))
+            except ValueError as error:
+                return self.json(400, {'error':str(error)})
+        character_file = re.fullmatch(r'/characters/([a-f0-9]{64})/((?:idle|speaking)_\d{4}\.(?:png|gif|mp4|webm)|poster\.png)', path)
+        if character_file:
+            return self.file(ROOT / 'data/characters' / character_file[1] / character_file[2])
         if path == '/api/qa/status':
             return self.json(200, ASR.status())
         if path == '/qa':
@@ -232,7 +242,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.file(MEDIA / (match[1] + '.' + match[2]))
         pages = {'/': 'story.html', '/studio-v1': 'index.html', '/story.js': 'story.js', '/story.css': 'story.css',
                  '/template.csv': 'template.csv', '/app.js': 'app.js', '/style.css': 'style.css', '/avatar.svg': 'avatar.svg',
-                 '/qa.js': 'qa.js', '/qa.css': 'qa.css', '/mic-worklet.js': 'mic-worklet.js'}
+                 '/qa.js': 'qa.js', '/qa.css': 'qa.css', '/mic-worklet.js': 'mic-worklet.js',
+                 '/character-player.js':'character-player.js', '/character-import.js':'character-import.js'}
         if path in pages:
             return self.file(ROOT / 'static' / pages[path])
         return self.json(404, {'error': '页面不存在'})
@@ -247,6 +258,18 @@ class Handler(BaseHTTPRequestHandler):
             if length <= 0 or length > 32 * 1024 * 1024:
                 raise ValueError('请求为空或超过 32MB')
             url = urlsplit(self.path)
+            if url.path == '/api/characters':
+                content = self.rfile.read(length)
+                try:
+                    if self.headers.get_content_type() == 'application/zip':
+                        result = characters.import_zip(ROOT, content, parse_qs(url.query).get('mode',[''])[0])
+                    elif self.headers.get_content_type() == 'application/json':
+                        result = characters.import_json(ROOT, json.loads(content))
+                    else:
+                        raise ValueError('需要ZIP或JSON人物素材')
+                except (KeyError, TypeError, AttributeError, zipfile.BadZipFile) as error:
+                    raise ValueError('人物清单或素材结构无效') from error
+                return self.json(200, result)
             if url.path == '/api/qa/transcribe':
                 if self.headers.get_content_type() != 'audio/wav' or length > local_asr.MAX_BYTES:
                     raise ValueError('需要最多 30 秒的 PCM WAV 录音')

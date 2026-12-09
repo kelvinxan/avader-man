@@ -6,6 +6,8 @@
 
 4.0 最新计划：本地麦克风提问、文章检索与原文朗读；低成本 API 延至 4.5。见 [调研与实施计划（Markdown）](docs/v4.0/research-plan.md) / [HTML](docs/v4.0/research-plan.html)。第一阶段已接入本地识别、关键词候选确认与原文朗读，见 [开发记录](docs/v4.0/development.md) 和 [分支规划](docs/branch-strategy.md)。
 
+人物导入已增加 GIF、PNG序列ZIP、MP4/WebM 三种方式，支持小伴资源包和离线演示导出。见 [使用说明](docs/v4.0/character-import.md)。当前源码版本 4.0.0-dev.2，更新后重启后台加载新增接口。
+
 ## 4.0 开始测试
 
 恢复当前锁定资源后启动工作室，在作品页点击“文章语音问答”。也可打开 `/qa?id=<作品编号>`。麦克风支持英文提问，文字可修正；目前候选需要点击确认朗读，语义检索与可靠的自动命中判断仍在后续计划。所有回答使用本地 SAPI，音频继续保存在 data/audio。

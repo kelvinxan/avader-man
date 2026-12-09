@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 let project = null, generation = 0, controller = null, recording = null, requestId = null, selected = null;
 let audioWait = null, recordPending = false;
 const audio = $('answerAudio');
+const qaCharacter = new CharacterPlayer($('qaAvatar'), '/avatar.svg', text=>status(text,true));
 function status(text, error = false) { $('qaStatus').textContent = text; $('qaStatus').classList.toggle('error', error); }
 async function api(url, options = {}) {
   const response = await fetch(url, options), value = await response.json();
@@ -20,7 +21,7 @@ function stop() {
   generation++; controller?.abort(); controller = null;
   audio.pause(); audio.removeAttribute('src'); audio.load();
   if (audioWait) { audioWait(); audioWait = null; }
-  $('qaScene').classList.remove('speaking');
+  $('qaScene').classList.remove('speaking'); qaCharacter.set('poster');
   resetRecording();
   if (requestId) { json('/api/qa/cancel', {request_id:requestId}).catch(()=>{}); requestId = null; }
   return generation;
@@ -43,7 +44,10 @@ async function openProject(id) {
   project = loaded; $('qaChapter').replaceChildren(new Option('整个作品',''));
   for (const chapter of project.chapters) $('qaChapter').add(new Option(chapter.title,chapter.id));
   $('qaCaption').textContent = 'Ask a question about your article.'; $('source').textContent = project.title;
-  styleScene(); status('已打开文章 · 录音或输入英文问题');
+  styleScene();
+  try { const data=project.character?await api('/api/characters?id='+project.character):null;if(own!==generation)return;await qaCharacter.bind(data); } catch(error){await qaCharacter.bind(null);status(error.message,true);}
+  if(own!==generation)return;
+  status('已打开文章 · 录音或输入英文问题');
   history.replaceState(null,'','/qa?id='+encodeURIComponent(project.id));
 }
 async function playAnswer(answer) {
@@ -142,8 +146,9 @@ $('stopAnswer').onclick=()=>{stop();status('已停止；已生成的回答声音
 $('replay').onclick=()=>{if(selected)playAnswer(selected).catch(report);};
 $('qaProject').onchange=()=>openProject($('qaProject').value).catch(report);
 $('qaChapter').onchange=()=>{stop();selected=null;$('replay').disabled=true;$('candidates').replaceChildren();status('检索范围已切换，请重新提问');};
-audio.onplaying=()=> $('qaScene').classList.add('speaking');
-audio.onpause=audio.onended=()=> $('qaScene').classList.remove('speaking');
+audio.onplaying=()=> { $('qaScene').classList.add('speaking');qaCharacter.set('speaking'); };
+audio.onpause=()=>{ $('qaScene').classList.remove('speaking');qaCharacter.set('poster'); };
+audio.onended=audio.onwaiting=()=>{ $('qaScene').classList.remove('speaking');qaCharacter.set('idle'); };
 window.addEventListener('pagehide',stop);
 (async()=>{
   const [config,asr,projects]=await Promise.all([api('/api/config'),api('/api/qa/status'),api('/api/projects')]);

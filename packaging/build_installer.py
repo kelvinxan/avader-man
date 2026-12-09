@@ -15,7 +15,7 @@ TOOLS = ROOT / 'build-tools'
 
 def main():
     PAYLOAD.mkdir(parents=True, exist_ok=True)
-    for name in ('server.py', 'chapters.py', 'management.py', 'article_search.py', 'article_qa.py', 'local_asr.py', 'speech.ps1', 'NATURAL-VOICES.txt'):
+    for name in ('server.py', 'chapters.py', 'management.py', 'article_search.py', 'article_qa.py', 'local_asr.py', 'characters.py', 'speech.ps1', 'NATURAL-VOICES.txt'):
         shutil.copy2(APP / name, PAYLOAD / name)
     shutil.copytree(APP / 'static', PAYLOAD / 'static', dirs_exist_ok=True)
     shutil.copytree(APP / 'vendor' / 'voices', PAYLOAD / 'vendor' / 'voices', dirs_exist_ok=True)
@@ -71,7 +71,7 @@ def main():
                     '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
                     '/out:' + str(PAYLOAD / 'natural-TTS SAPI.exe'), str(ROOT / 'packaging/Launcher.cs')], check=True)
     subprocess.run([str(TOOLS / 'inno/ISCC.exe'), '/DPayloadRoot=' + str(PAYLOAD), str(ROOT / 'packaging/studio.iss')], check=True)
-    installer = ROOT / 'dist/natural-TTS SAPI-4.0.0-dev.1-win-x64-Setup.exe'
+    installer = ROOT / 'dist/natural-TTS SAPI-4.0.0-dev.2-win-x64-Setup.exe'
     digest = hashlib.sha256(installer.read_bytes()).hexdigest()
     installer.with_suffix('.sha256.txt').write_text(digest + '  ' + installer.name + '\n', encoding='ascii')
     print('INSTALLER:', installer, installer.stat().st_size, 'bytes; SHA256:', digest)

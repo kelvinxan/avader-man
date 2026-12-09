@@ -1,0 +1,44 @@
+class CharacterPlayer {
+  constructor(original, fallback='/avatar.svg', error=()=>{}) {
+    this.fallback=fallback;this.error=error;this.generation=0;this.state='idle';
+    const style=getComputedStyle(original),host=document.createElement('div');host.id=original.id;host.className=original.className;
+    for(const key of ['position','height','width','bottom','left','transform','maxWidth'])host.style[key]=style[key];
+    host.style.animation='none';host.style.width='75%';host.style.height=original.style.height||'80%';host.style.maxWidth='100%';original.replaceWith(host);this.host=host;
+    this.image=document.createElement('img');this.image.alt='卡通讲述伙伴';this.video=document.createElement('video');
+    for(const el of [this.image,this.video]){el.style.cssText='position:static;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none';host.append(el);}
+    this.video.muted=true;this.video.loop=true;this.video.playsInline=true;this.video.hidden=true;this.image.src=fallback;
+    this.video.onerror=this.image.onerror=()=>{if(this.data){this.data=null;this.set('poster');this.error('人物素材播放失败，已恢复内置角色');}};
+  }
+  async bind(data) {
+    const own=++this.generation;clearTimeout(this.timer);this.video.pause();this.data=null;this.image.src=this.fallback;this.image.hidden=false;this.video.hidden=true;
+    if(!data)return;
+    const assets=[];
+    for(const state of Object.values(data.states))for(const src of state.frames)assets.push(src);
+    if(data.poster)assets.push(data.poster);
+    // Decode the actual selected media before enabling it, not just the extension.
+    await Promise.all(assets.map(src=>new Promise((resolve,reject)=>{
+      if(data.mode==='video' && !src.includes('poster.png') && !src.startsWith('data:image/png')){
+        const v=document.createElement('video');v.preload='metadata';v.muted=true;
+        const timeout=setTimeout(()=>{v.removeAttribute('src');reject(Error('视频解码超时'));},10000);
+        v.onloadedmetadata=()=>{clearTimeout(timeout);const valid=v.videoWidth<=2048&&v.videoHeight<=2048&&Number.isFinite(v.duration)&&v.duration<=60;v.removeAttribute('src');v.load();valid?resolve():reject(Error('视频最多2048像素、60秒'));};
+        v.onerror=()=>{clearTimeout(timeout);reject(Error('浏览器无法解码视频'));};v.src=src;
+      }else{const img=new Image();img.onload=()=>resolve();img.onerror=()=>reject(Error('人物图片解码失败'));img.src=src;}
+    })));
+    if(own!==this.generation)return;
+    this.data=data;this.set(this.state);
+  }
+  set(state) {
+    this.state=state;clearTimeout(this.timer);this.video.pause();
+    const data=this.data;this.video.hidden=true;this.image.hidden=false;
+    if(!data){this.image.src=this.fallback;return;}
+    if(state==='poster'&&(data.poster||data.mode!=='video')){this.image.src=data.poster||(data.mode==='sequence'?data.states.idle.frames[0]:this.fallback);return;}
+    const clip=data.states[state==='speaking'?'speaking':'idle'];
+    if(data.mode==='video'){
+      this.image.hidden=true;this.video.hidden=false;
+      if(this.video.getAttribute('src')!==clip.frames[0])this.video.src=clip.frames[0];
+      this.video.currentTime=0;if(state==='poster'){this.video.pause();return;}this.video.play().catch(()=>this.error('请点击播放以启用人物视频'));return;
+    }
+    let index=0;const draw=()=>{this.image.src=clip.frames[index++%clip.frames.length];if(data.mode==='sequence')this.timer=setTimeout(draw,1000/clip.fps);};draw();
+  }
+}
+window.CharacterPlayer=CharacterPlayer;
