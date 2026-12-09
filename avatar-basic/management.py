@@ -9,7 +9,7 @@ import uuid
 import wave
 from pathlib import Path
 
-VERSION = '4.0.0-dev.2'
+VERSION = '4.0.0-dev.3'
 INSTALLER_NAME = 'natural-TTS SAPI'
 LOCK = threading.RLock()
 PENDING = queue.Queue()
@@ -108,7 +108,7 @@ def list_jobs():
     for path in JOBS.glob('*.json'):
         try:
             value = json.loads(path.read_text(encoding='utf-8'))
-            jobs.append({k: value[k] for k in ('id', 'title', 'project_id', 'revision', 'status', 'done', 'total', 'failed', 'created_at')})
+            jobs.append(dict(chapter=value.get('chapter'), **{k: value[k] for k in ('id', 'title', 'project_id', 'revision', 'status', 'done', 'total', 'failed', 'created_at')}))
         except (KeyError, ValueError, OSError) as error:
             issues.append(dict(file=str(path), error=str(error), type='job'))
     return sorted(jobs, key=lambda x: x['created_at'], reverse=True), issues

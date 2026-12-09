@@ -152,7 +152,7 @@ audio.onended=audio.onwaiting=()=>{ $('qaScene').classList.remove('speaking');qa
 window.addEventListener('pagehide',stop);
 (async()=>{
   const [config,asr,projects]=await Promise.all([api('/api/config'),api('/api/qa/status'),api('/api/projects')]);
-  $('appName').textContent=config.display_name;document.title=config.display_name+' · 文章问答';
+  $('qaDevVersion').textContent=config.version;$('appName').textContent=config.display_name;document.title=config.display_name+' · 文章问答';
   $('asrStatus').textContent=asr.available?'本地英文识别已就绪 · 无需联网':'本地识别资源尚未准备；可先文字提问。';
   $('record').disabled=!asr.available||!navigator.mediaDevices?.getUserMedia;
   for(const p of projects)$('qaProject').add(new Option(p.title,p.id));

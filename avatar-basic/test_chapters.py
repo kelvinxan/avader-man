@@ -38,6 +38,13 @@ class ImportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '已被其他操作更新'):
             chapters.save(first, first['revision'])
 
+    def test_visible_paragraph_split_handles_sentences_chinese_and_long_text(self):
+        for text in ('First sentence. Second sentence! Third sentence?', '第一句。第二句！第三句？', 'word ' * 160):
+            pieces = chapters.action(dict(action='split_paragraphs', text=text))['paragraphs']
+            self.assertGreater(len(pieces), 1)
+            self.assertTrue(all(0 < len(p) <= 260 for p in pieces))
+            self.assertEqual(''.join(pieces).replace(' ', ''), text.replace(' ', ''))
+
     def test_sentence_segments_preserve_content_and_bound_size(self):
         text = 'Hello there. Welcome back! ' + 'a' * 600
         pieces = chapters.split_text(text)

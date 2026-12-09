@@ -191,6 +191,16 @@ class Handler(BaseHTTPRequestHandler):
             return self.file(ROOT / 'static/qa.html')
         if path == '/api/management':
             return self.json(200, management.diagnostics())
+        if path == '/api/jobs':
+            return self.json(200, management.list_jobs()[0])
+        if path == '/api/job':
+            key = parse_qs(url.query).get('id',[''])[0]
+            if not re.fullmatch(r'[a-f0-9]{32}',key):
+                return self.json(400, {'error':'任务编号无效'})
+            try:
+                return self.json(200, json.loads((management.JOBS / (key+'.json')).read_text(encoding='utf-8')))
+            except (OSError, ValueError):
+                return self.json(404, {'error':'任务记录不存在或损坏'})
         if path == '/api/projects':
             projects, _ = management.projects()
             return self.json(200, [dict(id=p['id'], title=p['title'], revision=p['revision']) for p in projects if not p.get('archived')])

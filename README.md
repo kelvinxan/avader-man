@@ -6,7 +6,9 @@
 
 4.0 最新计划：本地麦克风提问、文章检索与原文朗读；低成本 API 延至 4.5。见 [调研与实施计划（Markdown）](docs/v4.0/research-plan.md) / [HTML](docs/v4.0/research-plan.html)。第一阶段已接入本地识别、关键词候选确认与原文朗读，见 [开发记录](docs/v4.0/development.md) 和 [分支规划](docs/branch-strategy.md)。
 
-人物导入已增加 GIF、PNG序列ZIP、MP4/WebM 三种方式，支持小伴资源包和离线演示导出。见 [使用说明](docs/v4.0/character-import.md)。当前源码版本 4.0.0-dev.2，更新后重启后台加载新增接口。
+人物导入已增加 GIF、PNG序列ZIP、MP4/WebM 三种方式，支持小伴资源包和离线演示导出。见 [使用说明](docs/v4.0/character-import.md)。当前源码版本 4.0.0-dev.3，更新后重启后台加载新增接口。
+
+日常修改后可双击 [重启开发.bat](avatar-basic/重启开发.bat)，支持自动核验 PID 和手动指定。只检查与回归命令见 [开发工作流](docs/dev-workflow.md)。本轮只打磨源码，不生成安装包。
 
 ## 4.0 开始测试
 

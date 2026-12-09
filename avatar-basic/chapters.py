@@ -233,6 +233,11 @@ def player_html(project, offline=False):
 
 def action(payload):
     command = payload.get('action')
+    if command == 'split_paragraphs':
+        text = payload.get('text')
+        if not isinstance(text, str) or not 1 <= len(text.strip()) <= 100000:
+            raise ValueError('请粘贴1–100000字符的文章')
+        return dict(paragraphs=split_text(re.sub(r'(?<=[。！？])(?=\S)', '\n', text)))
     if command == 'open_audio_folder':
         import os
         os.startfile(str(ROOT / 'data' / 'audio'))
