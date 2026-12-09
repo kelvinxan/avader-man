@@ -23,6 +23,7 @@ $('stop').onclick=()=>{const ci=list[index]?.ci;cancel();playing=false;index=Mat
 function jump(target){cancel();playing=false;index=Math.max(0,Math.min(list.length-1,target));audio.removeAttribute('src');show()}
 function paragraphTarget(direction){const current=list[index];let target=index+direction;while(target>=0&&target<list.length&&list[target].ci===current.ci&&list[target].paragraph_id===current.paragraph_id)target+=direction;if(target<0)return 0;if(target>=list.length)return list.length-1;if(direction<0)while(target>0&&list[target-1].ci===list[target].ci&&list[target-1].paragraph_id===list[target].paragraph_id)target--;return target}
 $('next').onclick=()=>{const active=playing;jump(paragraphTarget(1));if(active)start()};$('previous').onclick=()=>{const active=playing;jump(paragraphTarget(-1));if(active)start()};$('chapters').onchange=()=>{const target=list.findIndex(p=>p.ci===Number($('chapters').value));if(target>=0)jump(target)};
-$('back').hidden=story.offline;$('back').onclick=()=>{location.href='/'};
+$('back').hidden=story.offline||new URLSearchParams(location.search).get('embedded')==='1';$('back').onclick=()=>{location.href='/'};
 $('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else $('scene').requestFullscreen().catch(()=>message('浏览器不支持全屏'))};audio.onplaying=()=>pose(true);audio.onwaiting=()=>pose(false,'idle');audio.onerror=()=>{playing=false;pose(false);message('音频加载失败，请检查作品包是否完整')};show();
+window.addEventListener('message',event=>{if(event.source===parent&&event.origin===location.origin&&event.data?.type==='studio-pause')$('pause').click();});
 </script></body></html>

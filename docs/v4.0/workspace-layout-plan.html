@@ -1,21 +1,22 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工作室三页布局规划</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>natural-TTS SAPI · 三页工作室</title><style>
 :root{--ink:#203632;--muted:#61746f;--accent:#176750;--line:#dce6e0;--soft:#edf5ef}*{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:var(--ink);font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#173f35;color:white;padding:38px max(24px,calc((100% - 1080px)/2))}header p{margin:0;color:#d2e9dd}header strong{display:block;font-size:28px;margin:5px 0}main{max-width:1140px;margin:28px auto;padding:36px 40px;background:white;border:1px solid var(--line);border-radius:12px}h1{font-size:30px;line-height:1.4;margin-top:0}h2{font-size:23px;border-top:1px solid var(--line);padding-top:25px;margin-top:35px;color:var(--accent);scroll-margin-top:20px}h3{font-size:18px;margin-top:25px}p{margin:12px 0}a{color:var(--accent);text-underline-offset:3px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;margin:18px 0}th,td{padding:12px 14px;vertical-align:top;text-align:left;border:1px solid var(--line);overflow-wrap:anywhere}th{background:var(--soft)}tr:nth-child(even) td{background:#fafcf9}ul,ol{padding-left:25px}li{margin:7px 0}.toc{background:var(--soft);padding:15px 24px;border-radius:8px}.toc ul{margin:0;columns:2}.toc ul ul{display:none}button{font:inherit;border:1px solid #9fc3b2;background:white;color:var(--accent);padding:8px 18px;border-radius:6px;cursor:pointer;margin-top:16px}footer{max-width:1140px;margin:20px auto 40px;color:var(--muted);padding:0 24px;font-size:13px}@media(max-width:720px){main{margin:12px;padding:20px 16px}h1{font-size:25px}table{display:block;overflow-x:auto}th,td{min-width:110px;padding:9px}.toc ul{columns:1}}@media print{@page{size:A4;margin:16mm}body{background:white;font-size:10pt}header,button,.toc{display:none}main{margin:0;padding:0;border:0;max-width:none}h1{font-size:21pt}h2{font-size:15pt;break-after:avoid}h3{break-after:avoid}table{font-size:9pt}tr{break-inside:avoid}a{color:inherit;text-decoration:none}footer{margin:12px 0 0;padding:0}th,td{padding:7px}}
 pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-height:1.6}code{font-family:Consolas,monospace;font-size:.9em}header strong{line-height:1.4}.toc ul{columns:1}</style></head><body><main><div class="toc">
 <ul>
 <li><a href="#_1">工作室分页与快速上手规划</a><ul>
 <li><a href="#_2">本轮已经实施</a></li>
-<li><a href="#_3">确认后的三个分页</a></li>
+<li><a href="#_3">已实施的三个分页</a></li>
 <li><a href="#_4">顶部入口与全局功能</a></li>
 <li><a href="#_5">未保存修改与离开提示</a></li>
 <li><a href="#_6">后台任务与切页</a></li>
-<li><a href="#_7">下一步实施顺序</a></li>
+<li><a href="#_7">本阶段实施顺序（已完成）</a></li>
 <li><a href="#_8">验证</a></li>
+<li><a href="#dev5">dev.5 实施验证</a></li>
 </ul>
 </li>
 </ul>
 </div>
 <h1 id="_1">工作室分页与快速上手规划</h1>
-<p>日期：2026-12-09。当前源码 4.0.0-dev.4。本轮不打包。</p>
+<p>日期：2026-12-09。当前源码 4.0.0-dev.5。本轮不打包。</p>
 <h2 id="_2">本轮已经实施</h2>
 <ul>
 <li>移除 dataLocation 区块、CHAPTER STUDIO / 4.0 小标题和工作室/问答/声音库的 eyebrow 装饰文字。</li>
@@ -25,7 +26,7 @@ pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-heigh
 <li>已成功的片段音频仍独立保存并可复用；失败、取消任务的已有成功引用也保留。语音文件不嵌入作品 JSON。</li>
 <li>当前英语本地包遇到中文正文时，在排队和调用引擎之前提示音色不匹配，说明当前音色和可用中文音色。不自动替用户切换音色。其他引擎/权限错误继续按原错误处理，不统一误报为语言问题。</li>
 </ul>
-<h2 id="_3">确认后的三个分页</h2>
+<h2 id="_3">已实施的三个分页</h2>
 <p>按用户本次确认，原四页建议调整为以下三页。新作品从第一页开始，老作品可恢复上次所在页；页签可自由切换。</p>
 <table>
 <thead>
@@ -101,7 +102,7 @@ pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-heigh
 <h2 id="_6">后台任务与切页</h2>
 <p>生成任务与页面独立。切到其他页不会取消任务，各页可保留简洁任务状态；完成后更新预览的就绪状态，原文与音频引用由后台保存。正文或音色变化后重新判断缓存，不将旧任务误当作新内容已生成。</p>
 <p>切换作品时，章节树、人物、声音和进度只对应当前作品；异步返回不能覆盖新作品。窄屏时章节树收起为抽屉，保持三页结构，不把全部设置堆回一列。</p>
-<h2 id="_7">下一步实施顺序</h2>
+<h2 id="_7">本阶段实施顺序（已完成）</h2>
 <ol>
 <li>按三页组织现有控件并保留顶部独立演示、声音库入口，不改变作品存储格式。</li>
 <li>实现统一的未保存导航保护，并覆盖软件内导航与浏览器离开两类情况。</li>
@@ -109,6 +110,8 @@ pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-heigh
 <li>第三页复用现有播放器能力，加入默认收起的场景/声音微调，确保修改可保存并在第一页同步。</li>
 <li>回归验证切页、丢弃草稿、保存失败、生成中切页、作品切换、原演示入口、声音库和离线导出。</li>
 </ol>
-<p><strong>本次只确认并修订规划，三页布局和完整导航确认尚未实施。</strong> 已有的自动保存、浏览器关闭提示、独立软件设置和页脚继续保留；原有关闭提示不能视为已完成上述全部离开保护。</p>
+<p><strong>三页布局、导航确认、内嵌预览和共享微调已在 dev.5 实施。</strong> 软件内离开提供三个选择；关闭或刷新浏览器使用原生提示。生成任务继续在后台运行。现有项目、演示与声音库入口均保留。</p>
 <h2 id="_8">验证</h2>
-<p>29项单元测试通过；浏览器回归覆盖新设置面板、移除旧信息块与 eyebrow、页脚数据路径、英语包中文预检、正文保存与自动拆段，以及真实 SAPI 任务进度和详情。后台完成保存和旧修订不能覆盖新正文另有独立任务测试。没有执行打包，原测试安装包仍为旧版本。</p></main></body></html>
+<p>29项单元测试通过；浏览器回归覆盖新设置面板、移除旧信息块与 eyebrow、页脚数据路径、英语包中文预检、正文保存与自动拆段，以及真实 SAPI 任务进度和详情。后台完成保存和旧修订不能覆盖新正文另有独立任务测试。没有执行打包，原测试安装包仍为旧版本。</p>
+<h2 id="dev5">dev.5 实施验证</h2>
+<p>新增 scripts/verify_workspace.cjs（使用与编辑回归相同的 Playwright 开发依赖，参数为独立测试服务 URL），创建独立验证作品，不覆盖已有作品。已验证三页切换；未保存时留在原页、放弃与保存；保存失败保留草稿；切换作品；浏览器原生离开提示；声音库及独立演示往返；章节树改名；内嵌播放；微调暂停声音并保存到第一页；390px窄屏无横向溢出；无JavaScript运行错误。原编辑浏览器回归与29项单元测试也通过。本轮没有打包。</p></main></body></html>

@@ -255,7 +255,7 @@ class Handler(BaseHTTPRequestHandler):
         pages = {'/': 'story.html', '/studio-v1': 'index.html', '/story.js': 'story.js', '/story.css': 'story.css',
                  '/template.csv': 'template.csv', '/app.js': 'app.js', '/style.css': 'style.css', '/avatar.svg': 'avatar.svg',
                  '/qa.js': 'qa.js', '/qa.css': 'qa.css', '/mic-worklet.js': 'mic-worklet.js',
-                 '/character-player.js':'character-player.js', '/character-import.js':'character-import.js'}
+                 '/character-player.js':'character-player.js', '/character-import.js':'character-import.js', '/workspace.js':'workspace.js'}
         if path in pages:
             return self.file(ROOT / 'static' / pages[path])
         return self.json(404, {'error': '页面不存在'})
