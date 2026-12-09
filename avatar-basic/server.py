@@ -20,6 +20,7 @@ import management
 import article_qa
 import local_asr
 import characters
+import speech_rules
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data'
@@ -70,6 +71,7 @@ def generate(payload):
     voice = payload.get('voice', VOICES[0]['name'])
     if voice not in [v['name'] for v in VOICES]:
         raise ValueError('请选择已安装的音色')
+    speech_rules.validate_voice_text(text, voice)
     rate = payload.get('rate', 0)
     if type(rate) is not int or not -5 <= rate <= 5:
         raise ValueError('语速必须是 -5 到 5 的整数')
@@ -303,7 +305,7 @@ class Handler(BaseHTTPRequestHandler):
                 payload = json.loads(self.rfile.read(length))
                 if not isinstance(payload, dict):
                     raise ValueError('请求必须为 JSON 对象')
-                actions = ('app_settings', 'unarchive', 'job_create', 'job_cancel', 'job_retry')
+                actions = ('app_settings', 'unarchive', 'job_create', 'job_cancel', 'job_retry', 'speech_checkpoint')
                 return self.json(200, management.action(payload) if payload.get('action') in actions else chapters.action(payload))
             if url.path == '/api/generate':
                 if self.headers.get_content_type() != 'application/json' or length > 30000:

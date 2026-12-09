@@ -53,6 +53,24 @@ class ManagementTests(unittest.TestCase):
     def test_restart_marks_unfinished_interrupted(self):
         self.assertEqual(json.loads((management.JOBS / ('f'*32+'.json')).read_text())['status'], 'interrupted')
 
+    def test_completed_chapter_saves_references_without_browser(self):
+        p = self.project(['A saved chapter.'])
+        job = management.action(dict(action='job_create', id=p['id'], chapter='c1'))
+        result = self.wait(job['id'], 'succeeded')
+        saved = chapters.load(p['id'])
+        self.assertTrue(result['project_saved'])
+        self.assertEqual(saved['revision'],p['revision'])
+        self.assertEqual(saved['speech_preparations']['c1']['references'][0]['audio_id'],'a'*64)
+        edited = chapters.save(saved,saved['revision'])
+        self.assertFalse(management.save_speech_checkpoint(result))
+        self.assertEqual(chapters.load(p['id'])['revision'],edited['revision'])
+
+    def test_language_mismatch_is_rejected_before_queuing(self):
+        p = self.project(['纯中文测试。'])
+        with self.assertRaisesRegex(ValueError,'英语音色'):
+            management.action(dict(action='job_create',id=p['id']))
+        self.assertEqual(chapters.load(p['id'])['chapters'][0]['paragraphs'][0]['text'],'纯中文测试。')
+
     def test_cancel_after_current_and_keep_success(self):
         p = self.project(['Block.', 'Do not generate.'])
         job = management.action(dict(action='job_create', id=p['id']))

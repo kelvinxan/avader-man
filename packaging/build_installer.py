@@ -15,7 +15,7 @@ TOOLS = ROOT / 'build-tools'
 
 def main():
     PAYLOAD.mkdir(parents=True, exist_ok=True)
-    for name in ('server.py', 'chapters.py', 'management.py', 'article_search.py', 'article_qa.py', 'local_asr.py', 'characters.py', 'speech.ps1', 'NATURAL-VOICES.txt'):
+    for name in ('server.py', 'chapters.py', 'management.py', 'article_search.py', 'article_qa.py', 'local_asr.py', 'characters.py', 'speech_rules.py', 'speech.ps1', 'NATURAL-VOICES.txt'):
         shutil.copy2(APP / name, PAYLOAD / name)
     shutil.copytree(APP / 'static', PAYLOAD / 'static', dirs_exist_ok=True)
     shutil.copytree(APP / 'vendor' / 'voices', PAYLOAD / 'vendor' / 'voices', dirs_exist_ok=True)

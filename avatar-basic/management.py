@@ -7,9 +7,10 @@ import threading
 import time
 import uuid
 import wave
+import speech_rules
 from pathlib import Path
 
-VERSION = '4.0.0-dev.3'
+VERSION = '4.0.0-dev.4'
 INSTALLER_NAME = 'natural-TTS SAPI'
 LOCK = threading.RLock()
 PENDING = queue.Queue()
@@ -117,6 +118,14 @@ def list_jobs():
 def action(payload):
     op = payload['action']
     with LOCK:
+        if op == 'speech_checkpoint':
+            key = payload.get('job_id','')
+            if not isinstance(key,str) or not __import__('re').fullmatch('[a-f0-9]{32}',key):
+                raise ValueError('任务编号无效')
+            job = json.loads((JOBS / (key+'.json')).read_text(encoding='utf-8'))
+            if job['project_id'] != payload.get('id') or job['status'] != 'succeeded':
+                raise ValueError('语音任务尚未完成或不属于当前作品')
+            return dict(saved=save_speech_checkpoint(job))
         if op == 'app_settings':
             name = payload.get('display_name', '').strip()
             if not name or len(name) > 80:
@@ -136,6 +145,8 @@ def action(payload):
                      if not payload.get('chapter') or c['id'] == payload['chapter'] for s in c['segments']]
             if not items:
                 raise ValueError('没有可生成的内容')
+            for item in items:
+                speech_rules.validate_voice_text(item['text'], project['settings']['voice'])
             for job in list_jobs()[0]:
                 stored = json.loads((JOBS / (job['id'] + '.json')).read_text(encoding='utf-8'))
                 if (stored['project_id'], stored['revision'], stored.get('chapter')) == (project['id'], project['revision'], payload.get('chapter')) and stored['status'] in ('queued', 'running', 'cancelling'):
@@ -166,6 +177,21 @@ def action(payload):
             raise ValueError('未知任务操作')
         CHAPTERS.write_json(path, job)
         return job
+
+
+def save_speech_checkpoint(job):
+    """Persist references without replacing edits or incrementing the document revision."""
+    with CHAPTERS.LOCK:
+        project = CHAPTERS.load(job['project_id'])
+        if project['revision'] != job['revision']:
+            return False
+        record = dict(job_id=job['id'], revision=job['revision'], status=job['status'],
+                      voice=job['voice'], rate=job['rate'], saved_at=time.time(),
+                      references=[dict(segment=i, audio_id=item['audio_id']) for i,item in enumerate(job['items'])
+                                  if item['status']=='succeeded' and item.get('audio_id')])
+        project.setdefault('speech_preparations',{})[job.get('chapter') or '*'] = record
+        CHAPTERS.write_json(CHAPTERS.PROJECTS / (project['id']+'.json'),project)
+        return True
 
 
 def worker():
@@ -205,7 +231,13 @@ def worker():
                 job = json.loads(path.read_text(encoding='utf-8'))
                 if job['status'] in ('running', 'cancelling'):
                     job['status'] = 'cancelled' if job['status'] == 'cancelling' else ('failed' if job['failed'] else 'succeeded')
-                    CHAPTERS.write_json(path, job)
+                if job['status'] in ('succeeded','failed','cancelled'):
+                    try:
+                        job['project_saved'] = save_speech_checkpoint(job)
+                    except (OSError, ValueError, KeyError) as error:
+                        job['project_saved'] = False
+                        job['save_error'] = str(error)
+                CHAPTERS.write_json(path, job)
         except Exception as error:
             print('Task worker error:', key, str(error), flush=True)
         finally:

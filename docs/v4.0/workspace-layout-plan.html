@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>natural-TTS SAPI 开发规划</title><style>
+:root{--ink:#203632;--muted:#61746f;--accent:#176750;--line:#dce6e0;--soft:#edf5ef}*{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:var(--ink);font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#173f35;color:white;padding:38px max(24px,calc((100% - 1080px)/2))}header p{margin:0;color:#d2e9dd}header strong{display:block;font-size:28px;margin:5px 0}main{max-width:1140px;margin:28px auto;padding:36px 40px;background:white;border:1px solid var(--line);border-radius:12px}h1{font-size:30px;line-height:1.4;margin-top:0}h2{font-size:23px;border-top:1px solid var(--line);padding-top:25px;margin-top:35px;color:var(--accent);scroll-margin-top:20px}h3{font-size:18px;margin-top:25px}p{margin:12px 0}a{color:var(--accent);text-underline-offset:3px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;margin:18px 0}th,td{padding:12px 14px;vertical-align:top;text-align:left;border:1px solid var(--line);overflow-wrap:anywhere}th{background:var(--soft)}tr:nth-child(even) td{background:#fafcf9}ul,ol{padding-left:25px}li{margin:7px 0}.toc{background:var(--soft);padding:15px 24px;border-radius:8px}.toc ul{margin:0;columns:2}.toc ul ul{display:none}button{font:inherit;border:1px solid #9fc3b2;background:white;color:var(--accent);padding:8px 18px;border-radius:6px;cursor:pointer;margin-top:16px}footer{max-width:1140px;margin:20px auto 40px;color:var(--muted);padding:0 24px;font-size:13px}@media(max-width:720px){main{margin:12px;padding:20px 16px}h1{font-size:25px}table{display:block;overflow-x:auto}th,td{min-width:110px;padding:9px}.toc ul{columns:1}}@media print{@page{size:A4;margin:16mm}body{background:white;font-size:10pt}header,button,.toc{display:none}main{margin:0;padding:0;border:0;max-width:none}h1{font-size:21pt}h2{font-size:15pt;break-after:avoid}h3{break-after:avoid}table{font-size:9pt}tr{break-inside:avoid}a{color:inherit;text-decoration:none}footer{margin:12px 0 0;padding:0}th,td{padding:7px}}
+pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-height:1.6}code{font-family:Consolas,monospace;font-size:.9em}header strong{line-height:1.4}.toc ul{columns:1}</style></head><body><main><h1 id="_1">工作室分页与快速上手规划</h1>
+<p>日期：2026-12-09。当前源码 4.0.0-dev.4。本轮不打包。</p>
+<h2 id="_2">本轮已经实施</h2>
+<ul>
+<li>移除 dataLocation 区块、CHAPTER STUDIO / 4.0 小标题和工作室/问答/声音库的 eyebrow 装饰文字。</li>
+<li>数据目录与 dev 版本合并到工作室页脚；固定存储目录的操作仍可在存储详情中使用。</li>
+<li>软件显示名称从任务诊断中移出，放在顶部“软件设置”独立面板。它属于软件全局配置，不与作品设置混在一起；安装产品名不变。</li>
+<li>“生成章节语音”之前先保存正文；后台任务完成后自动保存作品对应修订的音频引用，无需保持网页打开。不会递增正文修订号或覆盖已经改过的新正文。</li>
+<li>已成功的片段音频仍独立保存并可复用；失败、取消任务的已有成功引用也保留。语音文件不嵌入作品 JSON。</li>
+<li>当前英语本地包遇到中文正文时，在排队和调用引擎之前提示音色不匹配，说明当前音色和可用中文音色。不自动替用户切换音色。其他引擎/权限错误继续按原错误处理，不统一误报为语言问题。</li>
+</ul>
+<h2 id="_3">建议的四个分页</h2>
+<p>保留左侧作品与章节目录，在主工作区上方切换四页；同一时刻只显示当前任务需要的控件，减少纵向滚动。</p>
+<table>
+<thead>
+<tr>
+<th>页签</th>
+<th>用户要完成的事</th>
+<th>展示内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 文章</td>
+<td>把内容整理好</td>
+<td>章节与段落编辑、模板导入、粘贴拆段、保存状态；默认进入这一页</td>
+</tr>
+<tr>
+<td>② 声音</td>
+<td>确认声音并生成</td>
+<td>音色、适用语言、语速、试听、当前章节/整个作品生成、简洁进度；错误和片段详情按需展开</td>
+</tr>
+<tr>
+<td>③ 人物与场景</td>
+<td>配置视觉表现</td>
+<td>角色预览，人物导入与背景作为子区切换；字幕/气泡、字号、颜色与人物位置放在“显示效果”折叠区</td>
+</tr>
+<tr>
+<td>④ 演示与交付</td>
+<td>预览并使用作品</td>
+<td>语音准备情况、跨章播放与间隔、进入演示、文章问答、导出包；缺少语音时提供返回声音页的入口</td>
+</tr>
+</tbody>
+</table>
+<p>软件设置固定放右上角，仅处理显示名称等全局选项。管理中心归入“更多/管理”，保留诊断、归档与任务恢复；不作为新手第一步。数据位置与版本留在页脚，不占编辑区空间。</p>
+<h2 id="_4">交互规则</h2>
+<ul>
+<li>创建作品后默认进入文章页，按顺序展示“下一步”入口，但不强制走完向导；熟悉的用户可以直接切换。</li>
+<li>页签切换共享同一个作品编辑对象，先等待保存；失败留在原页并保留输入，不通过重新载入作品来实现切页。</li>
+<li>不同页间继续显示同一生成任务进度；离开声音页不会停止任务。后台完成后，演示页的就绪状态同步更新。</li>
+<li>切换作品时恢复该作品的当前章节，声音与人物配置按作品保存，不能误套另一作品的设置。</li>
+<li>窄屏时将作品目录折叠，页签保持可见，不把四页内容全部堆回一列。</li>
+</ul>
+<h2 id="_5">后续实施顺序</h2>
+<ol>
+<li>先将现有控件按四页归组，不改变后端数据格式和已有功能。</li>
+<li>补充前后步入口和缺失资源提示，合并重复的保存/生成操作。</li>
+<li>完整验证切页、自动保存、生成中换页、作品切换、人物导入和离线导出。</li>
+</ol>
+<p><strong>完整分页本轮只做规划，尚未实现。</strong> 当前已完成软件设置独立、装饰文字清理、页脚信息整合及生成保存/语言提示；现有右侧设置栏仍保留，等待下一步按此规划拆分。</p>
+<h2 id="_6">验证</h2>
+<p>29项单元测试通过；浏览器回归覆盖新设置面板、移除旧信息块与 eyebrow、页脚数据路径、英语包中文预检、正文保存与自动拆段，以及真实 SAPI 任务进度和详情。后台完成保存和旧修订不能覆盖新正文另有独立任务测试。没有执行打包，原测试安装包仍为旧版本。</p></main></body></html>
