@@ -10,7 +10,7 @@ import wave
 import speech_rules
 from pathlib import Path
 
-VERSION = '4.0.0-dev.5'
+VERSION = '4.0.0-dev.6'
 INSTALLER_NAME = 'natural-TTS SAPI'
 LOCK = threading.RLock()
 PENDING = queue.Queue()

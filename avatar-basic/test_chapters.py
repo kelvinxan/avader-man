@@ -45,6 +45,14 @@ class ImportTests(unittest.TestCase):
             self.assertTrue(all(0 < len(p) <= 260 for p in pieces))
             self.assertEqual(''.join(pieces).replace(' ', ''), text.replace(' ', ''))
 
+    def test_bubble_position_defaults_and_bounds(self):
+        self.assertEqual(chapters.settings({})['bubble_x'],85)
+        for value in (0,50,100):
+            self.assertEqual(chapters.settings(dict(bubble_x=value))['bubble_x'],value)
+        for value in (-1,101,'50'):
+            with self.assertRaises(ValueError):
+                chapters.settings(dict(bubble_x=value))
+
     def test_sentence_segments_preserve_content_and_bound_size(self):
         text = 'Hello there. Welcome back! ' + 'a' * 600
         pieces = chapters.split_text(text)

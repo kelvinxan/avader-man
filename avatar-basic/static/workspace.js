@@ -110,12 +110,13 @@ $('previewGoArticle').onclick=()=>guardedNavigation(()=>activatePage('article',t
 $('toggleTuning').onclick=()=>{const open=!$('previewTuning').open;$('previewTuning').open=open;$('toggleTuning').setAttribute('aria-expanded',String(open));};
 $('previewTuning').ontoggle=()=>{$('toggleTuning').setAttribute('aria-expanded',String($('previewTuning').open));};
 
-const tuningFields=['voice','rate','mode','background_color','font_size','avatar_size','avatar_x','cross_chapter','gap'];
+const tuningFields=['voice','rate','mode','background_color','font_size','avatar_size','avatar_x','bubble_x','cross_chapter','gap'];
 function syncTuning(){
   if(!project)return;
   for(const key of tuningFields){
     const input=$('tune-'+key);if(!input)continue;
     if(key==='voice'&&input.options.length!==$('voice').options.length)input.replaceChildren(...Array.from($('voice').options,option=>option.cloneNode(true)));
+    if(key==='bubble_x')input.disabled=project.settings.mode!=='bubble';
     if(input.type==='checkbox')input.checked=project.settings[key];else input.value=project.settings[key];
   }
 }
@@ -125,7 +126,7 @@ for(const key of tuningFields){
   label.append(document.createTextNode(source.closest('label').childNodes[0].textContent.trim()));label.append(input);$('tuningFields').append(label);
   input.oninput=()=>{
     pausePreview();if(source.type==='checkbox')source.checked=input.checked;else source.value=input.value;
-    source.dispatchEvent(new Event('input',{bubbles:true}));$('previewStatus').textContent='微调尚未应用。保存后刷新预览；更换音色或语速需要重新生成语音。';
+    source.dispatchEvent(new Event('input',{bubbles:true}));syncTuning();$('previewStatus').textContent='微调尚未应用。保存后刷新预览；更换音色或语速需要重新生成语音。';
   };
 }
 $('applyTuning').onclick=run(async()=>{pausePreview();await flushDraft();await refreshPreview(true);say('微调已保存并同步作品设置');});

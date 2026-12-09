@@ -32,7 +32,7 @@ function styleScene() {
   scene.style.backgroundColor = settings.background_color;
   scene.style.backgroundImage = settings.background ? 'url('+JSON.stringify(settings.background)+')' : '';
   scene.style.backgroundSize = settings.fit;
-  caption.hidden = settings.mode === 'hidden'; caption.classList.toggle('bubble', settings.mode === 'bubble');
+  caption.style.setProperty('--bubble-ratio',(settings.bubble_x??85)/100);caption.hidden = settings.mode === 'hidden'; caption.classList.toggle('bubble', settings.mode === 'bubble');
   caption.style.color = settings.text_color; caption.style.fontSize = Math.min(settings.font_size, 28)+'px';
   caption.style.backgroundColor = 'rgba(20,35,27,'+settings.opacity+')';
   $('voiceInfo').textContent = '声音：'+settings.voice+' · 音频自动保存在本机 data/audio';
