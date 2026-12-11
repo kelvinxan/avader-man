@@ -1,10 +1,12 @@
 const characterView=new CharacterPlayer(document.querySelector('#miniAvatar'),'/avatar.svg',text=>say(text,true));
-let characterKey;
+let characterKey,characterOwner,characterRequest=0;
 async function refreshCharacter(){
-  const key=project?.character||null;if(key===characterKey)return;characterKey=key;
-  try{await characterView.bind(key?await api('/api/characters?id='+key):null);$('characterInfo').textContent=key?'当前作品：自定义人物':'当前作品：内置角色';}
-  catch(error){characterKey=undefined;await characterView.bind(null);say(error.message,true);}
+  const key=project?.character||null,owner=project?.id;if(key===characterKey&&owner===characterOwner)return;characterKey=key;characterOwner=owner;
+  const own=++characterRequest;
+  try{const data=key?await api('/api/characters?id='+key):null;if(own!==characterRequest||project?.id!==owner)return;await characterView.bind(data);if(own!==characterRequest||project?.id!==owner)return;$('characterInfo').textContent=key?'当前作品：自定义人物':'当前作品：内置角色';}
+  catch(error){if(own!==characterRequest||project?.id!==owner)return;characterKey=undefined;await characterView.bind(null);say(error.message,true);}
 }
+
 const originalRender=render;render=function(){originalRender();refreshCharacter();};
 $('characterMode').onchange=()=>{const mode=$('characterMode').value;$('characterFiles').hidden=mode==='sequence';for(const id of ['characterIdle','characterSpeaking'])$(id).accept=mode==='gif'?'.gif':'.mp4,.webm';};
 async function fileValue(file){
@@ -25,12 +27,13 @@ $('importCharacter').onclick=run(async()=>{
       response=await api('/api/characters',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('characterName').value,mode,idle:await fileValue($('characterIdle').files[0]),speaking:await fileValue($('characterSpeaking').files[0]),poster:$('characterPoster').files[0]?await fileValue($('characterPoster').files[0]):null})});
     }
     // Verify decoding before binding the imported assets to any project.
+    if(project?.id!==owner)throw Error('作品已切换，请在目标作品重新导入');
     await characterView.bind(response.character);
     if(project?.id!==owner){characterKey=undefined;await refreshCharacter();throw Error('作品已切换，请在目标作品重新导入');}
     project.character=response.id;characterKey=response.id;changed();await save();$('characterInfo').textContent=response.character.name+' · '+mode;say('人物已导入并绑定当前作品，原始素材目录可移走');
   }catch(error){characterKey=undefined;await refreshCharacter();throw error;}finally{$('importCharacter').disabled=false;}
 });
-$('resetCharacter').onclick=run(async()=>{if(!project)return;project.character=null;characterKey=undefined;await refreshCharacter();changed();await save();});
+$('resetCharacter').onclick=run(async()=>{if(!project)return;const owner=project.id;project.character=null;characterKey=undefined;changed();await save();if(project?.id===owner){await refreshCharacter();say('已恢复内置角色');}});
 for(const state of ['idle','speaking','poster'])$('previewCharacter'+state).onclick=()=>characterView.set(state);
 $('characterZip').onchange=()=>{if($('characterZip').files[0])say('将按所选格式读取ZIP；直接选择的单个素材将忽略');};
 

@@ -84,7 +84,7 @@ let workspaceProject=null;
 const renderBeforeWorkspace=render;
 render=function(){
   renderBeforeWorkspace();
-  if(project?.id!==workspaceProject){workspaceProject=project?.id;previewKey='';activatePage(localStorage.getItem('workspace-page-'+project.id)||'definition');}
+  if(project?.id!==workspaceProject){$('previewFrame').src='about:blank';previewRequest++;workspaceProject=project?.id;previewKey='';activatePage(localStorage.getItem('workspace-page-'+project.id)||'definition');}
   syncTuning();
 };
 
