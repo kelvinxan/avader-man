@@ -1,8 +1,9 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>natural-TTS SAPI · 3.0／4.0／4.5 软件修改计划</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>natural-TTS SAPI · 3.0／4.0／4.5／4.6 软件修改计划</title><style>
 :root{--ink:#203632;--muted:#61746f;--accent:#176750;--line:#dce6e0;--soft:#edf5ef}*{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:var(--ink);font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#173f35;color:white;padding:38px max(24px,calc((100% - 1080px)/2))}header p{margin:0;color:#d2e9dd}header strong{display:block;font-size:28px;margin:5px 0}main{max-width:1140px;margin:28px auto;padding:36px 40px;background:white;border:1px solid var(--line);border-radius:12px}h1{font-size:30px;line-height:1.4;margin-top:0}h2{font-size:23px;border-top:1px solid var(--line);padding-top:25px;margin-top:35px;color:var(--accent);scroll-margin-top:20px}h3{font-size:18px;margin-top:25px}p{margin:12px 0}a{color:var(--accent);text-underline-offset:3px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;margin:18px 0}th,td{padding:12px 14px;vertical-align:top;text-align:left;border:1px solid var(--line);overflow-wrap:anywhere}th{background:var(--soft)}tr:nth-child(even) td{background:#fafcf9}ul,ol{padding-left:25px}li{margin:7px 0}.toc{background:var(--soft);padding:15px 24px;border-radius:8px}.toc ul{margin:0;columns:2}.toc ul ul{display:none}button{font:inherit;border:1px solid #9fc3b2;background:white;color:var(--accent);padding:8px 18px;border-radius:6px;cursor:pointer;margin-top:16px}footer{max-width:1140px;margin:20px auto 40px;color:var(--muted);padding:0 24px;font-size:13px}@media(max-width:720px){main{margin:12px;padding:20px 16px}h1{font-size:25px}table{display:block;overflow-x:auto}th,td{min-width:110px;padding:9px}.toc ul{columns:1}}@media print{@page{size:A4;margin:16mm}body{background:white;font-size:10pt}header,button,.toc{display:none}main{margin:0;padding:0;border:0;max-width:none}h1{font-size:21pt}h2{font-size:15pt;break-after:avoid}h3{break-after:avoid}table{font-size:9pt}tr{break-inside:avoid}a{color:inherit;text-decoration:none}footer{margin:12px 0 0;padding:0}th,td{padding:7px}}
-pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-height:1.6}code{font-family:Consolas,monospace;font-size:.9em}header strong{line-height:1.4}.toc ul{columns:1}</style></head><body><header><p>2026-12-07 · 本地文章问答</p><strong>natural-TTS SAPI</strong><button onclick="window.print()">打印 / 保存为 PDF</button></header><main><nav class="toc"><div class="toc">
+</style></head><body><main><button onclick="window.print()">打印 / 保存为PDF</button><h1 id="natural-tts-sapi-30404546">natural-TTS SAPI · 3.0／4.0／4.5／4.6 软件修改计划</h1><div class="toc">
 <ul>
-<li><a href="#natural-tts-sapi-304045">natural-TTS SAPI · 3.0／4.0／4.5 软件修改计划</a><ul>
+<li><a href="#natural-tts-sapi-30404546">natural-TTS SAPI · 3.0／4.0／4.5／4.6 软件修改计划</a><ul>
+<li><a href="#2026-12-11">2026-12-11 进度与路线图修订</a></li>
 <li><a href="#_1">一、产品定位与范围</a><ul>
 <li><a href="#_2">明确不纳入本轮范围</a></li>
 </ul>
@@ -48,10 +49,13 @@ pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-heigh
 </li>
 </ul>
 </div>
-</nav><h1 id="natural-tts-sapi-304045">natural-TTS SAPI · 3.0／4.0／4.5 软件修改计划</h1>
+
 <p>修订日期：2026年12月7日</p>
 <p>文档性质：需求评估与实施计划；不代表功能已开发。最新范围以本次用户确认及 <a href="v4.0/research-plan.md">4.0 本地语音问答调研</a> 为准。</p>
 <p>本轮范围：调研并完善计划，4.0 优先本地麦克风提问与原文朗读，低成本 API 延至 4.5；不在本轮接入新产品功能。</p>
+<h2 id="2026-12-11">2026-12-11 进度与路线图修订</h2>
+<p>4.0已推进三种人物导入、作品绑定、状态预览、离线导出、三页工作室、后台任务与声音库分页。下文早期计划不代表这些项目仍未实现，最新状态以<a href="v4.0/development.md">4.0开发记录</a>为准。完整备份和实体教学机验收仍保留待办。</p>
+<p>4.5继续安排可选API，4.6安排<a href="v4.6/live2d-plan.md">Live2D模型兼容</a>，不增加师生端、登录或集中管理，不将Live2D作为三课基础任务。更新后的<a href="course-plan.md">总体课程大纲</a>和<a href="lesson-1-avatar.md">第1课</a>按当前界面执行。</p>
 <h2 id="_1">一、产品定位与范围</h2>
 <p><strong>采用单机统一工作室，不区分学生端和教师端，不做账户登录，不做跨机器集中管理。</strong>所有使用者通过同一个本机界面完成形象、文案、声音、演示、资源管理与设备检测。</p>
 <p>管理中心是统一工作室中的本地功能页，不是独立教师后台。生成任务由本机后台服务执行，不建设班级平台、远程任务分发或多用户权限系统。</p>
@@ -500,4 +504,4 @@ pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-heigh
 <li>三种人物素材的典型规格、导出体积和播放内存边界。</li>
 <li>4.0 本地 ASR 与检索的真实口音、噪声、低配置性能及误匹配；4.5 再核验 API 价格和数据处理条件。</li>
 </ul>
-<p>本计划不要求现在开通API、建设服务器或引入账户。优先完成3.0的数据可靠性、设备适配与素材交付，再独立推进4.0。</p></main><footer>开发样机与计划文档；实际完成范围以开发记录为准。</footer></body></html>
+<p>本计划不要求现在开通API、建设服务器或引入账户。优先完成3.0的数据可靠性、设备适配与素材交付，再独立推进4.0。</p></main><footer>2026年12月11日修订 · 教学与软件规划</footer></body></html>

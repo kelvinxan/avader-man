@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>natural-TTS SAPI · 4.0 本地语音提问调研与实施计划</title><style>
 :root{--ink:#203632;--muted:#61746f;--accent:#176750;--line:#dce6e0;--soft:#edf5ef}*{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:var(--ink);font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#173f35;color:white;padding:38px max(24px,calc((100% - 1080px)/2))}header p{margin:0;color:#d2e9dd}header strong{display:block;font-size:28px;margin:5px 0}main{max-width:1140px;margin:28px auto;padding:36px 40px;background:white;border:1px solid var(--line);border-radius:12px}h1{font-size:30px;line-height:1.4;margin-top:0}h2{font-size:23px;border-top:1px solid var(--line);padding-top:25px;margin-top:35px;color:var(--accent);scroll-margin-top:20px}h3{font-size:18px;margin-top:25px}p{margin:12px 0}a{color:var(--accent);text-underline-offset:3px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;margin:18px 0}th,td{padding:12px 14px;vertical-align:top;text-align:left;border:1px solid var(--line);overflow-wrap:anywhere}th{background:var(--soft)}tr:nth-child(even) td{background:#fafcf9}ul,ol{padding-left:25px}li{margin:7px 0}.toc{background:var(--soft);padding:15px 24px;border-radius:8px}.toc ul{margin:0;columns:2}.toc ul ul{display:none}button{font:inherit;border:1px solid #9fc3b2;background:white;color:var(--accent);padding:8px 18px;border-radius:6px;cursor:pointer;margin-top:16px}footer{max-width:1140px;margin:20px auto 40px;color:var(--muted);padding:0 24px;font-size:13px}@media(max-width:720px){main{margin:12px;padding:20px 16px}h1{font-size:25px}table{display:block;overflow-x:auto}th,td{min-width:110px;padding:9px}.toc ul{columns:1}}@media print{@page{size:A4;margin:16mm}body{background:white;font-size:10pt}header,button,.toc{display:none}main{margin:0;padding:0;border:0;max-width:none}h1{font-size:21pt}h2{font-size:15pt;break-after:avoid}h3{break-after:avoid}table{font-size:9pt}tr{break-inside:avoid}a{color:inherit;text-decoration:none}footer{margin:12px 0 0;padding:0}th,td{padding:7px}}
-pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-height:1.6}code{font-family:Consolas,monospace;font-size:.9em}header strong{line-height:1.4}.toc ul{columns:1}</style></head><body><header><p>2026-12-07 · 本地文章问答</p><strong>natural-TTS SAPI</strong><button onclick="window.print()">打印 / 保存为 PDF</button></header><main><nav class="toc"><div class="toc">
+</style></head><body><main><button onclick="window.print()">打印 / 保存为PDF</button><h1 id="natural-tts-sapi-40">natural-TTS SAPI · 4.0 本地语音提问调研与实施计划</h1><div class="toc">
 <ul>
 <li><a href="#natural-tts-sapi-40">natural-TTS SAPI · 4.0 本地语音提问调研与实施计划</a><ul>
 <li><a href="#1">1. 本轮确定的产品范围</a></li>
@@ -23,18 +23,19 @@ pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-heigh
 </li>
 <li><a href="#8-45-api">8. 4.5 预留：低成本 API</a></li>
 <li><a href="#9">9. 调研边界与下一步</a></li>
+<li><a href="#10-2026-12-11-46-live2d">10. 2026-12-11 补充：4.6 Live2D兼容</a></li>
 </ul>
 </li>
 </ul>
 </div>
-</nav><h1 id="natural-tts-sapi-40">natural-TTS SAPI · 4.0 本地语音提问调研与实施计划</h1>
+
 <p>修订日期：2026-12-07。状态：调研阶段形成的技术路线与验收计划。随后已启动 4.0，实际实现和模型选择见 <a href="development.md">开发记录</a>；本文中的待测试项目仍须逐项验收。本文取代旧计划中“4.0 优先 API 和大模型生成答案”的安排。</p>
 <h2 id="1">1. 本轮确定的产品范围</h2>
 <p>4.0 在 Windows PC 本地完成：用户点击录音并通过麦克风提问，识别成文字，在当前作品的文章中查找信息；命中时显示并朗读原文段落，未命中时显示并播报“暂时搜索不到相关内容”。继续使用卡通角色，以播放状态切换待机和讲述；情绪、手势和精准口型保持后续考虑。</p>
-<pre><code class="language-text">麦克风 → 本地英文语音识别 → 可修正的问题文字
+<p><code>text
+麦克风 → 本地英文语音识别 → 可修正的问题文字
        → 当前作品检索 → 命中原文 / 未找到 / 需要选择
-       → 复用已保存音频或本地 SAPI 生成 → 字幕或气泡 + 角色讲述
-</code></pre>
+       → 复用已保存音频或本地 SAPI 生成 → 字幕或气泡 + 角色讲述</code></p>
 <p>主流程以英文提问、英文文章、英文播报为首版假设；中文提问匹配英文文章不属于首版验收。文字提问保留为等效入口与录音故障备用。4.0 不调用外部 API，不联网搜索，不让大模型改写或推理文章答案。4.5 再考虑低成本 API。</p>
 <p>这里的“本地”指模型准备完成后的录音、识别、检索和播报都可断网运行。首次资源获取可以联网，也可以携带经过校验的离线包。</p>
 <h2 id="2">2. 语音识别候选与选择</h2>
@@ -263,4 +264,6 @@ pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-heigh
 <p>4.5 再调研云端 ASR、语义检索及可选 API TTS；默认保留本地方案。每种外部服务单独评估英文准确率、首段延迟、计费、限额和数据发送范围，届时核验价格，不提前承诺费用。</p>
 <p>网络调用必须显式启用；本机服务侧保存密钥，不进入网页、日志、Git、备份和演示包。设置超时、停止、重试和用量上限；重试考虑重复计费。即使使用 API，产品仍然以“找到原文则朗读，否则未找到”为默认规则；生成式回答或联网搜索需要另行明确需求。</p>
 <h2 id="9">9. 调研边界与下一步</h2>
-<p>调研阶段完成上游能力、模型规模和接入路线核验；后续样机的下载、安装及模拟录音验证见开发记录。真实麦克风口音对比和课堂设备性能测试仍未完成。主选是可执行的候选路线，不是已验收结论。执行阶段已采用 3.0 收尾与 4.0 独立分支推进，当前样机完成范围见开发记录。本文与对应 HTML 一起保存，原总体计划同步修订。</p></main><footer>开发样机与计划文档；实际完成范围以开发记录为准。</footer></body></html>
+<p>调研阶段完成上游能力、模型规模和接入路线核验；后续样机的下载、安装及模拟录音验证见开发记录。真实麦克风口音对比和课堂设备性能测试仍未完成。主选是可执行的候选路线，不是已验收结论。执行阶段已采用 3.0 收尾与 4.0 独立分支推进，当前样机完成范围见开发记录。本文与对应 HTML 一起保存，原总体计划同步修订。</p>
+<h2 id="10-2026-12-11-46-live2d">10. 2026-12-11 补充：4.6 Live2D兼容</h2>
+<p>Live2D实时模型兼容纳入4.6，不改变4.0本地文章问答与4.5可选API的范围。具体模型、状态、离线导出、设备与授权验收见<a href="../v4.6/live2d-plan.md">4.6计划</a>。三种普通素材及三页工作室已实现，当前进度以<a href="development.md">开发记录</a>为准。第一节课仍聚焦形象选择与制作，不要求从零Live2D建模。</p></main><footer>2026年12月11日修订 · 教学与软件规划</footer></body></html>
