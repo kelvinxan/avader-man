@@ -43,18 +43,17 @@
 <div class="definition-layout">
 <aside class="panel project-definition">
 <div class="row">
-<h2>我的作品</h2><button aria-label="新建作品" id="newProject">＋ 新建</button>
-</div><label class="sr" for="projects">作品列表</label><select id="projects"></select><label>作品名称<input id="projectTitle"/></label><button class="danger" id="archiveProject">删除作品</button><label class="upload">从作品 JSON 恢复<input accept=".json,application/json" id="restoreFile" type="file"/></label>
+<h2>我的作品</h2>
+<div class="project-actions"><button aria-label="新建作品" class="primary" id="newProject">新建</button><button aria-label="删除当前作品" class="danger" id="archiveProject">删除</button></div></div><label class="sr" for="projects">作品列表</label><select id="projects"></select><label>作品名称<input id="projectTitle"/></label><label class="upload">从作品 JSON 恢复<input accept=".json,application/json" id="restoreFile" type="file"/></label>
 </aside>
 <aside class="overall-settings">
 <div class="settings-stack">
 <section class="panel setting-card">
-<h2>人物与素材</h2>
+<div class="card-title-row character-title"><h2>人物与素材</h2><button aria-controls="characterDrawer" aria-haspopup="dialog" id="openCharacterDrawer" type="button">导入人物素材</button></div>
 <div id="miniScene"><img alt="卡通伙伴" id="miniAvatar" src="/avatar.svg"/>
 <div id="miniCaption">Your story begins here.</div>
 </div>
-<button aria-controls="characterDrawer" aria-haspopup="dialog" id="openCharacterDrawer" type="button">导入人物素材</button>
-</section>
+<div class="character-preview-actions"><button class="primary" id="previewCharacteridle">预览待机</button><button class="primary" id="previewCharacterspeaking">预览讲述</button><button id="previewCharacterposter">预览暂停</button><button id="resetCharacter">恢复内置角色</button></div></section>
 <section class="panel setting-card">
 <h2>背景</h2><label>背景颜色<input id="background_color" type="color"/></label><div class="background-actions"><button id="importBackground" type="button">导入背景图片</button><input accept="image/png,image/jpeg,image/webp" aria-label="选择背景图片" hidden="" id="backgroundFile" type="file"/><button id="clearBackground" type="button">重置背景</button></div><label>背景图片<select id="fit">
 <option value="cover">铺满画面</option>
@@ -76,7 +75,7 @@
 </section>
 <section class="panel setting-card">
 <div class="card-title-row"><h2>播放与存储</h2><button id="saveDefaults">设为新作品默认设置</button></div>
-<div class="playback-options"><label>段落间隔 / 秒<input id="gap" max="10" min="0" step="0.1" type="number"/></label><label>章节间隔 / 秒<input id="chapter_gap" max="30" min="0" step="0.1" type="number"/></label><label class="check"><input id="cross_chapter" type="checkbox"/>跨章节自动播放</label></div>
+<div class="playback-options"><label>段落间隔 / 秒<input id="gap" max="10" min="0" step="0.1" type="number"/></label><label>章节间隔 / 秒<input id="chapter_gap" max="30" min="0" step="0.1" type="number"/></label><label class="check">跨章节自动播放<span class="check-control"><input id="cross_chapter" type="checkbox"/></span></label></div>
 </section>
 </div>
 </aside>
@@ -128,7 +127,6 @@
 <div class="toolbar" id="deliveryActions"><button id="askArticle">文章语音问答</button><button class="primary" id="export">导出演示包 ↓</button></div>
 </section>
 </section>
-
 </fieldset>
 <details class="panel" id="management">
 <summary>本地管理中心 · 任务与数据诊断</summary><button id="refreshManagement">刷新诊断</button>
@@ -155,6 +153,6 @@
 <p class="hint">支持小伴 animaformer.character.v1
                                         清单, 32MiB以内。PNG保留透明边缘; MP4通常不透明。ZIP存在时忽略下方单文件。</p>
 <div id="characterFiles"><label>待机素材<input accept=".gif" id="characterIdle" type="file"/></label><label>讲述素材<input accept=".gif" id="characterSpeaking" type="file"/></label><label>暂停姿态 PNG(可选)<input accept=".png" id="characterPoster" type="file"/></label></div><button id="importCharacter">导入并绑定当前作品</button>
-<div class="row"><button id="previewCharacteridle">预览待机</button><button id="previewCharacterspeaking">预览讲述</button><button id="previewCharacterposter">预览暂停</button></div><button id="resetCharacter">恢复内置角色</button>
+
 </div></dialog></body>
 </html>
