@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/imuncle/live2d",
+  "commit": "b5caf5390c8c226f19c817ea37d5bc4452d85209",
+  "retrieved_date": "2026-12-11",
+  "purpose": "personal learning",
+  "research": "../../docs/live2d-plan/research-plan.md",
+  "notice": "Original copyrights and restrictions remain with the upstream authors and resource owners.",
+  "archive": "live2d-upstream-b5caf53.zip",
+  "archive_sha256": "778375d5bbe41d898f67a143ea3f871824e6b3fefe8ef15224a8cc2ff3d679b2",
+  "archive_bytes": 479696059,
+  "source_files": 3849,
+  "source_uncompressed_bytes": 615227793,
+  "method": "Git partial clone metadata plus SHA-pinned official codeload archive; ZIP CRC verified"
+}
