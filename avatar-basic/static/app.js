@@ -64,7 +64,9 @@ async function init() {
   try {
     const config = await request('/api/config'); document.title=config.display_name+' · 声音库'; document.querySelector('.brand').firstChild.textContent='◉ '+config.display_name+' ';  $('voice').replaceChildren();
     const voiceLabels = {'Microsoft Aria':'Aria · 美式英语自然女声', 'Microsoft Jenny':'Jenny · 美式英语自然女声', 'Microsoft Guy':'Guy · 美式英语自然男声', 'Microsoft Sonia':'Sonia · 英式英语自然女声', 'Microsoft Ryan':'Ryan · 英式英语自然男声', 'Microsoft Xiaoxiao':'晓晓 · 本地自然女声', 'Microsoft Yunxi':'云希 · 本地自然男声', 'Microsoft Huihui Desktop':'慧慧 · 系统女声', 'Microsoft Zira Desktop':'Zira · 系统英文女声'};
-    for (const v of config.voices) { const option = document.createElement('option'); option.value = v.name; option.textContent = (voiceLabels[v.name] || v.name.replace('Microsoft ', '')) + ' · ' + v.culture; $('voice').append(option); }
+    const groups={zh:document.createElement('optgroup'),en:document.createElement('optgroup')};groups.zh.label='中文语音';groups.en.label='英文语音';$('voice').append(groups.zh,groups.en);
+    for (const v of config.voices) { const option = document.createElement('option'); option.value = v.name; option.textContent = (voiceLabels[v.name] || v.name.replace('Microsoft ', '')) + ' · ' + v.culture; const multi=/multilingual|多语言/i.test(v.name);const chinese=v.culture.toLowerCase().startsWith('zh')&&!multi;if(multi)option.textContent+=' · 多语言';else if(!chinese&&!v.culture.toLowerCase().startsWith('en'))option.textContent+=' · 其他语言';groups[chinese?'zh':'en'].append(option); }
+    if(config.voices.length)$('voice').value=config.voices[0].name;
     $('voice').disabled = false; $('generate').disabled = false; $('directory').textContent = config.audio_directory;
     await refresh(); status('准备好了。生成语音后会自动保存 WAV 与调用信息。');
   } catch(e) { status('连接失败，请运行启动脚本后刷新页面。' + e.message, true); }

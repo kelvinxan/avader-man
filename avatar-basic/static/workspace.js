@@ -46,7 +46,7 @@ function activatePage(key,scroll=false){
     $('page-'+page).hidden=page!==key;
     $('tab-'+page).setAttribute('aria-selected',String(page===key));$('tab-'+page).tabIndex=page===key?0:-1;
   }
-  const index=workspacePages.indexOf(key);$('previousPage').disabled=index===0;$('nextPage').disabled=index===2;
+
   if(project)localStorage.setItem('workspace-page-'+project.id,key);
   if(key==='preview'){syncTuning();refreshPreview().catch(error=>say(error.message,true));}
   if(scroll)window.scrollTo({top:0,behavior:'instant'});
@@ -62,8 +62,6 @@ for(const key of workspacePages){
     if(next!==undefined){event.preventDefault();guardedNavigation(()=>{activatePage(workspacePages[next],true);$('tab-'+workspacePages[next]).focus();});}
   };
 }
-$('previousPage').onclick=()=>guardedNavigation(()=>activatePage(workspacePages[Math.max(0,workspacePages.indexOf(currentPage)-1)],true));
-$('nextPage').onclick=()=>guardedNavigation(()=>activatePage(workspacePages[Math.min(2,workspacePages.indexOf(currentPage)+1)],true));
 $('saveAll').onclick=run(async()=>{if(!project)throw Error('请先新建或选择作品');await flushDraft();say('作品已保存');});
 
 // Guard the existing entry points instead of duplicating their implementation.
@@ -115,7 +113,7 @@ function syncTuning(){
   if(!project)return;
   for(const key of tuningFields){
     const input=$('tune-'+key);if(!input)continue;
-    if(key==='voice'&&input.options.length!==$('voice').options.length)input.replaceChildren(...Array.from($('voice').options,option=>option.cloneNode(true)));
+    if(key==='voice'&&input.options.length!==$('voice').options.length)input.replaceChildren(...Array.from($('voice').children,option=>option.cloneNode(true)));
     if(key==='bubble_x')input.disabled=project.settings.mode!=='bubble';
     if(input.type==='checkbox')input.checked=project.settings[key];else input.value=project.settings[key];
   }
