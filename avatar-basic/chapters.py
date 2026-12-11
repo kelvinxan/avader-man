@@ -17,7 +17,7 @@ LOCK = threading.RLock()
 FIELDS = ['chapter_id', 'chapter_title', 'chapter_order', 'paragraph_id', 'paragraph_order', 'text']
 SAFE_ID = re.compile(r'^[A-Za-z0-9_-]{1,64}$')
 DEFAULTS = dict(voice='Microsoft Aria', rate=0, cross_chapter=True, gap=0.5, chapter_gap=1,
-                mode='subtitle', font_size=24, text_color='#ffffff', opacity=0.78,
+                mode='subtitle', font_size=24, text_color='#ffffff', plate_color='#14231b', opacity=0.78,
                 background_color='#e5ede1', background='', fit='cover', avatar_size=80, avatar_x=50, bubble_x=85)
 
 
@@ -54,7 +54,7 @@ def settings(value):
             raise ValueError('设置超出范围：' + k)
     if type(result['rate']) is not int or type(result['cross_chapter']) is not bool:
         raise ValueError('语速或跨章配置无效')
-    for k in ('text_color', 'background_color'):
+    for k in ('text_color', 'background_color', 'plate_color'):
         if not re.fullmatch('#[a-fA-F0-9]{6}', result[k]):
             raise ValueError('颜色格式无效')
     if result['background'] and not re.fullmatch(r'/assets/[a-f0-9]{64}\.(png|jpg|webp)', result['background']):

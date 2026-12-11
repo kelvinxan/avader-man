@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>natural-TTS SAPI 开发记录</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>开发记录</title><style>
 :root{--ink:#203632;--muted:#61746f;--accent:#176750;--line:#dce6e0;--soft:#edf5ef}*{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:var(--ink);font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#173f35;color:white;padding:38px max(24px,calc((100% - 1080px)/2))}header p{margin:0;color:#d2e9dd}header strong{display:block;font-size:28px;margin:5px 0}main{max-width:1140px;margin:28px auto;padding:36px 40px;background:white;border:1px solid var(--line);border-radius:12px}h1{font-size:30px;line-height:1.4;margin-top:0}h2{font-size:23px;border-top:1px solid var(--line);padding-top:25px;margin-top:35px;color:var(--accent);scroll-margin-top:20px}h3{font-size:18px;margin-top:25px}p{margin:12px 0}a{color:var(--accent);text-underline-offset:3px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;margin:18px 0}th,td{padding:12px 14px;vertical-align:top;text-align:left;border:1px solid var(--line);overflow-wrap:anywhere}th{background:var(--soft)}tr:nth-child(even) td{background:#fafcf9}ul,ol{padding-left:25px}li{margin:7px 0}.toc{background:var(--soft);padding:15px 24px;border-radius:8px}.toc ul{margin:0;columns:2}.toc ul ul{display:none}button{font:inherit;border:1px solid #9fc3b2;background:white;color:var(--accent);padding:8px 18px;border-radius:6px;cursor:pointer;margin-top:16px}footer{max-width:1140px;margin:20px auto 40px;color:var(--muted);padding:0 24px;font-size:13px}@media(max-width:720px){main{margin:12px;padding:20px 16px}h1{font-size:25px}table{display:block;overflow-x:auto}th,td{min-width:110px;padding:9px}.toc ul{columns:1}}@media print{@page{size:A4;margin:16mm}body{background:white;font-size:10pt}header,button,.toc{display:none}main{margin:0;padding:0;border:0;max-width:none}h1{font-size:21pt}h2{font-size:15pt;break-after:avoid}h3{break-after:avoid}table{font-size:9pt}tr{break-inside:avoid}a{color:inherit;text-decoration:none}footer{margin:12px 0 0;padding:0}th,td{padding:7px}}
 pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-height:1.6}code{font-family:Consolas,monospace;font-size:.9em}header strong{line-height:1.4}.toc ul{columns:1}</style></head><body><main><div class="toc">
 <ul>
@@ -14,6 +14,7 @@ pre{overflow-x:auto;background:#edf5ef;padding:16px;border-radius:8px;line-heigh
 <li><a href="#2026-12-09-dev5">2026-12-09 · dev.5 三页工作室</a></li>
 <li><a href="#2026-12-09-dev6">2026-12-09 · dev.6 气泡水平位置</a></li>
 <li><a href="#2026-12-09-dev7">2026-12-09 · dev.7 工具栏与卡片布局</a></li>
+<li><a href="#2026-12-11-dev8">2026-12-11 · dev.8 控件与声音库</a></li>
 </ul>
 </li>
 </ul>
@@ -89,4 +90,6 @@ python -m unittest test_management -v
 <h2 id="2026-12-09-dev6">2026-12-09 · dev.6 气泡水平位置</h2>
 <p>在人物水平位置下增加人物气泡水平位置滑块，范围0–100%，仅气泡模式启用；数值表示可用横向空间内从左到右的位置，默认85%。值按作品保存，旧作品自动补默认值。场景小预览、第三页微调、独立/离线演示和问答共用设置；字幕和隐藏模式不使用该值。浏览器验证两端不超出画面、保存与第三页同步；新增后端默认值和边界测试通过。本轮不打包。</p>
 <h2 id="2026-12-09-dev7">2026-12-09 · dev.7 工具栏与卡片布局</h2>
-<p>将用户可见“归档此作品”改为“删除作品”，确认框说明从列表移除且可恢复；管理中心对应“已删除/恢复作品”，底层保留软删除机制。分页去掉数字标记；唯一保存按钮移到分页后，语音合成进度接在后方，静态标题简化为“语音合成进度”，状态和片段信息保留在提示及折叠详情。无当前任务时显示现有语音就绪情况。设置卡片按两列独立垂直排列，取消人物卡跨两行造成的空白；统一卡片间距、预览高度、标题和窄屏工具栏。三页与编辑浏览器回归通过，包含按钮次序、简化标题、无数字分页和窄屏检查；本轮未打包。</p></main></body></html>
+<p>将用户可见“归档此作品”改为“删除作品”，确认框说明从列表移除且可恢复；管理中心对应“已删除/恢复作品”，底层保留软删除机制。分页去掉数字标记；唯一保存按钮移到分页后，语音合成进度接在后方，静态标题简化为“语音合成进度”，状态和片段信息保留在提示及折叠详情。无当前任务时显示现有语音就绪情况。设置卡片按两列独立垂直排列，取消人物卡跨两行造成的空白；统一卡片间距、预览高度、标题和窄屏工具栏。三页与编辑浏览器回归通过，包含按钮次序、简化标题、无数字分页和窄屏检查；本轮未打包。</p>
+<h2 id="2026-12-11-dev8">2026-12-11 · dev.8 控件与声音库</h2>
+<p>保存按钮移至进度条右侧；气泡水平位置移到底板透明度下并移除说明hint；文字模式、字号、字色、底板颜色并列，新增底板颜色随作品保存并用于预览、演示、问答。背景导入后自动保存并反馈状态，原图复制到 data/assets；导入/移除并列。播放间隔和默认设置按钮并列，固定存储位置移到声音库。声音库移除形象预览，左库右合成，每页20条，搜索重置分页，按浏览器本地时间显示日期时间且不含北京时间字样。30项单元测试、工作室浏览器回归和45条模拟记录的20/20/5分页验证通过，无新增运行依赖，未打包。</p></main></body></html>

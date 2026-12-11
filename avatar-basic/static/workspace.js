@@ -110,7 +110,7 @@ $('previewGoArticle').onclick=()=>guardedNavigation(()=>activatePage('article',t
 $('toggleTuning').onclick=()=>{const open=!$('previewTuning').open;$('previewTuning').open=open;$('toggleTuning').setAttribute('aria-expanded',String(open));};
 $('previewTuning').ontoggle=()=>{$('toggleTuning').setAttribute('aria-expanded',String($('previewTuning').open));};
 
-const tuningFields=['voice','rate','mode','background_color','font_size','avatar_size','avatar_x','bubble_x','cross_chapter','gap'];
+const tuningFields=['voice','rate','mode','background_color','font_size','plate_color','avatar_size','avatar_x','bubble_x','cross_chapter','gap'];
 function syncTuning(){
   if(!project)return;
   for(const key of tuningFields){
