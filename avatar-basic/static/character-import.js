@@ -33,3 +33,9 @@ $('importCharacter').onclick=run(async()=>{
 $('resetCharacter').onclick=run(async()=>{if(!project)return;project.character=null;characterKey=undefined;await refreshCharacter();changed();await save();});
 for(const state of ['idle','speaking','poster'])$('previewCharacter'+state).onclick=()=>characterView.set(state);
 $('characterZip').onchange=()=>{if($('characterZip').files[0])say('将按所选格式读取ZIP；直接选择的单个素材将忽略');};
+
+$('openCharacterDrawer').onclick=()=>{$('characterDrawer').showModal();};
+$('closeCharacterDrawer').onclick=()=>{$('characterDrawer').close();};
+$('characterDrawer').addEventListener('click',event=>{if(event.target!==$('characterDrawer'))return;const box=event.target.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)event.target.close();});
+
+$('characterDrawer').addEventListener('close',()=>{if($('status').parentNode===$('characterDrawer'))document.body.append($('status'));});
