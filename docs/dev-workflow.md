@@ -65,3 +65,7 @@ node scripts/verify_editor.cjs http://127.0.0.1:18770
 ```
 
 18770 必须是已运行的独立测试服务，脚本不会自动启动它。可用另一个 Git 工作树，在其独立 data 中运行 `python server.py --port 18770`。验证产物位于 build，不进入 Git。
+
+## 前端修改与版本约定（2026-12-11）
+
+纯 HTML、CSS、前端 JavaScript 调整不升级 dev 版本，也不重启后台。保存作品后使用 Ctrl+F5 刷新即可。Python 后端、模型接口或新增持久化字段等改动另行说明是否需要重启；不再把纯前端变更统一描述为新 dev 版。
