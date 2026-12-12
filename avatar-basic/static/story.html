@@ -9,6 +9,7 @@
 <link href="/story.css" rel="stylesheet"/>
 <script defer="" src="/story.js"></script>
 <script defer="" src="/character-player.js"></script>
+<script defer="" src="/sequence-import.js"></script>
 <script defer="" src="/character-import.js"></script>
 <script defer="" src="/workspace.js"></script>
 </head>
@@ -147,12 +148,13 @@
 <dialog aria-labelledby="characterDrawerTitle" id="characterDrawer"><div class="drawer-heading"><h2 id="characterDrawerTitle">人物素材导入</h2><button aria-label="关闭人物素材导入" id="closeCharacterDrawer" type="button">关闭</button></div><div class="drawer-body">
 <p class="hint" id="characterInfo">当前作品：内置角色</p><label>导入格式<select id="characterMode">
 <option value="gif">GIF 动画</option>
-<option value="sequence">PNG序列帧 ZIP</option>
+<option value="sequence">PNG序列帧</option>
 <option value="video">MP4 / WebM 视频</option>
-</select></label><label>人物名称<input id="characterName" maxlength="80" value="自定义人物"/></label><label>整包导入 ZIP(优先使用)<input accept=".zip" id="characterZip" type="file"/></label>
-<p class="hint">支持小伴 animaformer.character.v1
-                                        清单, 32MiB以内。PNG保留透明边缘; MP4通常不透明。ZIP存在时忽略下方单文件。两组PNG目录可双击“打包帧序列.bat”自动生成导入包，无需手写清单。</p>
-<div id="characterFiles"><label>待机素材<input accept=".gif" id="characterIdle" type="file"/></label><label>讲述素材<input accept=".gif" id="characterSpeaking" type="file"/></label><label>暂停姿态 PNG(可选)<input accept=".png" id="characterPoster" type="file"/></label></div><button id="importCharacter">导入并绑定当前作品</button>
+</select></label><label>人物名称<input id="characterName" maxlength="80" value="自定义人物"/></label><label id="characterZipRow">整包导入 ZIP(优先使用)<input accept=".zip" id="characterZip" type="file"/></label>
+<div hidden="" id="sequenceControls"><label>导入来源<select id="sequenceSource"><option value="folders">两个动画文件夹</option><option value="zip">已有 ZIP 包</option></select></label><fieldset id="sequenceFolderFields"><p class="hint">分别选择待机和讲述PNG目录。自动识别文件名中的数字；可选择数字段、倒序、拖动或用上下按钮调整。只读取所选目录直接包含的PNG，原文件不变。</p><div id="sequenceGroups"></div></fieldset><p aria-live="polite" id="sequenceStatus" role="status"></p><a hidden="" id="sequenceDownload" download="character-sequence.zip">下载已生成的素材包</a></div>
+<p class="hint" id="characterZipHint">支持小伴 animaformer.character.v1
+                                        清单, 32MiB以内。PNG保留透明边缘; MP4通常不透明。ZIP存在时忽略下方单文件。PNG序列也可直接选择两个文件夹生成导入包。</p>
+<div id="characterFiles"><label>待机素材<input accept=".gif" id="characterIdle" type="file"/></label><label>讲述素材<input accept=".gif" id="characterSpeaking" type="file"/></label></div><label>暂停姿态 PNG(可选)<input accept=".png" id="characterPoster" type="file"/></label><button id="importCharacter">导入并绑定当前作品</button>
 
 </div></dialog></body>
 </html>
