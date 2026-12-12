@@ -4,7 +4,7 @@ async function refreshCharacter(){
   const key=project?.character||null,owner=project?.id;if(key===characterKey&&owner===characterOwner)return;characterKey=key;characterOwner=owner;
   const own=++characterRequest;characterView.suspend();
   try{const data=key?await api('/api/characters?id='+key):null;if(own!==characterRequest||project?.id!==owner)return;await characterView.bind(data);if(own!==characterRequest||project?.id!==owner)return;$('characterInfo').textContent=key?'当前作品：自定义人物':'当前作品：内置角色';}
-  catch(error){if(own!==characterRequest||project?.id!==owner)return;characterKey=undefined;await characterView.bind(null);say(error.message,true);}
+  catch(error){if(own!==characterRequest||project?.id!==owner)return;characterKey=undefined;if(key)characterView.clear();else await characterView.bind(null);say(error.message,true);}
 }
 
 const originalRender=render;render=function(){originalRender();refreshCharacter();};

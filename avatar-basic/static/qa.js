@@ -48,7 +48,7 @@ async function openProject(id) {
   for (const chapter of project.chapters) $('qaChapter').add(new Option(chapter.title,chapter.id));
   $('qaCaption').textContent = 'Ask a question about your article.'; $('source').textContent = project.title;
   styleScene();
-  try { const data=project.character?await api('/api/characters?id='+project.character):null;if(own!==generation)return;await qaCharacter.bind(data); } catch(error){await qaCharacter.bind(null);status(error.message,true);}
+  try { const data=project.character?await api('/api/characters?id='+project.character):null;if(own!==generation)return;await qaCharacter.bind(data); } catch(error){if(own!==generation)return;if(project.character)qaCharacter.clear();else await qaCharacter.bind(null);status(error.message,true);}
   if(own!==generation)return;
   status('已打开文章 · 录音或输入英文问题');
   history.replaceState(null,'','/qa?id='+encodeURIComponent(project.id));

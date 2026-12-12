@@ -3,7 +3,8 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'../avatar-basic/static'),out=path.resolve(__dirname,'../build/avatar-scaling');fs.mkdirSync(out,{recursive:true});
 const project=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../packaging/demo-project.json'),'utf8'));
 Object.assign(project.settings,{plate_color:'#14231b',avatar_y:0,bubble_x:85,bubble_y:0});Object.assign(project,{ready:1,total:1,character:null});
-project.chapters[0].segments=[{id:'segment',text:'Scale verification',audio:'/test.wav',paragraph_id:'p-1'}];project.chapters[1].segments=[];
+project.chapters[0].segments=[{id:'segment',text:'Scale verification',audio:'/test.wav',paragraph_id:'p-1'},{id:'segment-2',text:'Second paragraph',audio:'/test.wav',paragraph_id:'p-2'}];project.chapters[1].segments=[{id:'segment-3',text:'Other chapter',audio:'/test.wav',paragraph_id:'p-3'}];
+const testAudio=Buffer.alloc(44+3200);testAudio.write('RIFF');testAudio.writeUInt32LE(testAudio.length-8,4);testAudio.write('WAVEfmt ',8);testAudio.writeUInt32LE(16,16);testAudio.writeUInt16LE(1,20);testAudio.writeUInt16LE(1,22);testAudio.writeUInt32LE(8000,24);testAudio.writeUInt32LE(16000,28);testAudio.writeUInt16LE(2,32);testAudio.writeUInt16LE(16,34);testAudio.write('data',36);testAudio.writeUInt32LE(3200,40);
 let videoImports=null,videoRoot=null,slowAssets=false;
 const character=fs.readFileSync(path.join(root,'character-player.js'),'utf8');
 function playerHtml(settings,offline=false,videoVariant=null){return fs.readFileSync(path.join(root,'player.html'),'utf8').replace('/*CHARACTER_PLAYER*/',character).replace('/*STORY_DATA*/null',JSON.stringify({...project,settings,avatar:'/avatar.svg',character_data:videoVariant?videoImports[videoVariant][offline?'offline':'online']:null,offline}));}
@@ -19,6 +20,7 @@ function playerHtml(settings,offline=false,videoVariant=null){return fs.readFile
   });
   await page.route('http://avatar.test/**',async route=>{
    const u=new URL(route.request().url()),p=u.pathname;
+   if(p==='/test.wav')return route.fulfill({contentType:'audio/wav',body:testAudio});
    if(p==='/api/config')return route.fulfill({json:{display_name:'Scale verification',version:'4.0.0-dev.test',voices:[{name:'Microsoft Aria',culture:'en-US'}]}});
    if(p==='/api/projects')return route.fulfill({json:[project]});
    if(p==='/api/project')return route.fulfill({json:project});
@@ -76,11 +78,19 @@ function playerHtml(settings,offline=false,videoVariant=null){return fs.readFile
   const finite=Buffer.concat([raw.subarray(0,pos),sizeBytes,raw.subarray(pos+n,pos+n+count),duration,raw.subarray(pos+n+count)]);
   videoRoot=fs.mkdtempSync(path.join(out,'import-'));
   const payload={mode:'video',name:'Video layout fixture',idle:{name:'idle.webm',data:finite.toString('base64')},speaking:{name:'speaking.webm',data:finite.toString('base64')},poster:{name:'poster.png',data:recorded.png.split(',')[1]}};
+  fs.writeFileSync(path.join(path.dirname(videoRoot),'poster-fixture.json'),JSON.stringify({png:recorded.png.split(',')[1]}));
   const imported=require('node:child_process').spawnSync('python',['-c',`import sys,json;from pathlib import Path;import characters
 p=json.load(sys.stdin);root=Path(sys.argv[1]);result={}
 for key in ('poster','noPoster'):
  if key=='noPoster':p.pop('poster',None)
  r=characters.import_json(root,p);result[key]={'online':r['character'],'offline':characters.load(root,r['id'],offline=True)}
+gif='R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='
+r=characters.import_json(root,dict(mode='gif',name='GIF without poster',idle=dict(name='idle.gif',data=gif),speaking=dict(name='speaking.gif',data=gif)))
+result['gifNoPoster']={'online':r['character'],'offline':characters.load(root,r['id'],offline=True)}
+import base64
+png=base64.b64decode(json.load(open(root.parent/'poster-fixture.json'))['png'])
+r=characters.store(root,'sequence','Sequence without poster',{s:dict(frames=[('.png',png)],fps=12) for s in ('idle','speaking')})
+result['sequenceNoPoster']={'online':r['character'],'offline':characters.load(root,r['id'],offline=True)}
 print(json.dumps(result))`,videoRoot],{cwd:path.resolve(root,'..'),input:JSON.stringify(payload),encoding:'utf8'});
   assert.equal(imported.status,0,imported.stderr);videoImports=JSON.parse(imported.stdout);
   await compare('custom video speaking','#miniAvatar',editorSize,'video');
@@ -113,6 +123,33 @@ print(json.dumps(result))`,videoRoot],{cwd:path.resolve(root,'..'),input:JSON.st
     if(surface==='player'&&variant==='poster'&&size===80&&viewport.width===1440)await page.screenshot({path:path.join(out,'video-demo.png')});
    }
   }
+  const transitionChecks=[];
+  await page.setViewportSize({width:1440,height:1000});
+  for(const surface of ['player','embedded','offline'])for(const variant of ['poster','noPoster','gifNoPoster','sequenceNoPoster']){
+   await page.goto(`http://avatar.test/${surface==='embedded'?'player':surface}?embedded=${surface==='embedded'?1:0}&video=${variant}&size=80`);
+   await page.waitForFunction(()=>characterPlayer.data&&!characterPlayer.loading&&getComputedStyle(characterPlayer.host).visibility==='visible');
+   await page.evaluate(()=>{localStorage.removeItem(storageKey);jump(0);});
+   const expected=await page.evaluate(()=>new URL(characterPlayer.data.poster||CharacterPlayer.EMPTY,location.href).href);
+   async function checkRest(){
+    await page.waitForFunction(expected=>characterPlayer.state==='poster'&&characterPlayer.image.src===expected&&getComputedStyle(characterPlayer.host).visibility==='visible',expected,{timeout:5000}).catch(async error=>{throw Error(JSON.stringify({surface,variant,expected,details:await page.evaluate(()=>({state:characterPlayer.state,src:characterPlayer.image.src,complete:characterPlayer.image.complete,width:characterPlayer.image.naturalWidth,visibility:characterPlayer.host.style.visibility,loading:characterPlayer.loading,status:document.querySelector('#status').textContent}))})+' '+error.message);});
+    assert(await page.locator('#avatar video').evaluate(video=>video.hidden&&video.paused));
+   }
+   await page.locator('#chapters').selectOption('1');await checkRest();
+   await page.locator('#chapters').selectOption('0');await checkRest();
+   await page.locator('#play').click();await page.waitForFunction(()=>characterPlayer.state==='speaking');
+   const request=await page.evaluate(()=>characterPlayer.mediaRequest);
+   assert(await page.evaluate(request=>{pose(true);pose(true);return characterPlayer.mediaRequest===request;},request),'repeated playing events must not restart the animation');
+   await page.waitForFunction(()=>characterPlayer.state==='idle'&&remaining>0);
+   const idle=await page.evaluate(()=>characterPlayer.video.hidden?characterPlayer.image.src:characterPlayer.video.src);
+   assert(!idle.endsWith('/avatar.svg'),'paragraph gap must keep the selected idle animation');
+   await page.locator('#pause').click();await checkRest();
+   await page.locator('#play').click();await page.waitForFunction(()=>characterPlayer.state==='speaking');
+   await page.locator('#chapters').selectOption('1');await checkRest();
+   await page.locator('#stop').click();await checkRest();
+   assert.equal(await page.evaluate(()=>window.__fallbackFrames),0,'rest/paragraph/chapter transitions must never show the built-in character');
+   transitionChecks.push({surface,variant,passed:true});
+  }
+  fs.writeFileSync(path.join(out,'transition-checks.json'),JSON.stringify(transitionChecks,null,2));
   const parityChecks=[];
   const normalizedGeometry=({stageId,avatarId})=>{
    const stage=document.getElementById(stageId),host=document.getElementById(avatarId),media=host.querySelector('video:not([hidden]),img:not([hidden])');
@@ -147,6 +184,6 @@ print(json.dumps(result))`,videoRoot],{cwd:path.resolve(root,'..'),input:JSON.st
   await compare('Q&A','#qaAvatar',async size=>page.evaluate(size=>{project.settings.avatar_size=size;styleScene();},size));
   await page.setViewportSize({width:390,height:844});await compare('mobile Q&A','#qaAvatar',async size=>page.evaluate(size=>{project.settings.avatar_size=size;styleScene();},size));
   assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'measurements.json'),JSON.stringify(measurements,null,2));
-  console.log(JSON.stringify({pass:true,checks:measurements.length,miniPreviewParity:parityChecks.length,importedVideoChecks:videoChecks.length,maxDrift:Math.max(...measurements.flatMap(r=>[Math.abs(r.dx),Math.abs(r.dy)])),output:out}));
+  console.log(JSON.stringify({pass:true,checks:measurements.length,playbackTransitions:transitionChecks.length,miniPreviewParity:parityChecks.length,importedVideoChecks:videoChecks.length,maxDrift:Math.max(...measurements.flatMap(r=>[Math.abs(r.dx),Math.abs(r.dy)])),output:out}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

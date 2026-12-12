@@ -1,6 +1,7 @@
 class CharacterPlayer {
+  static EMPTY='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221%22 height=%221%22/%3E';
   constructor(original, fallback='/avatar.svg', error=()=>{}) {
-    this.fallback=fallback;this.error=error;this.generation=0;this.state='idle';this.loading=true;this.mediaRequest=0;
+    this.fallback=fallback;this.error=error;this.generation=0;this.state='idle';this.loading=true;this.mediaRequest=0;this.custom=false;
     const style=getComputedStyle(original),host=document.createElement('div');host.id=original.id;host.className=original.className;
     for(const key of ['position','height','width','bottom','left','transform','maxWidth'])host.style[key]=style[key];
     // Computed transforms contain pixel translations from the original image size.
@@ -12,11 +13,12 @@ class CharacterPlayer {
     // in standalone/offline players as well as pages that supply their own hidden rule.
     for(const el of [this.image,this.video]){el.style.cssText='position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none;transform-origin:center;scale:var(--character-scale,1)';host.append(el);}
     this.video.muted=true;this.video.loop=true;this.video.playsInline=true;this.video.hidden=true;
-    this.video.onerror=this.image.onerror=()=>{if(this.data){this.data=null;this.loading=false;this.set('poster');this.error('人物素材播放失败，已恢复内置角色');}};
+    this.video.onerror=this.image.onerror=()=>{if(this.data){this.data=null;this.loading=false;this.set('poster');this.error('人物素材播放失败，已显示透明空图');}};
   }
-  suspend(){this.generation++;this.loading=true;this.host.style.visibility='hidden';this.mediaRequest++;}
+  clear(){this.suspend();clearTimeout(this.timer);this.video.pause();this.data=null;this.custom=true;this.loading=false;this.set('poster');}
+  suspend(){this.renderedData=undefined;this.generation++;this.loading=true;this.host.style.visibility='hidden';this.mediaRequest++;}
   async bind(data) {
-    this.suspend();const own=this.generation;clearTimeout(this.timer);this.video.pause();this.data=null;this.image.hidden=true;this.video.hidden=true;
+    this.suspend();this.custom=Boolean(data);const own=this.generation;clearTimeout(this.timer);this.video.pause();this.data=null;this.image.hidden=true;this.video.hidden=true;
     if(!data){this.loading=false;this.set(this.state);return;}
     const assets=[];
     for(const state of Object.values(data.states))for(const src of state.frames)assets.push(src);
@@ -34,20 +36,23 @@ class CharacterPlayer {
     this.data=data;this.loading=false;this.set(this.state);
   }
   set(state) {
-    this.state=state;if(this.loading)return;const request=++this.mediaRequest;
+    this.state=state;if(this.loading)return;
+    if(this.renderedData===this.data&&this.renderedState===state&&this.renderedCustom===this.custom)return;
+    this.renderedData=this.data;this.renderedState=state;this.renderedCustom=this.custom;
+    const request=++this.mediaRequest;
     const reveal=()=>{if(request===this.mediaRequest&&!this.loading)this.host.style.visibility='visible';};
     const showImage=src=>{this.host.style.visibility='hidden';this.image.src=src;this.image.decode().then(reveal).catch(()=>{});};
     clearTimeout(this.timer);this.video.pause();
     const data=this.data;this.video.hidden=true;this.image.hidden=false;
-    if(!data){showImage(this.fallback);return;}
-    if(state==='poster'&&(data.poster||data.mode!=='video')){showImage(data.poster||(data.mode==='sequence'?data.states.idle.frames[0]:this.fallback));return;}
+    if(!data){showImage(this.custom?CharacterPlayer.EMPTY:this.fallback);return;}
+    if(state==='poster'){showImage(data.poster||CharacterPlayer.EMPTY);return;}
     const clip=data.states[state==='speaking'?'speaking':'idle'];
     if(data.mode==='video'){
       this.host.style.visibility='hidden';this.image.hidden=true;this.video.hidden=false;
       if(this.video.getAttribute('src')!==clip.frames[0])this.video.src=clip.frames[0];
       // Once only the selected video is active, the browser paints its decoded frames.
       // Keeping the video invisible until loadeddata can stall Chrome's hidden-media decoding.
-      this.video.currentTime=0;reveal();if(state==='poster'){this.video.pause();return;}this.video.play().catch(()=>this.error('请点击播放以启用人物视频'));return;
+      this.video.currentTime=0;reveal();this.video.play().catch(()=>this.error('请点击播放以启用人物视频'));return;
     }
     this.host.style.visibility='hidden';
     let index=0;const draw=()=>{this.image.src=clip.frames[index++%clip.frames.length];if(data.mode==='sequence')this.timer=setTimeout(draw,1000/clip.fps);};draw();this.image.decode().then(reveal).catch(()=>{});
