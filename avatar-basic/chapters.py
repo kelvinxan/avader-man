@@ -18,7 +18,7 @@ FIELDS = ['chapter_id', 'chapter_title', 'chapter_order', 'paragraph_id', 'parag
 SAFE_ID = re.compile(r'^[A-Za-z0-9_-]{1,64}$')
 DEFAULTS = dict(voice='Microsoft Aria', rate=0, cross_chapter=True, gap=0.5, chapter_gap=1,
                 mode='subtitle', font_size=24, text_color='#ffffff', plate_color='#14231b', opacity=0.78,
-                background_color='#e5ede1', background='', fit='cover', avatar_size=80, avatar_x=50, bubble_x=85)
+                background_color='#e5ede1', background='', fit='cover', avatar_size=80, avatar_x=50, avatar_y=0, bubble_x=85, bubble_y=0)
 
 
 def configure(root, synthesize, lookup):
@@ -49,7 +49,7 @@ def settings(value):
     if result['mode'] not in ('subtitle', 'bubble', 'hidden') or result['fit'] not in ('cover', 'contain'):
         raise ValueError('显示模式无效')
     for k, low, high in [('rate', -5, 5), ('gap', 0, 10), ('chapter_gap', 0, 30),
-                         ('font_size', 14, 60), ('opacity', 0, 1), ('avatar_size', 30, 120), ('avatar_x', 10, 90), ('bubble_x', 0, 100)]:
+                         ('font_size', 14, 60), ('opacity', 0, 1), ('avatar_size', 30, 120), ('avatar_x', 10, 90), ('bubble_x', 0, 100), ('avatar_y', -50, 50), ('bubble_y', -50, 50)]:
         if not isinstance(result[k], (int, float)) or not low <= result[k] <= high:
             raise ValueError('设置超出范围：' + k)
     if type(result['rate']) is not int or type(result['cross_chapter']) is not bool:
@@ -112,6 +112,7 @@ def split_text(text):
 
 def decorate(project):
     result = copy.deepcopy(project)
+    result['settings'] = settings(result.get('settings', {}))
     ready = total = 0
     for chapter in result['chapters']:
         chapter['segments'] = []

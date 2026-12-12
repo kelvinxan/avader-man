@@ -1,0 +1,31 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('avatar-basic/static/story.js','utf8');
+const controls={autoSaveInterface:{},projects:{selectedOptions:[{}]}};
+let timer,stored,calls=0,fail=false,hold;
+const context=vm.createContext({structuredClone,console,$:id=>controls[id],localStorage:{getItem:()=>null,setItem(){}},setTimeout:fn=>(timer=fn,1),clearTimeout:()=>{timer=null},say(){},updateReady(){},post:async(action,data)=>{
+ calls++;if(fail)throw Error('conflict');if(hold)await hold;
+ stored=structuredClone(data.project);stored.revision=data.revision+1;return stored;
+}});
+vm.runInContext(`let project,dirty=false,busy=false,autosave,queue=Promise.resolve();${source.match(/const fields=.*;/)[0]}\n${source.slice(source.indexOf('// Content'),source.indexOf('function updateReady()'))}`,context);
+const run=code=>vm.runInContext(code,context);
+(async()=>{
+ run(`project={id:'test',title:'Original',revision:1,settings:Object.fromEntries(fields.map(k=>[k,0])),chapters:[{id:'c',paragraphs:[{text:'Original'}]}]};trackSaved(project)`);
+ assert.equal(controls.autoSaveInterface.checked,true);
+ run(`project.settings.background_color='#112233';changed('interface')`);await timer();
+ assert.equal(stored.settings.background_color,'#112233');assert.equal(run('dirty'),false);
+ controls.autoSaveInterface.checked=false;controls.autoSaveInterface.onchange();
+ run(`project.settings.background_color='#abcdef';project.character='custom';project.settings.avatar_y=15;project.settings.bubble_y=-20;changed('interface')`);
+ assert.equal(timer,null);const before=calls;await run('save()');assert.equal(calls,before);assert.equal(run('dirty'),true);
+ run(`project.chapters[0].paragraphs[0].text='Content saved';project.settings.voice='New voice';project.settings.rate=2;changed()`);await timer();
+ assert.equal(stored.chapters[0].paragraphs[0].text,'Content saved');assert.equal(stored.settings.voice,'New voice');assert.equal(stored.settings.rate,2);
+ assert.equal(stored.settings.background_color,'#112233');assert.equal(stored.character,null);assert.equal(stored.settings.avatar_y,0);assert.equal(stored.settings.bubble_y,0);assert.equal(run('project.character'),'custom');assert.equal(run('dirty'),true);
+ await run('save(true)');assert.equal(stored.character,'custom');assert.equal(stored.settings.avatar_y,15);assert.equal(stored.settings.bubble_y,-20);assert.equal(stored.settings.background_color,'#abcdef');assert.equal(run('dirty'),false);
+ run(`changed('interface')`);await run('save(true)');assert.equal(run('dirty'),false);
+ run(`project.settings.avatar_x=75;changed('interface')`);controls.autoSaveInterface.checked=true;controls.autoSaveInterface.onchange();await timer();assert.equal(stored.settings.avatar_x,75);
+ run(`project.title='Failed save';changed()`);fail=true;await assert.rejects(run('save(true)'),/conflict/);assert.equal(run('dirty'),true);fail=false;await run('save(true)');
+ let release;hold=new Promise(resolve=>release=resolve);
+ run(`project.title='Snapshot';changed()`);const pending=run('save(true)');await Promise.resolve();
+ run(`project.title='Newer edit';changed()`);release();await pending;hold=null;
+ assert.equal(stored.title,'Snapshot');assert.equal(run('dirty'),true);await run('save(true)');assert.equal(stored.title,'Newer edit');assert.equal(run('dirty'),false);
+ console.log('PASS: default autosave, manual interface draft, content/voice isolation, explicit save, unchanged save, re-enable, failure recovery, edits during save');
+})().catch(error=>{console.error(error);process.exitCode=1});

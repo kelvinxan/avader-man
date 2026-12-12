@@ -32,6 +32,8 @@ function styleScene() {
   scene.style.backgroundColor = settings.background_color;
   scene.style.backgroundImage = settings.background ? 'url('+JSON.stringify(settings.background)+')' : '';
   scene.style.backgroundSize = settings.fit;
+  $('qaAvatar').style.position='relative';$('qaAvatar').style.bottom=(settings.avatar_y??0)+'%';
+  caption.style.setProperty('--bubble-offset',(settings.bubble_y??0)+'%');
   caption.style.setProperty('--bubble-ratio',(settings.bubble_x??85)/100);caption.hidden = settings.mode === 'hidden'; caption.classList.toggle('bubble', settings.mode === 'bubble');
   caption.style.color = settings.text_color; caption.style.fontSize = Math.min(settings.font_size, 28)+'px';
   caption.style.backgroundColor = (settings.plate_color||'#14231b')+Math.round(settings.opacity*255).toString(16).padStart(2,'0');

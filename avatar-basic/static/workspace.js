@@ -2,7 +2,7 @@ const workspacePages=['definition','article','preview'];
 let currentPage='definition',navigationPending=false,previewKey='',previewRequest=0;
 
 async function flushDraft(){
-  while(dirty||busy){await save();await queue;}
+  while(dirty||busy){await save(true);await queue;}
 }
 
 async function confirmDraft(){
@@ -11,7 +11,7 @@ async function confirmDraft(){
   if(!dirty)return true;
   const dialog=$('leaveDialog');$('leaveError').textContent='';dialog.showModal();
   return new Promise(resolve=>{
-    const finish=accepted=>{dialog.close();if(!accepted&&dirty)autosave=setTimeout(()=>save().catch(error=>say(error.message,true)),900);resolve(accepted);};
+    const finish=accepted=>{dialog.close();if(!accepted&&dirty)scheduleAutosave();resolve(accepted);};
     const buttons=['leaveStay','leaveSave','leaveDiscard'].map($);
     function lock(value){buttons.forEach(button=>button.disabled=value);}
     $('leaveStay').onclick=()=>{lock(false);finish(false);};
@@ -24,7 +24,7 @@ async function confirmDraft(){
       lock(true);
       try{
         const loaded=await api('/api/project?id='+encodeURIComponent(project.id));
-        clearTimeout(autosave);project=loaded;dirty=false;render();finish(true);
+        clearTimeout(autosave);project=loaded;trackSaved(project);render();finish(true);
       }catch(error){$('leaveError').textContent='无法读取已保存作品，修改仍保留：'+error.message;}finally{lock(false);}
     };
   });
@@ -108,13 +108,13 @@ $('previewGoArticle').onclick=()=>guardedNavigation(()=>activatePage('article',t
 $('toggleTuning').onclick=()=>{const open=!$('previewTuning').open;$('previewTuning').open=open;$('toggleTuning').setAttribute('aria-expanded',String(open));};
 $('previewTuning').ontoggle=()=>{$('toggleTuning').setAttribute('aria-expanded',String($('previewTuning').open));};
 
-const tuningFields=['voice','rate','mode','background_color','font_size','plate_color','avatar_size','avatar_x','bubble_x','cross_chapter','gap'];
+const tuningFields=['voice','rate','mode','background_color','font_size','plate_color','avatar_size','avatar_x','avatar_y','bubble_x','bubble_y','cross_chapter','gap'];
 function syncTuning(){
   if(!project)return;
   for(const key of tuningFields){
     const input=$('tune-'+key);if(!input)continue;
     if(key==='voice'&&input.options.length!==$('voice').options.length)input.replaceChildren(...Array.from($('voice').children,option=>option.cloneNode(true)));
-    if(key==='bubble_x')input.disabled=project.settings.mode!=='bubble';
+    if(key==='bubble_x'||key==='bubble_y')input.disabled=project.settings.mode!=='bubble';
     if(input.type==='checkbox')input.checked=project.settings[key];else input.value=project.settings[key];
   }
 }

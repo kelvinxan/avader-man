@@ -30,10 +30,10 @@ $('importCharacter').onclick=run(async()=>{
     if(project?.id!==owner)throw Error('作品已切换，请在目标作品重新导入');
     await characterView.bind(response.character);
     if(project?.id!==owner){characterKey=undefined;await refreshCharacter();throw Error('作品已切换，请在目标作品重新导入');}
-    project.character=response.id;characterKey=response.id;changed();await save();$('characterInfo').textContent=response.character.name+' · '+mode;say('人物已导入并绑定当前作品，原始素材目录可移走');
+    project.character=response.id;characterKey=response.id;changed('interface');await save();$('characterInfo').textContent=response.character.name+' · '+mode;say(autoSaveInterface?'人物已导入并绑定当前作品，原始素材目录可移走':'人物已预览 · 点击保存作品保留绑定');
   }catch(error){characterKey=undefined;await refreshCharacter();throw error;}finally{$('importCharacter').disabled=false;}
 });
-$('resetCharacter').onclick=run(async()=>{if(!project)return;const owner=project.id;project.character=null;characterKey=undefined;changed();await save();if(project?.id===owner){await refreshCharacter();say('已恢复内置角色');}});
+$('resetCharacter').onclick=run(async()=>{if(!project)return;const owner=project.id;project.character=null;characterKey=undefined;changed('interface');await save();if(project?.id===owner){await refreshCharacter();say(autoSaveInterface?'已恢复内置角色':'已预览内置角色 · 点击保存作品保留设置');}});
 for(const state of ['idle','speaking','poster'])$('previewCharacter'+state).onclick=()=>characterView.set(state);
 $('characterZip').onchange=()=>{if($('characterZip').files[0])say('将按所选格式读取ZIP；直接选择的单个素材将忽略');};
 

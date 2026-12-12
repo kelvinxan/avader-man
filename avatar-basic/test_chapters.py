@@ -53,6 +53,26 @@ class ImportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 chapters.settings(dict(bubble_x=value))
 
+    def test_vertical_positions_defaults_bounds_and_round_trip(self):
+        for key in ('avatar_y', 'bubble_y'):
+            self.assertEqual(chapters.settings({})[key], 0)
+            for value in (-50, 0, 50):
+                self.assertEqual(chapters.settings({key: value})[key], value)
+            for value in (-51, 51, '20'):
+                with self.assertRaises(ValueError):
+                    chapters.settings({key: value})
+        legacy = copy.deepcopy(self.project)
+        legacy['settings'].pop('avatar_y')
+        legacy['settings'].pop('bubble_y')
+        self.assertEqual(chapters.decorate(legacy)['settings']['avatar_y'], 0)
+        self.assertEqual(chapters.decorate(legacy)['settings']['bubble_y'], 0)
+        project = copy.deepcopy(self.project)
+        project['settings'].update(avatar_y=15, bubble_y=-20)
+        saved = chapters.save(project, project['revision'])
+        loaded = chapters.load(saved['id'])
+        self.assertEqual(loaded['settings']['avatar_y'], 15)
+        self.assertEqual(loaded['settings']['bubble_y'], -20)
+
     def test_sentence_segments_preserve_content_and_bound_size(self):
         text = 'Hello there. Welcome back! ' + 'a' * 600
         pieces = chapters.split_text(text)

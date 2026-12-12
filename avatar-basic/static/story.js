@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 let project=null,chapterId=null,config=null,dirty=false,busy=false,importText='',previewRevision=0,autosave=null,queue=Promise.resolve(),openToken=0;
 let lastSpeechJobs=[],lastSpeechCompletion='';
-const fields=['voice','rate','cross_chapter','gap','chapter_gap','mode','font_size','text_color','plate_color','opacity','background_color','fit','avatar_size','avatar_x','bubble_x'];
+const fields=['voice','rate','cross_chapter','gap','chapter_gap','mode','font_size','text_color','plate_color','opacity','background_color','fit','avatar_size','avatar_x','avatar_y','bubble_x','bubble_y'];
 let toastTimer,toastHideTimer,toastSequence=0;
 function say(text,error=false){const el=$('status'),sequence=++toastSequence;clearTimeout(toastTimer);clearTimeout(toastHideTimer);el.textContent=text;el.classList.toggle('error',error);el.classList.toggle('dirty',dirty&&!error);el.classList.remove('toast-visible');if(!el.showPopover){const host=document.querySelector('dialog[open]')||document.body;if(el.parentNode!==host)host.append(el);}if(el.showPopover&&!el.matches(':popover-open'))el.showPopover();void el.offsetWidth;el.classList.add('toast-visible');toastTimer=setTimeout(()=>{if(sequence!==toastSequence)return;el.classList.remove('toast-visible');toastHideTimer=setTimeout(()=>{if(sequence===toastSequence&&el.hidePopover&&el.matches(':popover-open'))el.hidePopover();},300);},2000);}
 
@@ -10,11 +10,50 @@ function post(action,data={}){return api('/api/story',{method:'POST',headers:{'C
 function run(fn){return async(...args)=>{try{await fn(...args)}catch(e){say(e.message,true)}}}
 function id(prefix){return prefix+'-'+crypto.randomUUID().slice(0,12)}
 function chapter(){return project?.chapters.find(c=>c.id===chapterId)}
-function changed(){dirty=true;say('有未保存的修改 · 即将自动保存');clearTimeout(autosave);autosave=setTimeout(()=>save().catch(e=>say(e.message,true)),900)}
-async function save(){clearTimeout(autosave);const job=queue.then(async()=>{if(!project||!dirty)return;const snapshot=structuredClone(project),revision=project.revision;dirty=false;busy=true;try{const result=await post('save',{project:snapshot,revision});if(project?.id===result.id){project.revision=result.revision;project.ready=result.ready;project.total=result.total;updateReady();const option=$('projects').selectedOptions[0];if(option)option.textContent=project.title;say(dirty?'仍有修改待保存':'作品已保存到本机')}}catch(e){dirty=true;throw e}finally{busy=false}});queue=job.catch(()=>{});return job}
+// Content (including synthesis voice/rate) always autosaves; visual/playback settings are optional.
+const interfaceFields=fields.filter(key=>!['voice','rate'].includes(key));
+let savedProject=null;
+let autoSaveInterface=true;
+try{autoSaveInterface=localStorage.getItem('studio-auto-save-interface')!=='false';}catch{}
+$('autoSaveInterface').checked=autoSaveInterface;
+function copyInterface(target,source){target.character=source.character||null;for(const key of interfaceFields)target.settings[key]=source.settings[key];}
+function documentState(value){return JSON.stringify({title:value.title,chapters:value.chapters,settings:value.settings,character:value.character||null});}
+function trackSaved(value){savedProject=structuredClone(value);dirty=false;}
+function scheduleAutosave(){clearTimeout(autosave);autosave=setTimeout(()=>save().catch(e=>say(e.message,true)),900);}
+function changed(kind='content'){
+ dirty=true;
+ say(kind==='interface'&&!autoSaveInterface?'界面设置尚未保存 · 点击保存作品':'有未保存的修改 · 即将自动保存');
+ if(kind!=='interface'||autoSaveInterface)scheduleAutosave();
+}
+$('autoSaveInterface').onchange=()=>{
+ autoSaveInterface=$('autoSaveInterface').checked;
+ try{localStorage.setItem('studio-auto-save-interface',String(autoSaveInterface));}catch{}
+ if(autoSaveInterface&&dirty)scheduleAutosave();
+ say(autoSaveInterface?'界面设置自动保存已开启':'界面设置改为手动保存 · 内容仍自动保存');
+};
+async function save(includeInterface=false){
+ clearTimeout(autosave);
+ const job=queue.then(async()=>{
+  if(!project||!dirty)return;
+  const owner=project.id,snapshot=structuredClone(project),revision=project.revision;
+  if(!includeInterface&&!autoSaveInterface&&savedProject?.id===owner)copyInterface(snapshot,savedProject);
+  if(savedProject?.id===owner&&documentState(snapshot)===documentState(savedProject)){dirty=documentState(project)!==documentState(savedProject);return;}
+  busy=true;
+  try{
+   const result=await post('save',{project:snapshot,revision});
+   if(project?.id===owner){
+    savedProject=structuredClone(snapshot);project.revision=result.revision;project.ready=result.ready;project.total=result.total;
+    dirty=documentState(project)!==documentState(savedProject);updateReady();
+    const option=$('projects').selectedOptions[0];if(option)option.textContent=project.title;
+    say(dirty?'界面设置或新修改尚未保存':'作品已保存到本机');
+   }
+  }catch(e){dirty=true;throw e}finally{busy=false}
+ });
+ queue=job.catch(()=>{});return job;
+}
 function updateReady(){if(project)$('readiness').textContent=`作品语音 ${project.ready} / ${project.total} 已准备；正文或音色变化后重新准备。`;renderSpeechProgress(lastSpeechJobs)}
 async function projectList(){const list=await api('/api/projects');$('projects').replaceChildren();for(const p of list){const o=document.createElement('option');o.value=p.id;o.textContent=p.title;$('projects').append(o)}if(project)$('projects').value=project.id;return list}
-async function openProject(key){const own=++openToken;await save();const loaded=await api('/api/project?id='+encodeURIComponent(key));if(own!==openToken)return;project=loaded;chapterId=project.chapters[0]?.id;dirty=false;render();$('projects').value=key;localStorage.setItem('story-last-project',key);say('已打开作品 · 语音和资源均保存到本机')}
+async function openProject(key){const own=++openToken;await save();const loaded=await api('/api/project?id='+encodeURIComponent(key));if(own!==openToken)return;project=loaded;trackSaved(project);chapterId=project.chapters[0]?.id;dirty=false;render();$('projects').value=key;localStorage.setItem('story-last-project',key);say('已打开作品 · 语音和资源均保存到本机')}
 function button(text,fn,cls=''){const b=document.createElement('button');b.textContent=text;b.type='button';b.className=cls;b.onclick=run(fn);return b}
 function move(list,index,delta){const to=index+delta;if(to<0||to>=list.length)return;[list[index],list[to]]=[list[to],list[index]];changed();renderContent()}
 function renderContent(){
@@ -22,26 +61,26 @@ function renderContent(){
  const c=chapter();$('chapterEditor').hidden=!c;$('empty').hidden=!!c;$('chapterHeading').textContent=c?.title||'请选择或新建章节';$('paragraphs').replaceChildren();updateReady();if(!c)return;$('chapterTitle').value=c.title;
  c.paragraphs.forEach((p,i)=>{const row=document.createElement('div');row.className='paragraph';row.id='paragraph-'+p.id;const head=document.createElement('div');head.className='row';const label=document.createElement('span');label.textContent=`段落 ${i+1} · ${p.id}`;const actions=document.createElement('div');actions.className='small-actions';actions.append(button('↑',()=>move(c.paragraphs,i,-1)),button('↓',()=>move(c.paragraphs,i,1)),button('删除',()=>{c.paragraphs.splice(i,1);changed();renderContent()},'danger'));head.append(label,actions);const text=document.createElement('textarea');text.value=p.text;text.maxLength=30000;text.setAttribute('aria-label','段落 '+(i+1));text.oninput=()=>{p.text=text.value;changed()};row.append(head,text);$('paragraphs').append(row)});
 }
-function preview(){if(!project)return;const s=project.settings,scene=$('miniScene'),caption=$('miniCaption');scene.style.backgroundColor=s.background_color;scene.style.backgroundImage=s.background?'url('+JSON.stringify(s.background)+')':'';scene.style.backgroundSize=s.fit;caption.hidden=s.mode==='hidden';caption.classList.toggle('bubble',s.mode==='bubble');caption.style.setProperty('--bubble-ratio',(s.bubble_x??85)/100);$('bubble_x').disabled=s.mode!=='bubble';$('bubbleXOutput').textContent=(s.bubble_x??85)+'%';caption.style.color=s.text_color;caption.style.backgroundColor=(s.plate_color||'#14231b')+Math.round(s.opacity*255).toString(16).padStart(2,'0');const avatar=scene.querySelector('#miniAvatar');avatar.style.height=s.avatar_size*.8+'%';avatar.style.left=s.avatar_x+'%';$('clearBackground').disabled=!s.background;$('rateOutput').textContent=s.rate;voiceCapability()}
-function render(){if(!project)return;$('projectTitle').value=project.title;for(const key of fields){if($(key).type==='checkbox')$(key).checked=project.settings[key];else $(key).value=project.settings[key]}renderContent();preview()}
-for(const key of fields)$(key).oninput=()=>{if(!project)return;const el=$(key);project.settings[key]=el.type==='checkbox'?el.checked:el.type==='range'||el.type==='number'?Number(el.value):el.value;changed();preview()};
+function preview(){if(!project)return;const s=project.settings,scene=$('miniScene'),caption=$('miniCaption');scene.style.backgroundColor=s.background_color;scene.style.backgroundImage=s.background?'url('+JSON.stringify(s.background)+')':'';scene.style.backgroundSize=s.fit;caption.hidden=s.mode==='hidden';caption.classList.toggle('bubble',s.mode==='bubble');caption.style.setProperty('--bubble-ratio',(s.bubble_x??85)/100);$('bubble_x').disabled=s.mode!=='bubble';$('bubble_y').disabled=s.mode!=='bubble';$('avatarYOutput').textContent=(s.avatar_y??0)+'%';$('bubbleYOutput').textContent=(s.bubble_y??0)+'%';caption.style.setProperty('--bubble-offset',(s.bubble_y??0)+'%');$('bubbleXOutput').textContent=(s.bubble_x??85)+'%';caption.style.color=s.text_color;caption.style.backgroundColor=(s.plate_color||'#14231b')+Math.round(s.opacity*255).toString(16).padStart(2,'0');const avatar=scene.querySelector('#miniAvatar');avatar.style.height=s.avatar_size*.8+'%';avatar.style.left=s.avatar_x+'%';avatar.style.bottom='calc(25px + '+(s.avatar_y??0)+'%)';$('clearBackground').disabled=!s.background;$('rateOutput').textContent=s.rate;voiceCapability()}
+function render(){if(!project)return;if(savedProject?.id!==project.id)trackSaved(project);$('projectTitle').value=project.title;for(const key of fields){if($(key).type==='checkbox')$(key).checked=project.settings[key];else $(key).value=project.settings[key]}renderContent();preview()}
+for(const key of fields)$(key).oninput=()=>{if(!project)return;const el=$(key);project.settings[key]=el.type==='checkbox'?el.checked:el.type==='range'||el.type==='number'?Number(el.value):el.value;changed(interfaceFields.includes(key)?'interface':'content');preview()};
 $('projectTitle').oninput=()=>{if(project){project.title=$('projectTitle').value;changed()}};
 $('chapterTitle').oninput=()=>{const c=chapter();if(c){c.title=$('chapterTitle').value;$('chapterHeading').textContent=c.title;changed()}};
 $('newProject').onclick=run(async()=>{await save();const title=prompt('作品名称','My Story');if(!title?.trim())return;project=await post('create',{title});chapterId=null;dirty=false;await projectList();render();say('作品已创建，可新建章节或导入模板')});
 $('projects').onchange=run(()=>openProject($('projects').value));
 $('archiveProject').onclick=run(async()=>{if(!project)return;if(!confirm('删除此作品？作品将从列表移除，可在管理中心恢复。已生成音频会保留。'))return;await save();await post('archive');project=null;chapterId=null;const list=await projectList();if(list.length)await openProject(list[0].id);else location.reload()});
-$('restoreFile').onchange=run(async e=>{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw Error('作品 JSON 最多 5MB');await save();const restored=await post('restore',{project:JSON.parse(await file.text())});project=restored;dirty=false;chapterId=project.chapters[0]?.id;await projectList();render();say('作品内容已恢复为新作品；若资源未在本机，请重新导入背景和准备语音');e.target.value=''});
+$('restoreFile').onchange=run(async e=>{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw Error('作品 JSON 最多 5MB');await save();const restored=await post('restore',{project:JSON.parse(await file.text())});project=restored;trackSaved(project);chapterId=project.chapters[0]?.id;await projectList();render();say('作品内容已恢复为新作品；若资源未在本机，请重新导入背景和准备语音');e.target.value=''});
 
 
 $('newChapter').onclick=run(async()=>{if(!project)throw Error('请先创建作品');const title=prompt('章节名称','Chapter '+(project.chapters.length+1));if(!title?.trim())return;const c={id:id('chapter'),title,paragraphs:[]};project.chapters.push(c);chapterId=c.id;changed();renderContent()});
 $('addParagraph').onclick=()=>{const c=chapter();if(c){c.paragraphs.push({id:id('p'),text:'Your story continues here.'});changed();renderContent()}};
 $('pasteAdd').onclick=run(async()=>{const c=chapter(),text=$('pasteText').value,owner=project?.id;if(!c||!text.trim())throw Error('请先选择章节并粘贴文章');const result=await post('split_paragraphs',{text});if(project?.id!==owner||chapter()!==c)throw Error('章节已切换，请在目标章节重新追加');if(c.paragraphs.length+result.paragraphs.length>1000)throw Error('追加后超过单章1000段，请分章导入');for(const text of result.paragraphs)c.paragraphs.push({id:id('p'),text});if($('pasteText').value===text)$('pasteText').value='';changed();renderContent();say('已自动拆为 '+result.paragraphs.length+' 个小段并追加 · 正在保存');await save();});
-$('saveAll').onclick=run(async()=>{await save();await projectList();say(dirty?'仍有修改待保存':'作品已保存')});
+$('saveAll').onclick=run(async()=>{await save(true);await projectList();say(dirty?'仍有修改待保存':'作品已保存')});
 $('csvFile').onchange=run(async e=>{if(!project)throw Error('请先创建作品');const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw Error('CSV 文件最多 5MB');await save();importText=await file.text();const result=await post('import_preview',{csv:importText,revision:project.revision});previewRevision=result.revision;$('importBox').hidden=false;$('confirmImport').disabled=result.errors.length>0;$('importPreview').textContent=result.changes.map(x=>`第 ${x.row} 行：${x.action} ${x.chapter}/${x.paragraph}`).concat(result.errors.map(x=>`第 ${x.row} 行错误：${x.error}`)).join('\n');e.target.value=''});
-$('confirmImport').onclick=run(async()=>{await save();project=await post('import_commit',{csv:importText,revision:previewRevision});chapterId=project.chapters[0]?.id;dirty=false;render();$('importBox').hidden=true;say('文章已导入，其他内容已保留')});$('cancelImport').onclick=()=>{$('importBox').hidden=true;importText=''};
-$('backgroundFile').onchange=run(async e=>{if(!project)return;const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw Error('背景图片最多 5MB');const owner=project.id;const image=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const result=await post('background',{image});if(project?.id!==owner)throw Error('作品已切换，请在目标作品重新导入');project.settings.background=result.url;changed();preview();await save();say('背景图片已保存，作品与预览已更新');e.target.value=''});
+$('confirmImport').onclick=run(async()=>{await save();const pending=structuredClone(project),result=await post('import_commit',{csv:importText,revision:previewRevision});project=result;trackSaved(result);if(!autoSaveInterface){copyInterface(project,pending);dirty=documentState(project)!==documentState(savedProject);}chapterId=project.chapters[0]?.id;render();$('importBox').hidden=true;say('文章已导入，其他内容已保留')});$('cancelImport').onclick=()=>{$('importBox').hidden=true;importText=''};
+$('backgroundFile').onchange=run(async e=>{if(!project)return;const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw Error('背景图片最多 5MB');const owner=project.id;const image=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const result=await post('background',{image});if(project?.id!==owner)throw Error('作品已切换，请在目标作品重新导入');project.settings.background=result.url;changed('interface');preview();await save();say(autoSaveInterface?'背景图片已保存，作品与预览已更新':'背景已预览 · 点击保存作品保留设置');e.target.value=''});
 $('importBackground').onclick=()=>{if(!project)return say('请先选择作品',true);$('backgroundFile').value='';$('backgroundFile').click();};
-$('clearBackground').onclick=run(async()=>{if(project){project.settings.background='';changed();preview();await save();say('背景已重置');}});
+$('clearBackground').onclick=run(async()=>{if(project){project.settings.background='';changed('interface');preview();await save();say(autoSaveInterface?'背景已重置':'背景已重置预览 · 点击保存作品保留设置');}});
 $('saveDefaults').onclick=run(async()=>{await save();await post('defaults',{settings:project.settings});say('已设为新作品默认设置；现有作品不受影响')});
 async function prepare(currentOnly){if(!project)return;await save();const job=await post('job_create',{chapter:currentOnly?chapterId:undefined});say('语音生成任务已创建，可以关闭或刷新网页');await refreshManagement()}
 
