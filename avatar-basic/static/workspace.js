@@ -1,6 +1,26 @@
 const workspacePages=['definition','article','preview'];
 let currentPage='definition',navigationPending=false,previewKey='',previewRequest=0;
 
+
+function syncMiniSceneRatio(){
+  const scene=$('miniScene'),frame=$('previewFrame'),panel=frame.parentElement;
+  const panelStyle=getComputedStyle(panel),frameStyle=getComputedStyle(frame);
+  const sum=(style,keys)=>keys.reduce((total,key)=>total+(parseFloat(style[key])||0),0);
+  const frameBorderX=sum(frameStyle,['borderLeftWidth','borderRightWidth']);
+  const frameBorderY=sum(frameStyle,['borderTopWidth','borderBottomWidth']);
+  // The preview page can be hidden; derive its viewport from the same workspace and CSS.
+  const width=frame.clientWidth||$('workspace').clientWidth-sum(panelStyle,['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'])-frameBorderX;
+  const height=frame.clientHeight||Math.max(parseFloat(frameStyle.height)||0,parseFloat(frameStyle.minHeight)||0)-frameBorderY;
+  if(width<=0||height<=0)return;
+  scene.style.setProperty('--mini-scene-ratio',String(width/height));
+  if(scene.clientWidth)scene.style.setProperty('--mini-scene-scale',String(scene.clientWidth/width));
+  scene.dataset.narrow=String(width<=600);
+}
+const miniSceneObserver=new ResizeObserver(syncMiniSceneRatio);
+for(const element of [$('workspace'),$('miniScene'),$('previewFrame')])miniSceneObserver.observe(element);
+window.addEventListener('resize',syncMiniSceneRatio);
+requestAnimationFrame(syncMiniSceneRatio);
+
 async function flushDraft(){
   while(dirty||busy){await save(true);await queue;}
 }
