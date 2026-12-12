@@ -3,10 +3,14 @@ class CharacterPlayer {
     this.fallback=fallback;this.error=error;this.generation=0;this.state='idle';
     const style=getComputedStyle(original),host=document.createElement('div');host.id=original.id;host.className=original.className;
     for(const key of ['position','height','width','bottom','left','transform','maxWidth'])host.style[key]=style[key];
-    host.style.animation='none';host.style.width='75%';host.style.height=original.style.height||'80%';host.style.maxWidth='none';original.replaceWith(host);this.host=host;
+    // Computed transforms contain pixel translations from the original image size.
+    // Keep centering relative to the resized host and responsive stage instead.
+    if(style.position==='absolute')host.style.transform='translateX(-50%)';
+    host.style.animation='none';if(style.position==='static')host.style.position='relative';host.style.width='75%';host.style.height=original.style.height||'80%';host.style.maxWidth='none';original.replaceWith(host);this.host=host;
     this.image=document.createElement('img');this.image.alt='卡通讲述伙伴';this.video=document.createElement('video');
-    // Keep positioning on the host; scale only the media around its own center.
-    for(const el of [this.image,this.video]){el.style.cssText='display:block;position:static;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none;transform-origin:center;scale:var(--character-scale,1)';host.append(el);}
+    // Overlay media in one positioned layer. Do not override display: [hidden] must work
+    // in standalone/offline players as well as pages that supply their own hidden rule.
+    for(const el of [this.image,this.video]){el.style.cssText='position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none;transform-origin:center;scale:var(--character-scale,1)';host.append(el);}
     this.video.muted=true;this.video.loop=true;this.video.playsInline=true;this.video.hidden=true;this.image.src=fallback;
     this.video.onerror=this.image.onerror=()=>{if(this.data){this.data=null;this.set('poster');this.error('人物素材播放失败，已恢复内置角色');}};
   }

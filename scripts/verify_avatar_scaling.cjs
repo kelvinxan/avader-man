@@ -4,10 +4,11 @@ const root=path.resolve(__dirname,'../avatar-basic/static'),out=path.resolve(__d
 const project=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../packaging/demo-project.json'),'utf8'));
 Object.assign(project.settings,{plate_color:'#14231b',avatar_y:0,bubble_x:85,bubble_y:0});Object.assign(project,{ready:1,total:1,character:null});
 project.chapters[0].segments=[{id:'segment',text:'Scale verification',audio:'/test.wav',paragraph_id:'p-1'}];project.chapters[1].segments=[];
+let videoImports=null,videoRoot=null;
 const character=fs.readFileSync(path.join(root,'character-player.js'),'utf8');
-function playerHtml(settings,offline=false){return fs.readFileSync(path.join(root,'player.html'),'utf8').replace('/*CHARACTER_PLAYER*/',character).replace('/*STORY_DATA*/null',JSON.stringify({...project,settings,avatar:'/avatar.svg',character_data:null,offline}));}
+function playerHtml(settings,offline=false,videoVariant=null){return fs.readFileSync(path.join(root,'player.html'),'utf8').replace('/*CHARACTER_PLAYER*/',character).replace('/*STORY_DATA*/null',JSON.stringify({...project,settings,avatar:'/avatar.svg',character_data:videoVariant?videoImports[videoVariant][offline?'offline':'online']:null,offline}));}
 (async()=>{
- const browser=await chromium.launch({headless:true,channel:process.env.BROWSER_CHANNEL||'chrome'});
+ const browser=await chromium.launch({headless:true,channel:process.env.BROWSER_CHANNEL||'chrome',args:['--autoplay-policy=no-user-gesture-required']});
  const errors=[],measurements=[];
  try{
   const page=await browser.newPage({viewport:{width:1440,height:1000}});page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
@@ -19,7 +20,8 @@ function playerHtml(settings,offline=false){return fs.readFileSync(path.join(roo
    if(p==='/api/jobs')return route.fulfill({json:[]});
    if(p==='/api/qa/status')return route.fulfill({json:{available:false}});
    if(p==='/api/story'){const data=route.request().postDataJSON();if(data.action==='save')Object.assign(project,data.project,{revision:project.revision+1});return route.fulfill({json:project});}
-   if(p==='/player'||p==='/offline')return route.fulfill({contentType:'text/html',body:playerHtml({...project.settings,avatar_size:Number(u.searchParams.get('size')||80),avatar_x:Number(u.searchParams.get('x')||50),avatar_y:Number(u.searchParams.get('y')||0)},p==='/offline')});
+   if(p==='/player'||p==='/offline')return route.fulfill({contentType:'text/html',body:playerHtml({...project.settings,avatar_size:Number(u.searchParams.get('size')||80),avatar_x:Number(u.searchParams.get('x')||50),avatar_y:Number(u.searchParams.get('y')||0)},p==='/offline',u.searchParams.get('video'))});
+   if(p.startsWith('/characters/')&&videoRoot)return route.fulfill({path:path.join(videoRoot,'data',p.slice(1))});
    const file=path.join(root,p==='/'?'story.html':p==='/qa'?'qa.html':p.slice(1));
    if(fs.existsSync(file))return route.fulfill({path:file});return route.fulfill({status:404,body:'not found'});
   });
@@ -50,24 +52,63 @@ function playerHtml(settings,offline=false){return fs.readFileSync(path.join(roo
    },[width,height]);
    await compare(`custom image ${width}x${height}`,'#miniAvatar',editorSize);
   }
-  await page.evaluate(async()=>{
+  const recorded=await page.evaluate(async()=>{
    const canvas=document.createElement('canvas');canvas.width=120;canvas.height=200;const ctx=canvas.getContext('2d');ctx.fillStyle='orange';ctx.fillRect(0,0,120,200);ctx.fillStyle='red';ctx.fillRect(50,90,20,20);
    const stream=canvas.captureStream(5),recorder=new MediaRecorder(stream,{mimeType:'video/webm'}),chunks=[];
    recorder.ondataavailable=e=>chunks.push(e.data);const stopped=new Promise(resolve=>recorder.onstop=resolve);recorder.start();await new Promise(resolve=>setTimeout(resolve,400));recorder.stop();await stopped;stream.getTracks().forEach(t=>t.stop());
    const src=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(new Blob(chunks,{type:'video/webm'}));});
    // Recorded WebM has no finite duration metadata; use it directly to test the real video renderer.
    characterView.image.hidden=true;characterView.video.hidden=false;characterView.video.src=src;await characterView.video.play();
+   return {video:src,png:canvas.toDataURL('image/png')};
   });
+  // Add finite duration metadata to the recorded WebM so the normal importer/decoder can validate it.
+  const raw=Buffer.from(recorded.video.split(',')[1],'base64'),info=raw.indexOf(Buffer.from([0x15,0x49,0xa9,0x66]));assert(info>=0);
+  const pos=info+4;let n=1;while(!(raw[pos]&(1<<(8-n))))n++;
+  let count=raw[pos]&((1<<(8-n))-1);for(let i=1;i<n;i++)count=count*256+raw[pos+i];
+  const duration=Buffer.alloc(11);duration.set([0x44,0x89,0x88]);duration.writeDoubleBE(400,3);
+  const sizeBytes=Buffer.alloc(n);let newSize=BigInt(count+11);for(let i=n-1;i>=0;i--){sizeBytes[i]=Number(newSize&255n);newSize>>=8n;}sizeBytes[0]|=1<<(8-n);
+  const finite=Buffer.concat([raw.subarray(0,pos),sizeBytes,raw.subarray(pos+n,pos+n+count),duration,raw.subarray(pos+n+count)]);
+  videoRoot=fs.mkdtempSync(path.join(out,'import-'));
+  const payload={mode:'video',name:'Video layout fixture',idle:{name:'idle.webm',data:finite.toString('base64')},speaking:{name:'speaking.webm',data:finite.toString('base64')},poster:{name:'poster.png',data:recorded.png.split(',')[1]}};
+  const imported=require('node:child_process').spawnSync('python',['-c',`import sys,json;from pathlib import Path;import characters
+p=json.load(sys.stdin);root=Path(sys.argv[1]);result={}
+for key in ('poster','noPoster'):
+ if key=='noPoster':p.pop('poster',None)
+ r=characters.import_json(root,p);result[key]={'online':r['character'],'offline':characters.load(root,r['id'],offline=True)}
+print(json.dumps(result))`,videoRoot],{cwd:path.resolve(root,'..'),input:JSON.stringify(payload),encoding:'utf8'});
+  assert.equal(imported.status,0,imported.stderr);videoImports=JSON.parse(imported.stdout);
   await compare('custom video speaking','#miniAvatar',editorSize,'video');
   await page.evaluate(()=>characterView.bind(null));
   for(const size of [80,300]){await editorSize(size);await page.locator('#miniScene').screenshot({path:path.join(out,`editor-${size}.png`)});}
   await page.setViewportSize({width:390,height:844});await compare('mobile editor','#miniAvatar',editorSize);await page.setViewportSize({width:1440,height:1000});
 
   for(const surface of ['player','offline','embedded'])for(const [x,y] of [[50,0],[25,15]])await compare(`${surface} ${x}/${y}`,'#avatar',async size=>{await page.goto(`http://avatar.test/${surface==='embedded'?'player':surface}?embedded=${surface==='embedded'?1:0}&size=${size}&x=${x}&y=${y}`);});
+  const videoChecks=[];
+  for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
+   await page.setViewportSize(viewport);
+   for(const surface of ['player','offline','embedded'])for(const variant of ['poster','noPoster'])for(const size of [80,300]){
+    await page.goto(`http://avatar.test/${surface==='embedded'?'player':surface}?embedded=${surface==='embedded'?1:0}&video=${variant}&size=${size}&x=35&y=10`);
+    await page.waitForFunction(()=>characterPlayer.data?.mode==='video');
+    for(const state of ['idle','speaking','poster','speaking','idle']){
+     await page.evaluate(async state=>{characterPlayer.set(state);if(!characterPlayer.video.hidden&&state!=='poster')await characterPlayer.video.play();},state);
+     const result=await page.evaluate(()=>{
+      const active=characterPlayer.video.hidden?characterPlayer.image:characterPlayer.video,hidden=active===characterPlayer.image?characterPlayer.video:characterPlayer.image;
+      const r=active.getBoundingClientRect(),h=characterPlayer.host.getBoundingClientRect(),scene=document.querySelector('#scene').getBoundingClientRect();
+      return {dx:r.x+r.width/2-h.x-h.width/2,dy:r.y+r.height/2-h.y-h.height/2,positionDx:h.x+h.width/2-(scene.x+scene.width*.35),positionDy:h.y+h.height/2-(scene.y+scene.height*.46),hiddenDisplay:getComputedStyle(hidden).display,visibleDisplay:getComputedStyle(active).display};
+     });
+     assert(Math.abs(result.positionDx)<0.6&&Math.abs(result.positionDy)<0.6,JSON.stringify({surface,variant,size,state,result}));
+     assert.equal(result.hiddenDisplay,'none',JSON.stringify({surface,variant,size,state,result}));assert.notEqual(result.visibleDisplay,'none');
+     assert(Math.abs(result.dx)<0.6&&Math.abs(result.dy)<0.6,JSON.stringify({surface,variant,size,state,result}));videoChecks.push({surface,variant,size,state,viewport,...result});
+    }
+    if(surface==='player'&&variant==='poster'&&size===80&&viewport.width===1440)await page.screenshot({path:path.join(out,'video-demo.png')});
+   }
+  }
+  fs.writeFileSync(path.join(out,'video-measurements.json'),JSON.stringify(videoChecks,null,2));
+  await page.setViewportSize({width:1440,height:1000});
   await page.goto('http://avatar.test/qa');await page.waitForFunction(()=>project?.id&&document.querySelector('#qaAvatar img')?.complete);
   await compare('Q&A','#qaAvatar',async size=>page.evaluate(size=>{project.settings.avatar_size=size;styleScene();},size));
   await page.setViewportSize({width:390,height:844});await compare('mobile Q&A','#qaAvatar',async size=>page.evaluate(size=>{project.settings.avatar_size=size;styleScene();},size));
   assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'measurements.json'),JSON.stringify(measurements,null,2));
-  console.log(JSON.stringify({pass:true,checks:measurements.length,maxDrift:Math.max(...measurements.flatMap(r=>[Math.abs(r.dx),Math.abs(r.dy)])),output:out}));
+  console.log(JSON.stringify({pass:true,checks:measurements.length,importedVideoChecks:videoChecks.length,maxDrift:Math.max(...measurements.flatMap(r=>[Math.abs(r.dx),Math.abs(r.dy)])),output:out}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
