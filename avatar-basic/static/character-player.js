@@ -3,7 +3,7 @@ class CharacterPlayer {
     this.fallback=fallback;this.error=error;this.generation=0;this.state='idle';
     const style=getComputedStyle(original),host=document.createElement('div');host.id=original.id;host.className=original.className;
     for(const key of ['position','height','width','bottom','left','transform','maxWidth'])host.style[key]=style[key];
-    host.style.animation='none';host.style.width='75%';host.style.height=original.style.height||'80%';host.style.maxWidth='100%';original.replaceWith(host);this.host=host;
+    host.style.animation='none';host.style.width='75%';host.style.height=original.style.height||'80%';host.style.maxWidth='none';original.replaceWith(host);this.host=host;
     this.image=document.createElement('img');this.image.alt='卡通讲述伙伴';this.video=document.createElement('video');
     for(const el of [this.image,this.video]){el.style.cssText='position:static;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none';host.append(el);}
     this.video.muted=true;this.video.loop=true;this.video.playsInline=true;this.video.hidden=true;this.image.src=fallback;

@@ -49,7 +49,7 @@ def settings(value):
     if result['mode'] not in ('subtitle', 'bubble', 'hidden') or result['fit'] not in ('cover', 'contain'):
         raise ValueError('显示模式无效')
     for k, low, high in [('rate', -5, 5), ('gap', 0, 10), ('chapter_gap', 0, 30),
-                         ('font_size', 14, 60), ('opacity', 0, 1), ('avatar_size', 30, 120), ('avatar_x', 10, 90), ('bubble_x', 0, 100), ('avatar_y', -50, 50), ('bubble_y', -50, 50)]:
+                         ('font_size', 14, 60), ('opacity', 0, 1), ('avatar_size', 30, 300), ('avatar_x', 10, 90), ('bubble_x', 0, 100), ('avatar_y', -50, 50), ('bubble_y', -50, 50)]:
         if not isinstance(result[k], (int, float)) or not low <= result[k] <= high:
             raise ValueError('设置超出范围：' + k)
     if type(result['rate']) is not int or type(result['cross_chapter']) is not bool:
