@@ -16,7 +16,49 @@
 
 素材会复制到启动目录下 data/characters/内容摘要，不引用 animaFormer 原始绝对路径。作品只保存人物资源 ID；切换其他作品不会替换已有绑定。人物文件不进 Git，不会因为同步代码自动出现在另一台电脑。
 
-## 小伴实际案例
+## 两组 PNG 动画快速打包
+
+已有两组 PNG 帧时，不用手写 JSON，也不用改原图片名称。双击 `avatar-basic/打包帧序列.bat`，按提示输入待机、讲述两个目录；默认 12fps，生成在待机目录上一级的 `character-sequence.zip`。如目标 ZIP 已存在，工具会报错，避免覆盖。也可在项目根目录执行：
+
+```powershell
+python scripts/pack_character_sequence.py "D:\动画\待机" "D:\动画\讲述" --name "我的人物" --fps 12 --output "D:\动画\人物.zip"
+```
+
+可用 `--idle-fps 10 --speaking-fps 15` 分别设置帧率；可用 `--poster "D:\动画\暂停.png"` 附带暂停图。不传暂停图时，序列播放暂停采用待机第一帧。
+
+工具只读取两个目录直接包含的 PNG，按数字自然排序，例如 `角色1.png、角色2.png、角色10.png`。在 ZIP 内重新连续编号，原文件和目录不变。每组 1–300 帧、同组尺寸一致、最大 2048×2048；文件总量及估算解码体积不超过128MiB，生成的 ZIP 不超过32MiB。两组动画分别对应待机和讲述，帧数可以不同。如果输入是完整 GIF 或 MP4/WebM，可直接选择对应导入模式，无需先拆帧。
+
+工具生成的标准结构如下；手动制作时也可以在外面再套一层人物目录：
+
+```text
+人物.zip
+├── manifest.json
+├── idle/
+│   ├── frame_0001.png
+│   └── frame_0002.png
+├── speaking/
+│   ├── frame_0001.png
+│   └── frame_0002.png
+└── poster.png          # 可选
+```
+
+对应的最小清单示例：
+
+```json
+{
+  "schema": "animaformer.character.v1",
+  "name": "我的人物",
+  "states": {
+    "idle": {"directory": "idle", "pattern": "frame_%04d.png", "start_frame": 1, "frame_count": 2, "fps": 12},
+    "speaking": {"directory": "speaking", "pattern": "frame_%04d.png", "start_frame": 1, "frame_count": 2, "fps": 12}
+  },
+  "poster": "poster.png"
+}
+```
+
+没有暂停图时去掉 `poster` 字段。导入时选择“PNG序列帧 ZIP”，再选生成的 ZIP 即可。
+
+## 小伴案例操作
 
 已从本机 E:/loop/2026_project/animaFormer/xiaoban-v1.zip 导入三套案例：
 

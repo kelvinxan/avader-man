@@ -41,7 +41,7 @@ function styleScene() {
   $('voiceInfo').textContent = '声音：'+settings.voice+' · 音频自动保存在本机 data/audio';
 }
 async function openProject(id) {
-  const own = stop(); project = null; selected = null; $('replay').disabled = true; $('candidates').replaceChildren();
+  const own = stop(); qaCharacter.suspend(); project = null; selected = null; $('replay').disabled = true; $('candidates').replaceChildren();
   const loaded = await api('/api/project?id='+encodeURIComponent(id));
   if (own !== generation) return;
   project = loaded; $('qaChapter').replaceChildren(new Option('整个作品',''));

@@ -1,22 +1,23 @@
 class CharacterPlayer {
   constructor(original, fallback='/avatar.svg', error=()=>{}) {
-    this.fallback=fallback;this.error=error;this.generation=0;this.state='idle';
+    this.fallback=fallback;this.error=error;this.generation=0;this.state='idle';this.loading=true;this.mediaRequest=0;
     const style=getComputedStyle(original),host=document.createElement('div');host.id=original.id;host.className=original.className;
     for(const key of ['position','height','width','bottom','left','transform','maxWidth'])host.style[key]=style[key];
     // Computed transforms contain pixel translations from the original image size.
     // Keep centering relative to the resized host and responsive stage instead.
     if(style.position==='absolute')host.style.transform='translateX(-50%)';
-    host.style.animation='none';if(style.position==='static')host.style.position='relative';host.style.width='75%';host.style.height=original.style.height||'80%';host.style.maxWidth='none';original.replaceWith(host);this.host=host;
+    host.style.animation='none';if(style.position==='static')host.style.position='relative';host.style.width='75%';host.style.height=original.style.height||'80%';host.style.maxWidth='none';original.replaceWith(host);this.host=host;host.style.visibility='hidden';
     this.image=document.createElement('img');this.image.alt='卡通讲述伙伴';this.video=document.createElement('video');
     // Overlay media in one positioned layer. Do not override display: [hidden] must work
     // in standalone/offline players as well as pages that supply their own hidden rule.
     for(const el of [this.image,this.video]){el.style.cssText='position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none;transform-origin:center;scale:var(--character-scale,1)';host.append(el);}
-    this.video.muted=true;this.video.loop=true;this.video.playsInline=true;this.video.hidden=true;this.image.src=fallback;
-    this.video.onerror=this.image.onerror=()=>{if(this.data){this.data=null;this.set('poster');this.error('人物素材播放失败，已恢复内置角色');}};
+    this.video.muted=true;this.video.loop=true;this.video.playsInline=true;this.video.hidden=true;
+    this.video.onerror=this.image.onerror=()=>{if(this.data){this.data=null;this.loading=false;this.set('poster');this.error('人物素材播放失败，已恢复内置角色');}};
   }
+  suspend(){this.generation++;this.loading=true;this.host.style.visibility='hidden';this.mediaRequest++;}
   async bind(data) {
-    const own=++this.generation;clearTimeout(this.timer);this.video.pause();this.data=null;this.image.src=this.fallback;this.image.hidden=false;this.video.hidden=true;
-    if(!data)return;
+    this.suspend();const own=this.generation;clearTimeout(this.timer);this.video.pause();this.data=null;this.image.hidden=true;this.video.hidden=true;
+    if(!data){this.loading=false;this.set(this.state);return;}
     const assets=[];
     for(const state of Object.values(data.states))for(const src of state.frames)assets.push(src);
     if(data.poster)assets.push(data.poster);
@@ -30,20 +31,26 @@ class CharacterPlayer {
       }else{const img=new Image();img.onload=()=>resolve();img.onerror=()=>reject(Error('人物图片解码失败'));img.src=src;}
     })));
     if(own!==this.generation)return;
-    this.data=data;this.set(this.state);
+    this.data=data;this.loading=false;this.set(this.state);
   }
   set(state) {
-    this.state=state;clearTimeout(this.timer);this.video.pause();
+    this.state=state;if(this.loading)return;const request=++this.mediaRequest;
+    const reveal=()=>{if(request===this.mediaRequest&&!this.loading)this.host.style.visibility='visible';};
+    const showImage=src=>{this.host.style.visibility='hidden';this.image.src=src;this.image.decode().then(reveal).catch(()=>{});};
+    clearTimeout(this.timer);this.video.pause();
     const data=this.data;this.video.hidden=true;this.image.hidden=false;
-    if(!data){this.image.src=this.fallback;return;}
-    if(state==='poster'&&(data.poster||data.mode!=='video')){this.image.src=data.poster||(data.mode==='sequence'?data.states.idle.frames[0]:this.fallback);return;}
+    if(!data){showImage(this.fallback);return;}
+    if(state==='poster'&&(data.poster||data.mode!=='video')){showImage(data.poster||(data.mode==='sequence'?data.states.idle.frames[0]:this.fallback));return;}
     const clip=data.states[state==='speaking'?'speaking':'idle'];
     if(data.mode==='video'){
-      this.image.hidden=true;this.video.hidden=false;
+      this.host.style.visibility='hidden';this.image.hidden=true;this.video.hidden=false;
       if(this.video.getAttribute('src')!==clip.frames[0])this.video.src=clip.frames[0];
-      this.video.currentTime=0;if(state==='poster'){this.video.pause();return;}this.video.play().catch(()=>this.error('请点击播放以启用人物视频'));return;
+      // Once only the selected video is active, the browser paints its decoded frames.
+      // Keeping the video invisible until loadeddata can stall Chrome's hidden-media decoding.
+      this.video.currentTime=0;reveal();if(state==='poster'){this.video.pause();return;}this.video.play().catch(()=>this.error('请点击播放以启用人物视频'));return;
     }
-    let index=0;const draw=()=>{this.image.src=clip.frames[index++%clip.frames.length];if(data.mode==='sequence')this.timer=setTimeout(draw,1000/clip.fps);};draw();
+    this.host.style.visibility='hidden';
+    let index=0;const draw=()=>{this.image.src=clip.frames[index++%clip.frames.length];if(data.mode==='sequence')this.timer=setTimeout(draw,1000/clip.fps);};draw();this.image.decode().then(reveal).catch(()=>{});
   }
 }
 window.CharacterPlayer=CharacterPlayer;

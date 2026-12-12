@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'../avatar-basic/static'),out=path.resolve(__d
 const project=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../packaging/demo-project.json'),'utf8'));
 Object.assign(project.settings,{plate_color:'#14231b',avatar_y:0,bubble_x:85,bubble_y:0});Object.assign(project,{ready:1,total:1,character:null});
 project.chapters[0].segments=[{id:'segment',text:'Scale verification',audio:'/test.wav',paragraph_id:'p-1'}];project.chapters[1].segments=[];
-let videoImports=null,videoRoot=null;
+let videoImports=null,videoRoot=null,slowAssets=false;
 const character=fs.readFileSync(path.join(root,'character-player.js'),'utf8');
 function playerHtml(settings,offline=false,videoVariant=null){return fs.readFileSync(path.join(root,'player.html'),'utf8').replace('/*CHARACTER_PLAYER*/',character).replace('/*STORY_DATA*/null',JSON.stringify({...project,settings,avatar:'/avatar.svg',character_data:videoVariant?videoImports[videoVariant][offline?'offline':'online']:null,offline}));}
 (async()=>{
@@ -12,16 +12,22 @@ function playerHtml(settings,offline=false,videoVariant=null){return fs.readFile
  const errors=[],measurements=[];
  try{
   const page=await browser.newPage({viewport:{width:1440,height:1000}});page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+  await page.addInitScript(()=>{
+   window.__fallbackFrames=0;window.__loadingFrames=0;
+   const custom=new URL(location.href).searchParams.has('video')||new URL(location.href).searchParams.has('expectCustom');
+   function sample(){if(custom){const host=document.querySelector('#avatar,#miniAvatar');if(host&&getComputedStyle(host).visibility==='hidden')window.__loadingFrames++;for(const img of document.querySelectorAll('#avatar img,#miniAvatar img,img#miniAvatar,img#avatar'))if(img.src.endsWith('/avatar.svg')&&!img.hidden&&getComputedStyle(img).visibility==='visible'&&getComputedStyle(img).display!=='none')window.__fallbackFrames++;}requestAnimationFrame(sample);}requestAnimationFrame(sample);
+  });
   await page.route('http://avatar.test/**',async route=>{
    const u=new URL(route.request().url()),p=u.pathname;
    if(p==='/api/config')return route.fulfill({json:{display_name:'Scale verification',version:'4.0.0-dev.test',voices:[{name:'Microsoft Aria',culture:'en-US'}]}});
    if(p==='/api/projects')return route.fulfill({json:[project]});
    if(p==='/api/project')return route.fulfill({json:project});
+   if(p==='/api/characters'){if(slowAssets)await new Promise(r=>setTimeout(r,200));return route.fulfill({json:videoImports.poster.online});}
    if(p==='/api/jobs')return route.fulfill({json:[]});
    if(p==='/api/qa/status')return route.fulfill({json:{available:false}});
    if(p==='/api/story'){const data=route.request().postDataJSON();if(data.action==='save')Object.assign(project,data.project,{revision:project.revision+1});return route.fulfill({json:project});}
    if(p==='/player'||p==='/offline')return route.fulfill({contentType:'text/html',body:playerHtml({...project.settings,avatar_size:Number(u.searchParams.get('size')||80),avatar_x:Number(u.searchParams.get('x')||50),avatar_y:Number(u.searchParams.get('y')||0)},p==='/offline',u.searchParams.get('video'))});
-   if(p.startsWith('/characters/')&&videoRoot)return route.fulfill({path:path.join(videoRoot,'data',p.slice(1))});
+   if(p.startsWith('/characters/')&&videoRoot){if(slowAssets)await new Promise(r=>setTimeout(r,300));return route.fulfill({path:path.join(videoRoot,'data',p.slice(1))});}
    const file=path.join(root,p==='/'?'story.html':p==='/qa'?'qa.html':p.slice(1));
    if(fs.existsSync(file))return route.fulfill({path:file});return route.fulfill({status:404,body:'not found'});
   });
@@ -87,8 +93,11 @@ print(json.dumps(result))`,videoRoot],{cwd:path.resolve(root,'..'),input:JSON.st
   for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
    await page.setViewportSize(viewport);
    for(const surface of ['player','offline','embedded'])for(const variant of ['poster','noPoster'])for(const size of [80,300]){
+    slowAssets=surface==='player'&&variant==='poster'&&size===80&&viewport.width===1440;
     await page.goto(`http://avatar.test/${surface==='embedded'?'player':surface}?embedded=${surface==='embedded'?1:0}&video=${variant}&size=${size}&x=35&y=10`);
-    await page.waitForFunction(()=>characterPlayer.data?.mode==='video');
+    await page.waitForFunction(()=>characterPlayer.data?.mode==='video'&&getComputedStyle(characterPlayer.host).visibility==='visible',null,{timeout:5000}).catch(async error=>{throw Error(JSON.stringify({phase:'initial',surface,variant,size,viewport,details:await page.evaluate(()=>({ready:characterPlayer.video.readyState,mode:characterPlayer.data?.mode,loading:characterPlayer.loading,vis:characterPlayer.host.style.visibility,status:document.querySelector('#status').textContent}))})+' '+error.message);});
+    assert.equal(await page.evaluate(()=>window.__fallbackFrames),0,'custom video must never flash the built-in character');
+    if(slowAssets)assert((await page.evaluate(()=>window.__loadingFrames))>0,'slow load should wait without showing a placeholder');
     for(const state of ['idle','speaking','poster','speaking','idle']){
      await page.evaluate(async state=>{characterPlayer.set(state);if(!characterPlayer.video.hidden&&state!=='poster')await characterPlayer.video.play();},state);
      const result=await page.evaluate(()=>{
@@ -96,6 +105,7 @@ print(json.dumps(result))`,videoRoot],{cwd:path.resolve(root,'..'),input:JSON.st
       const r=active.getBoundingClientRect(),h=characterPlayer.host.getBoundingClientRect(),scene=document.querySelector('#scene').getBoundingClientRect();
       return {dx:r.x+r.width/2-h.x-h.width/2,dy:r.y+r.height/2-h.y-h.height/2,positionDx:h.x+h.width/2-(scene.x+scene.width*.35),positionDy:h.y+h.height/2-(scene.y+scene.height*.46),hiddenDisplay:getComputedStyle(hidden).display,visibleDisplay:getComputedStyle(active).display};
      });
+     await page.waitForFunction(()=>getComputedStyle(characterPlayer.host).visibility==='visible',{},{timeout:5000}).catch(async error=>{throw Error(JSON.stringify({surface,variant,size,state,details:await page.evaluate(()=>({ready:characterPlayer.video.readyState,loading:characterPlayer.loading,image:characterPlayer.image.src,status:document.querySelector('#status').textContent}))})+' '+error.message);});
      assert(Math.abs(result.positionDx)<0.6&&Math.abs(result.positionDy)<0.6,JSON.stringify({surface,variant,size,state,result}));
      assert.equal(result.hiddenDisplay,'none',JSON.stringify({surface,variant,size,state,result}));assert.notEqual(result.visibleDisplay,'none');
      assert(Math.abs(result.dx)<0.6&&Math.abs(result.dy)<0.6,JSON.stringify({surface,variant,size,state,result}));videoChecks.push({surface,variant,size,state,viewport,...result});
@@ -103,6 +113,12 @@ print(json.dumps(result))`,videoRoot],{cwd:path.resolve(root,'..'),input:JSON.st
     if(surface==='player'&&variant==='poster'&&size===80&&viewport.width===1440)await page.screenshot({path:path.join(out,'video-demo.png')});
    }
   }
+  slowAssets=true;project.character='test-custom';await page.goto('http://avatar.test/?expectCustom=1');
+  await page.waitForFunction(()=>characterView.data?.mode==='video'&&getComputedStyle(characterView.host).visibility==='visible');
+  assert.equal(await page.evaluate(()=>window.__fallbackFrames),0,'editor must never flash fallback while fetching custom character');
+  await page.evaluate(async()=>{const stale=characterView.bind(characterView.data);await characterView.bind(null);await stale;if(characterView.data!==null)throw Error('stale loading replaced the latest character');});
+  await page.waitForFunction(()=>getComputedStyle(characterView.host).visibility==='visible');
+  project.character=null;slowAssets=false;
   fs.writeFileSync(path.join(out,'video-measurements.json'),JSON.stringify(videoChecks,null,2));
   await page.setViewportSize({width:1440,height:1000});
   await page.goto('http://avatar.test/qa');await page.waitForFunction(()=>project?.id&&document.querySelector('#qaAvatar img')?.complete);
