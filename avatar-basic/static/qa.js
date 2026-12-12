@@ -32,7 +32,7 @@ function styleScene() {
   scene.style.backgroundColor = settings.background_color;
   scene.style.backgroundImage = settings.background ? 'url('+JSON.stringify(settings.background)+')' : '';
   scene.style.backgroundSize = settings.fit;
-  $('qaAvatar').style.height='80%';$('qaAvatar').style.width='75%';$('qaAvatar').style.transformOrigin='50% 50%';$('qaAvatar').style.scale=String(settings.avatar_size/80);$('qaAvatar').style.flexShrink='0';
+  $('qaAvatar').style.height='80%';$('qaAvatar').style.width='75%';$('qaAvatar').style.setProperty('--character-scale',String(settings.avatar_size/80));$('qaAvatar').style.flexShrink='0';
   $('qaAvatar').style.position='relative';$('qaAvatar').style.bottom=(settings.avatar_y??0)+'%';
   caption.style.setProperty('--bubble-offset',(settings.bubble_y??0)+'%');
   caption.style.setProperty('--bubble-ratio',(settings.bubble_x??85)/100);caption.hidden = settings.mode === 'hidden'; caption.classList.toggle('bubble', settings.mode === 'bubble');
