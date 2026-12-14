@@ -35,6 +35,7 @@ def main():
     sys.path.insert(0, str(APP))
     import server
     import chapters
+    import management
     server.AUDIO = PAYLOAD / 'data/audio'
     server.VOICES = json.loads(server.powershell())
     chapters.configure(APP, server.generate, server.read_record)
@@ -70,8 +71,9 @@ def main():
     subprocess.run([str(csc), '/nologo', '/target:winexe', '/platform:x64', '/optimize+',
                     '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
                     '/out:' + str(PAYLOAD / 'natural-TTS SAPI.exe'), str(ROOT / 'packaging/Launcher.cs')], check=True)
-    subprocess.run([str(TOOLS / 'inno/ISCC.exe'), '/DPayloadRoot=' + str(PAYLOAD), str(ROOT / 'packaging/studio.iss')], check=True)
-    installer = ROOT / 'dist/natural-TTS SAPI-4.0.0-dev.2-win-x64-Setup.exe'
+    subprocess.run([str(TOOLS / 'inno/ISCC.exe'), '/DAppVersion=' + management.VERSION,
+                    '/DPayloadRoot=' + str(PAYLOAD), str(ROOT / 'packaging/studio.iss')], check=True)
+    installer = ROOT / ('dist/natural-TTS SAPI-' + management.VERSION + '-win-x64-Setup.exe')
     digest = hashlib.sha256(installer.read_bytes()).hexdigest()
     installer.with_suffix('.sha256.txt').write_text(digest + '  ' + installer.name + '\n', encoding='ascii')
     print('INSTALLER:', installer, installer.stat().st_size, 'bytes; SHA256:', digest)
