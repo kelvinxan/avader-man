@@ -1,0 +1,6 @@
+{
+  "version": "4.0.0-dev.8",
+  "installer_sha256": "a536fdc614b2ac1685032365c4580927653521bc2ff3294a199a8667b150fd47",
+  "resource_manifest_sha256": "2221a353d37c8132256d13c6bf0c8883b86fb22a073e3fa7ca8d530bdb65d96b",
+  "python": [3, 14, 0]
+}

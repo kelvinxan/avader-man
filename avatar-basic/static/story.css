@@ -40,3 +40,5 @@
 #miniCaption.bubble{left:calc((100% - 38%) * var(--bubble-ratio,.85));width:38%;bottom:calc(46% + var(--bubble-offset,0%));text-align:left;border-radius:calc(24px * var(--mini-scene-scale,.3)) calc(24px * var(--mini-scene-scale,.3)) calc(24px * var(--mini-scene-scale,.3)) 0}
 #miniScene[data-narrow=true] #miniCaption{bottom:calc(190px * var(--mini-scene-scale,.3))}
 #miniScene[data-narrow=true] #miniCaption.bubble{left:calc((100% - 80%) * var(--bubble-ratio,.85));width:80%;bottom:calc(45% + var(--bubble-offset,0%))}
+.update-test{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid #488267;border-radius:12px;color:#276346;background:#edf8f1}
+.update-test[hidden]{display:none}
